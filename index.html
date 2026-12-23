@@ -252,7 +252,7 @@
     }
 
     /* =========================================================================
-       HEADER, SCRIMS & DOCK
+       HEADER & SCRIMS
        ========================================================================= */
     #site-header {
       background: linear-gradient(
@@ -306,52 +306,460 @@
       );
     }
 
-    /* Collapsing pill dock */
+    /* =========================================================================
+       SMOKED LIQUID-GLASS COLLAPSING TAB NAVIGATION
+       Collapses smoothly into a single circular active-tab orb on scroll down,
+       featuring gooey merge, organic specular shimmer, scroll progress ring,
+       icon swap, 3D tilt, and tooltip text swap.
+       ========================================================================= */
     #floating-dock {
-      --item-w: min(64px, calc((100vw - 112px) / 5));
-      --item-h: 52px;
-      position: fixed; left: 0; right: 0;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      --orb-size: 56px;
+      --item-w: min(64px, calc((100vw - 102px) / 5));
+      --item-h: 48px;
+      --dock-pad: 4px;
+      --dock-gap: 10px;
+      --dock-edge: 16px;
+      --dock-book-size: 56px;
+      --dock-expanded-w: 320px;
+      --dock-collapse-x: 0px;
+      --dock-glass-bg: rgba(20, 22, 21, 0.72);
+      --dock-glass-border: rgba(255, 255, 255, 0.22);
+      --dock-glass-highlight: rgba(255, 255, 255, 0.44);
+      --dock-indicator-bg: rgba(255, 255, 255, 0.20);
+      --dock-ink: #ffffff;
+      --dock-ink-dim: rgba(255, 255, 255, 0.78);
+      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-liquid-pop: cubic-bezier(0.34, 1.42, 0.56, 1);
+
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       z-index: 40;
-      display: flex; justify-content: center; align-items: center; gap: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       pointer-events: none;
     }
-    .dock-glass {
+
+    @media (min-width: 640px) {
+      #floating-dock {
+        --dock-edge: 24px;
+        --orb-size: 58px;
+        --dock-book-size: 58px;
+        --item-h: 50px;
+      }
+    }
+
+    body[data-theme="dark"] #floating-dock {
+      --dock-glass-bg: rgba(28, 31, 29, 0.68);
+      --dock-glass-border: rgba(255, 255, 255, 0.20);
+    }
+
+    /* Gliding wrapper: centered when expanded, bottom-left when collapsed */
+    #dock-cluster {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.58s var(--ease-liquid);
+      will-change: transform;
+      pointer-events: none;
+    }
+    #floating-dock.is-collapsed #dock-cluster {
+      transform: translate3d(var(--dock-collapse-x), 0, 0);
+    }
+
+    /* Gooey liquid bridge between tab pill and BOOK circle during morph */
+    #dock-goo-bridge {
+      position: absolute;
+      top: 50%;
+      right: calc(var(--dock-book-size) * 0.58);
+      width: 38px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--dock-glass-bg);
+      transform: translateY(-50%) scaleX(0);
+      opacity: 0;
+      filter: blur(5px);
+      pointer-events: none;
+      transition: transform 0.28s var(--ease-liquid), opacity 0.26s ease;
+    }
+    #floating-dock.is-morphing #dock-goo-bridge {
+      transform: translateY(-50%) scaleX(1.38);
+      opacity: 0.78;
+    }
+
+    /* Main smoked liquid-glass capsule (morphs smoothly into single circle) */
+    #dock-pill {
+      position: relative;
+      width: var(--dock-expanded-w);
+      height: var(--orb-size);
+      padding: var(--dock-pad);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
       pointer-events: auto;
-      background: rgba(var(--mist-rgb), 0.68);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--ink-faint);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 14px 36px -12px rgba(var(--shadow-rgb), 0.45);
+      background: var(--dock-glass-bg);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid var(--dock-glass-border);
+      box-shadow:
+        inset 0 1.2px 0.8px var(--dock-glass-highlight),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.14),
+        inset 1px 0 0 rgba(255, 255, 255, 0.12),
+        inset -1px 0 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 22px rgba(255, 255, 255, 0.06),
+        0 18px 42px -12px rgba(0, 0, 0, 0.56),
+        0 4px 14px -4px rgba(0, 0, 0, 0.28);
+      transition:
+        width 0.58s var(--ease-liquid),
+        height 0.58s var(--ease-liquid),
+        padding 0.52s var(--ease-liquid),
+        box-shadow 0.35s ease,
+        transform 0.32s var(--ease-liquid-pop);
+      will-change: width, transform;
     }
-    .dock-pill { position: relative; display: flex; padding: 4px; border-radius: 9999px; }
+
+    /* Top specular curved refraction highlight */
+    #dock-pill::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        140% 90% at 50% -18%,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.05) 42%,
+        rgba(255, 255, 255, 0) 68%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Organic shimmer sweep across glass surface */
+    .dock-shimmer {
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 32%,
+        rgba(255, 255, 255, 0.26) 48%,
+        rgba(255, 255, 255, 0.08) 54%,
+        rgba(255, 255, 255, 0) 68%
+      );
+      transform: translate3d(-120%, 0, 0);
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+    }
+    .dock-shimmer.is-sweeping {
+      animation: dockShimmerSweep 0.78s var(--ease-liquid) forwards;
+    }
+    @keyframes dockShimmerSweep {
+      0% { transform: translate3d(-115%, 0, 0); opacity: 0.92; }
+      72% { opacity: 0.6; }
+      100% { transform: translate3d(115%, 0, 0); opacity: 0; }
+    }
+
+    /* Subtle scroll-progress ring rendered around collapsed single orb */
+    .dock-orb-ring {
+      position: absolute;
+      inset: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.84);
+      transition: opacity 0.34s ease 0.08s, transform 0.52s var(--ease-liquid);
+    }
+    #floating-dock.is-collapsed .dock-orb-ring {
+      opacity: 1;
+      transform: rotate(-90deg) scale(1);
+    }
+    #dock-ring-progress {
+      transition: stroke-dashoffset 0.14s linear, stroke 0.35s ease;
+    }
+
+    /* Collapsed single-circle geometry */
+    #floating-dock.is-collapsed #dock-pill {
+      width: var(--orb-size);
+      padding: 0;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -1.2px 1.2px rgba(255, 255, 255, 0.18),
+        inset 0 0 18px rgba(255, 255, 255, 0.08),
+        0 18px 40px -10px rgba(0, 0, 0, 0.64),
+        0 6px 16px -6px rgba(0, 0, 0, 0.34);
+    }
+    #floating-dock.is-collapsed #dock-pill:hover {
+      transform: scale(1.07);
+    }
+    #floating-dock.is-collapsed #dock-pill:active {
+      transform: scale(0.92);
+    }
+
+    /* Scrollable tab row inside pill */
+    #dock-items-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      flex: none;
+      width: max-content;
+      transform-origin: left center;
+      transition:
+        opacity 0.24s ease 0.1s,
+        transform 0.44s var(--ease-liquid) 0.06s,
+        filter 0.3s ease 0.08s;
+    }
+    #floating-dock.is-collapsed #dock-items-wrap {
+      opacity: 0;
+      transform: translate3d(-18px, 0, 0) scale(0.58);
+      filter: blur(5px);
+      pointer-events: none;
+      transition:
+        opacity 0.18s ease,
+        transform 0.34s var(--ease-liquid),
+        filter 0.22s ease;
+    }
+
+    /* Frosted sliding capsule indicator behind active tab */
     #dock-indicator {
-      position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
-      border-radius: 9999px; background: rgba(var(--accent-rgb), 0.2);
-      transition: transform 0.4s var(--ease-rubber), opacity 0.2s ease;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      border-radius: 9999px;
+      background: var(--dock-indicator-bg);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition:
+        transform 0.46s var(--ease-liquid-pop),
+        width 0.34s var(--ease-liquid),
+        opacity 0.2s ease;
+      pointer-events: none;
     }
+
+    /* Individual nav button */
     .dock-item {
-      position: relative; width: var(--item-w); height: var(--item-h);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      color: var(--ink); cursor: pointer; border-radius: 9999px;
-      transition: width 0.38s var(--ease-slow-in-out), height 0.38s var(--ease-slow-in-out), transform 0.2s var(--ease-rubber);
+      position: relative;
+      width: var(--item-w);
+      height: var(--item-h);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--dock-ink-dim);
+      background: transparent;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      flex: none;
+      transition: color 0.2s ease, transform 0.22s var(--ease-liquid-pop), opacity 0.2s ease;
     }
-    .dock-item svg { width: 20px; height: 20px; flex: none; }
+    .dock-item:hover { color: var(--dock-ink); }
+    .dock-item:active { transform: scale(0.9); }
+    .dock-item[aria-current="true"] { color: var(--dock-ink); }
+    .dock-item svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      transition: transform 0.28s var(--ease-liquid-pop);
+    }
+    .dock-item[aria-current="true"] svg {
+      transform: scale(1.06);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+    }
+
+    /* Icon swap between outline (inactive) and solid white (active) */
+    .dock-item .icon-solid {
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .dock-item .icon-outline {
+      opacity: 1;
+      transition: opacity 0.22s ease;
+    }
+    .dock-item[aria-current="true"] .icon-solid { opacity: 1; }
+    .dock-item[aria-current="true"] .icon-outline { opacity: 0; }
+
+    /* Live accent badge dot on Shoots icon */
+    .dock-dot {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 14px);
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 1.5px rgba(20, 22, 21, 0.88), 0 0 8px rgba(var(--accent-rgb), 0.72);
+      transition: transform 0.28s var(--ease-liquid-pop), background-color 0.3s ease;
+    }
+    .dock-item:hover .dock-dot { transform: scale(1.25); }
+
     .dock-label {
-      font-size: 9px; line-height: 12px; max-height: 12px; margin-top: 3px; overflow: hidden;
-      transition: max-height 0.3s ease, margin 0.3s ease, opacity 0.2s ease;
+      font-size: 8.5px;
+      line-height: 10px;
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+      opacity: 0.8;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
     }
+    .dock-item[aria-current="true"] .dock-label {
+      opacity: 1;
+      font-weight: 600;
+    }
+
+    /* Collapsed single-element face displaying active section icon */
+    #dock-orb-face {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--dock-ink);
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.46) rotate(-14deg);
+      filter: blur(4px);
+      pointer-events: none;
+      transition:
+        opacity 0.2s ease,
+        transform 0.36s var(--ease-liquid),
+        filter 0.22s ease;
+    }
+    #floating-dock.is-collapsed #dock-orb-face {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0);
+      pointer-events: auto;
+      transition:
+        opacity 0.34s ease 0.14s,
+        transform 0.56s var(--ease-liquid-pop) 0.1s,
+        filter 0.3s ease 0.14s;
+    }
+
+    /* Inner icon tilt layer (3D magnetic tilt on desktop hover) */
+    #dock-orb-tilt {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      transition: transform 0.2s ease-out;
+    }
+
+    /* Stacked section icons with spring crossfade/rotate swap */
+    .dock-orb-icon {
+      position: absolute;
+      inset: 0;
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      transform: scale(0.5) translate3d(0, 6px, 0) rotate(-12deg);
+      filter: blur(3px);
+      transition:
+        opacity 0.24s ease,
+        transform 0.42s var(--ease-liquid-pop),
+        filter 0.26s ease;
+    }
+    .dock-orb-icon.is-active {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0) rotate(0deg);
+      filter: blur(0) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.34));
+    }
+
+    /* Hover tooltip pill with text swap & number pop-in above collapsed orb */
+    #dock-orb-tooltip {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 10px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 9999px;
+      background: var(--dock-glass-bg);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid var(--dock-glass-border);
+      color: #ffffff;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.92);
+      transition: opacity 0.22s ease, transform 0.32s var(--ease-liquid-pop);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.48);
+    }
+    #floating-dock.is-collapsed #dock-pill:hover + #dock-orb-tooltip,
+    #floating-dock.is-collapsed #dock-pill:focus-within + #dock-orb-tooltip {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    @media (hover: none) {
+      #dock-orb-tooltip { display: none; }
+    }
+
+    /* Companion BOOK button — merges into single orb on scroll down */
     #dock-book {
-      pointer-events: auto; width: 60px; height: 60px; border-radius: 9999px; font-size: 10px;
-      cursor: pointer; flex: none;
-      transition: width 0.38s var(--ease-slow-in-out), height 0.38s var(--ease-slow-in-out), transform 0.2s var(--ease-rubber);
+      pointer-events: auto;
+      width: var(--dock-book-size);
+      height: var(--dock-book-size);
+      margin-left: var(--dock-gap);
+      border-radius: 9999px;
+      font-size: 10px;
+      cursor: pointer;
+      flex: none;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        width 0.54s var(--ease-liquid),
+        height 0.54s var(--ease-liquid),
+        margin-left 0.54s var(--ease-liquid),
+        opacity 0.28s ease 0.08s,
+        transform 0.54s var(--ease-liquid-pop),
+        filter 0.28s ease;
     }
-    .dock-item:active, #dock-book:active { transform: scale(0.92); }
-    #floating-dock.is-shrunk:not(:has(:focus-visible)) { --item-w: min(42px, calc((100vw - 136px) / 5)); --item-h: 36px; }
-    #floating-dock.is-shrunk:not(:has(:focus-visible)) .dock-label { max-height: 0; margin-top: 0; opacity: 0; }
-    #floating-dock.is-shrunk:not(:has(:focus-visible)) #dock-book { width: 44px; height: 44px; font-size: 9px; }
-    .calm-motion #floating-dock * { transition: none !important; }
-    @media (prefers-reduced-motion: reduce) { #floating-dock * { transition: none !important; } }
+    #dock-book:active { transform: scale(0.92); }
+    #floating-dock.is-collapsed #dock-book {
+      width: 0;
+      margin-left: 0;
+      padding: 0;
+      border-width: 0;
+      opacity: 0;
+      pointer-events: none;
+      filter: blur(4px);
+      transform: translate3d(-26px, 0, 0) scale(0.3);
+      box-shadow: none;
+      animation: none !important;
+      transition:
+        width 0.48s var(--ease-liquid),
+        margin-left 0.48s var(--ease-liquid),
+        border-width 0.3s ease,
+        opacity 0.18s ease,
+        transform 0.42s var(--ease-liquid),
+        filter 0.22s ease;
+    }
+
+    .calm-motion #floating-dock * { transition: none !important; animation: none !important; }
+    @media (prefers-reduced-motion: reduce) { #floating-dock * { transition: none !important; animation: none !important; } }
 
     .shadow-tint { box-shadow: var(--shadow-tint); }
     .shadow-tint-strong { box-shadow: var(--shadow-tint-strong); }
@@ -1509,32 +1917,124 @@
     </section>
   </main>
 
-  <!-- Floating Dock -->
+  <!-- Smoked Liquid-Glass Collapsing Floating Dock -->
   <nav id="floating-dock" aria-label="Quick navigation">
-    <div class="dock-pill dock-glass">
-      <span id="dock-indicator" aria-hidden="true"></span>
-      <button id="dock-top" type="button" class="dock-item" aria-label="Home" data-section="#hero-stage-shell">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>
-        <span class="dock-label mono-ui" style="font-size:9px">Home</span>
-      </button>
-      <button id="dock-stage" type="button" class="dock-item" aria-label="Stage" data-section="#black-stage-section">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
-        <span class="dock-label mono-ui" style="font-size:9px">Stage</span>
-      </button>
-      <button id="dock-gallery" type="button" class="dock-item" aria-label="Gallery" data-section="#gallery-section">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
-        <span class="dock-label mono-ui" style="font-size:9px">Gallery</span>
-      </button>
-      <button id="dock-lab" type="button" class="dock-item" aria-label="Lab" data-section="#playground-section">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 20h6M12 16v4"/></svg>
-        <span class="dock-label mono-ui" style="font-size:9px">Lab</span>
-      </button>
-      <button id="dock-picker" type="button" class="dock-item" aria-label="Shoots" >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <span class="dock-label mono-ui" style="font-size:9px">Shoots</span>
-      </button>
+    <div id="dock-cluster">
+      <!-- Gooey stretch bridge shown briefly while merging/splitting BOOK & pill -->
+      <span id="dock-goo-bridge" aria-hidden="true"></span>
+
+      <!-- Main capsule morphs into a single bottom-left circle on scroll down -->
+      <div id="dock-pill">
+        <!-- Organic specular light sweep -->
+        <span id="dock-shimmer" class="dock-shimmer" aria-hidden="true"></span>
+
+        <!-- Subtle scroll-progress ring framed around collapsed circle -->
+        <svg class="dock-orb-ring" viewBox="0 0 58 58" fill="none" aria-hidden="true">
+          <circle cx="29" cy="29" r="27.5" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+          <circle id="dock-ring-progress" cx="29" cy="29" r="27.5" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="172.8" stroke-dashoffset="172.8" />
+        </svg>
+
+        <!-- Expanded 5-item tab navigation -->
+        <div id="dock-items-wrap">
+          <span id="dock-indicator" aria-hidden="true"></span>
+
+          <!-- Home -->
+          <button id="dock-top" type="button" class="dock-item" aria-label="Home" aria-current="true" data-section="#hero-stage-shell" data-dock-name="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="icon-outline" d="M3.5 10.6L12 3.8l8.5 6.8v8.1a1.8 1.8 0 01-1.8 1.8h-4.2v-5.6a2.5 2.5 0 00-5 0v5.6H5.3a1.8 1.8 0 01-1.8-1.8v-8.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path class="icon-solid" d="M12 2.9a1.4 1.4 0 00-.9.33L3.1 9.8a1.6 1.6 0 00-.6 1.24v8.2A2.26 2.26 0 004.76 21.5h4.34a.9.9 0 00.9-.9v-5.2a2 2 0 114 0v5.2a.9.9 0 00.9.9h4.34a2.26 2.26 0 002.26-2.26v-8.2a1.6 1.6 0 00-.6-1.24l-8-6.57A1.4 1.4 0 0012 2.9z" fill="currentColor" />
+            </svg>
+            <span class="dock-label mono-ui">Home</span>
+          </button>
+
+          <!-- Stage -->
+          <button id="dock-stage" type="button" class="dock-item" aria-label="Stage" data-section="#black-stage-section" data-dock-name="Stage">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="icon-outline" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="4" y="3.5" width="16" height="17" rx="4.5" />
+                <path d="M10.1 8.8l5.2 3.2-5.2 3.2V8.8z" />
+              </g>
+              <path class="icon-solid" d="M8.5 2.6h7A5.4 5.4 0 0120.9 8v8a5.4 5.4 0 01-5.4 5.4h-7A5.4 5.4 0 013.1 16V8a5.4 5.4 0 015.4-5.4zm1.55 6.22a.75.75 0 00-1.15.63v5.1a.75.75 0 001.15.63l4.6-2.55a.75.75 0 000-1.26l-4.6-2.55z" fill="currentColor" fill-rule="evenodd" />
+            </svg>
+            <span class="dock-label mono-ui">Stage</span>
+          </button>
+
+          <!-- Gallery -->
+          <button id="dock-gallery" type="button" class="dock-item" aria-label="Gallery" data-section="#gallery-section" data-dock-name="Gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="icon-outline" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+                <circle cx="9" cy="9" r="1.5" />
+                <path d="M4.2 17.5l4.6-4.6 3.8 3.8 2.8-2.8 4.2 4.2" />
+              </g>
+              <path class="icon-solid" d="M8 2.6h8a5.4 5.4 0 015.4 5.4v8a5.4 5.4 0 01-5.4 5.4H8A5.4 5.4 0 012.6 16V8A5.4 5.4 0 018 2.6zm1 4.9a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zm9.5 10.7l-4.1-4.1a1 1 0 00-1.4 0l-1.9 1.9-2.8-2.8a1 1 0 00-1.4 0L4.7 15.4V16a3.3 3.3 0 003.3 3.3h8a3.3 3.3 0 002.5-1.1z" fill="currentColor" fill-rule="evenodd" />
+            </svg>
+            <span class="dock-label mono-ui">Gallery</span>
+          </button>
+
+          <!-- Lab -->
+          <button id="dock-lab" type="button" class="dock-item" aria-label="Lab" data-section="#playground-section" data-dock-name="Lab">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <g class="icon-outline" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.5 18h5M10.2 21h3.6" />
+                <path d="M12 3.2a6.1 6.1 0 00-3.9 10.8c.7.6 1.1 1.4 1.2 2.3h5.4c.1-.9.5-1.7 1.2-2.3A6.1 6.1 0 0012 3.2z" />
+              </g>
+              <g class="icon-solid" fill="currentColor">
+                <path d="M12 2.4a6.9 6.9 0 00-4.4 12.2c.55.46.92 1.1 1.04 1.82a1 1 0 00.99.83h4.74a1 1 0 00.99-.83c.12-.72.49-1.36 1.04-1.82A6.9 6.9 0 0012 2.4z" />
+                <rect x="9" y="18.2" width="6" height="1.7" rx="0.85" />
+                <rect x="10.2" y="20.6" width="3.6" height="1.7" rx="0.85" />
+              </g>
+            </svg>
+            <span class="dock-label mono-ui">Lab</span>
+          </button>
+
+          <!-- Shoots picker (mirrors live indicator dot from reference) -->
+          <button id="dock-picker" type="button" class="dock-item" aria-label="Shoots">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 7h15M4.5 12h15M4.5 17h10" />
+            </svg>
+            <span id="dock-shoots-dot" class="dock-dot" aria-hidden="true"></span>
+            <span class="dock-label mono-ui">Shoots</span>
+          </button>
+        </div>
+
+        <!-- Collapsed single-element face: displays active section icon with Icon Swap + 3D tilt -->
+        <button id="dock-orb-face" type="button" tabindex="-1" aria-label="Expand navigation (current section: Home)" aria-expanded="true">
+          <span id="dock-orb-tilt">
+            <!-- Home Icon -->
+            <svg class="dock-orb-icon is-active" data-orb-icon="#hero-stage-shell" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.9a1.4 1.4 0 00-.9.33L3.1 9.8a1.6 1.6 0 00-.6 1.24v8.2A2.26 2.26 0 004.76 21.5h4.34a.9.9 0 00.9-.9v-5.2a2 2 0 114 0v5.2a.9.9 0 00.9.9h4.34a2.26 2.26 0 002.26-2.26v-8.2a1.6 1.6 0 00-.6-1.24l-8-6.57A1.4 1.4 0 0012 2.9z" fill="currentColor" />
+            </svg>
+            <!-- Stage Icon -->
+            <svg class="dock-orb-icon" data-orb-icon="#black-stage-section" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 2.6h7A5.4 5.4 0 0120.9 8v8a5.4 5.4 0 01-5.4 5.4h-7A5.4 5.4 0 013.1 16V8a5.4 5.4 0 015.4-5.4zm1.55 6.22a.75.75 0 00-1.15.63v5.1a.75.75 0 001.15.63l4.6-2.55a.75.75 0 000-1.26l-4.6-2.55z" fill="currentColor" fill-rule="evenodd" />
+            </svg>
+            <!-- Gallery Icon -->
+            <svg class="dock-orb-icon" data-orb-icon="#gallery-section" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 2.6h8a5.4 5.4 0 015.4 5.4v8a5.4 5.4 0 01-5.4 5.4H8A5.4 5.4 0 012.6 16V8A5.4 5.4 0 018 2.6zm1 4.9a1.8 1.8 0 100 3.6 1.8 1.8 0 000-3.6zm9.5 10.7l-4.1-4.1a1 1 0 00-1.4 0l-1.9 1.9-2.8-2.8a1 1 0 00-1.4 0L4.7 15.4V16a3.3 3.3 0 003.3 3.3h8a3.3 3.3 0 002.5-1.1z" fill="currentColor" fill-rule="evenodd" />
+            </svg>
+            <!-- Lab Icon -->
+            <svg class="dock-orb-icon" data-orb-icon="#playground-section" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.4a6.9 6.9 0 00-4.4 12.2c.55.46.92 1.1 1.04 1.82a1 1 0 00.99.83h4.74a1 1 0 00.99-.83c.12-.72.49-1.36 1.04-1.82A6.9 6.9 0 0012 2.4z" fill="currentColor" />
+              <rect x="9" y="18.2" width="6" height="1.7" rx="0.85" fill="currentColor" />
+              <rect x="10.2" y="20.6" width="3.6" height="1.7" rx="0.85" fill="currentColor" />
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- Hover tooltip pill above collapsed orb -->
+      <div id="dock-orb-tooltip" class="mono-ui" aria-hidden="true">
+        <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>
+        <span id="dock-tooltip-text" class="text-swap">Home</span>
+        <span class="opacity-45">·</span>
+        <span id="dock-tooltip-count" class="tabular-nums opacity-85">01/07</span>
+        <span class="opacity-55">· TAP</span>
+      </div>
+
+      <!-- Companion BOOK action pill (merges smoothly into the single orb on scroll) -->
+      <button id="dock-book" type="button" class="von-restorff-pill mono-ui">BOOK</button>
     </div>
-    <button id="dock-book" type="button" class="von-restorff-pill mono-ui">BOOK</button>
   </nav>
 
   <!-- Menu Overlay -->
@@ -2389,7 +2889,7 @@
     }
 
     function swapTextLabel(el, nextText) {
-      if (!el) return;
+      if (!el || el.textContent === nextText) return;
       el.classList.add('is-swapping');
       setTimeout(() => {
         el.textContent = nextText;
@@ -3049,6 +3549,12 @@
 
       const nextRGB = next.accentRGB || hexToRGB(next.accent);
       document.getElementById('dock-picker').setAttribute('aria-label', `Shoots, current: ${cur.title} ${padIdx} of ${padTot}`);
+      const dockCountEl = document.getElementById('dock-tooltip-count');
+      if (dockCountEl) {
+        dockCountEl.textContent = `${padIdx}/${padTot}`;
+        triggerPopIn(dockCountEl);
+      }
+
       document.getElementById('next-shoot-kicker').textContent = `NEXT SHOOT · ${nextPad}/${padTot}`;
       document.getElementById('next-shoot-title').textContent = next.title;
       document.getElementById('next-shoot-sub').textContent = next.subtitle.toUpperCase();
@@ -3067,6 +3573,8 @@
       renderMenuList();
       syncFlipCounterUI();
       updateScrubTexts();
+      syncDockMetrics();
+      updateDock(window.scrollY || 0, true);
       playTick(480 + state.idx * 35);
     }
 
@@ -3102,35 +3610,239 @@
       }
     }
 
+    /* =========================================================================
+       SMOKED LIQUID-GLASS COLLAPSING TAB NAVIGATION CONTROLLER
+       ========================================================================= */
     const dockEl = document.getElementById('floating-dock');
+    const dockCluster = document.getElementById('dock-cluster');
+    const dockPill = document.getElementById('dock-pill');
+    const dockShimmer = document.getElementById('dock-shimmer');
+    const dockRing = document.getElementById('dock-ring-progress');
+    const dockItemsWrap = document.getElementById('dock-items-wrap');
     const dockMark = document.getElementById('dock-indicator');
+    const dockOrbFace = document.getElementById('dock-orb-face');
+    const dockOrbTilt = document.getElementById('dock-orb-tilt');
+    const dockTooltipText = document.getElementById('dock-tooltip-text');
+    const dockBook = document.getElementById('dock-book');
     const dockLinks = [...dockEl.querySelectorAll('[data-section]')];
-    let dockLastY = window.scrollY, dockTravel = 0;
+    const dockOrbIcons = [...dockEl.querySelectorAll('[data-orb-icon]')];
+    const dockAllInnerBtns = [...dockItemsWrap.querySelectorAll('button'), dockBook];
+    const DOCK_RING_CIRC = 172.8;
 
-    function updateDock(rawY) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const y = Math.max(0, Math.min(rawY, max)); // ignore iOS rubber-banding
+    let dockLastY = window.scrollY || 0;
+    let dockTravel = 0;
+    let dockCollapsed = false;
+    let dockHoldOpen = false;
+    let dockActiveId = '';
+    let dockProgrammaticUntil = 0;
+    let dockMorphTimer = null;
+    let dockLastRenderedY = -1;
+
+    /* Measures exact expanded pill width and bottom-left glide offset */
+    function syncDockMetrics() {
+      if (!dockEl || !dockItemsWrap) return;
+      const styles = getComputedStyle(dockEl);
+      const pad = parseFloat(styles.getPropertyValue('--dock-pad')) || 4;
+      const orbSize = parseFloat(styles.getPropertyValue('--orb-size')) || 56;
+      const edge = parseFloat(styles.getPropertyValue('--dock-edge')) || 16;
+      const itemsW = dockItemsWrap.scrollWidth;
+      if (itemsW > 0) {
+        /* +2 accounts for the 1px left/right border under box-sizing: border-box */
+        const expandedW = Math.ceil(itemsW + pad * 2 + 2);
+        dockEl.style.setProperty('--dock-expanded-w', `${expandedW}px`);
+      }
+      const viewportW = dockEl.clientWidth || window.innerWidth || 390;
+      const collapseX = edge - (viewportW - orbSize) / 2;
+      dockEl.style.setProperty('--dock-collapse-x', `${collapseX.toFixed(1)}px`);
+      positionDockIndicator();
+    }
+
+    /* Triggers one-shot organic specular sheen across the liquid glass surface */
+    function triggerDockShimmer() {
+      if (!dockShimmer || state.calmMotion) return;
+      dockShimmer.classList.remove('is-sweeping');
+      void dockShimmer.offsetWidth;
+      dockShimmer.classList.add('is-sweeping');
+    }
+
+    /* Moves the frosted active capsule indicator smoothly to the active tab */
+    function positionDockIndicator() {
+      const activeBtn = dockLinks.find(btn => btn.getAttribute('aria-current') === 'true') || dockLinks[0];
+      if (!activeBtn || !dockMark) return;
+      dockMark.style.width = `${activeBtn.offsetWidth}px`;
+      dockMark.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+    }
+
+    /* Toggles collapsed orb vs expanded pill with gooey bridge & accessibility sync */
+    function setDockCollapsed(nextCollapsed) {
+      if (dockCollapsed === nextCollapsed) return;
+      dockCollapsed = nextCollapsed;
+      dockEl.classList.toggle('is-collapsed', nextCollapsed);
+      dockEl.classList.add('is-morphing');
+      clearTimeout(dockMorphTimer);
+      dockMorphTimer = setTimeout(() => { dockEl.classList.remove('is-morphing'); }, 320);
+
+      /* Sync keyboard tab order and ARIA state */
+      dockOrbFace.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
+      dockOrbFace.tabIndex = nextCollapsed ? 0 : -1;
+      dockAllInnerBtns.forEach(btn => { btn.tabIndex = nextCollapsed ? -1 : 0; });
+
+      /* Clear orb tilt when expanding back to pill */
+      if (!nextCollapsed && dockOrbTilt) dockOrbTilt.style.transform = '';
+
+      triggerDockShimmer();
+      playTick(nextCollapsed ? 390 : 540);
+    }
+
+    /* Syncs scroll-spy active tab, orb icon swap, tooltip label, progress ring & collapse state */
+    function updateDock(rawY, force) {
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const y = Math.max(0, Math.min(rawY, max)); /* Clamp iOS overscroll bounce */
+      if (!force && Math.abs(y - dockLastRenderedY) < 0.5) return;
+      dockLastRenderedY = y;
+
       const d = y - dockLastY;
       dockLastY = y;
       if (d !== 0) dockTravel = Math.sign(d) === Math.sign(dockTravel) ? dockTravel + d : d;
-      if (y < 80 || dockTravel < -16) dockEl.classList.remove('is-shrunk');
-      else if (dockTravel > 24) dockEl.classList.add('is-shrunk');
 
-      // highlight the section currently in view (works with PIN TO TOP too)
-      let active = null, best = -Infinity;
+      /* Update circular scroll-progress ring on the collapsed single orb */
+      if (dockRing) {
+        const prog = max > 0 ? y / max : 0;
+        dockRing.style.strokeDashoffset = (DOCK_RING_CIRC * (1 - prog)).toFixed(2);
+      }
+
+      /* Scroll-driven collapse/expand (ignored briefly during click-triggered smooth scroll) */
+      const inProgrammaticScroll = performance.now() < dockProgrammaticUntil;
+      if (y < 80) {
+        dockHoldOpen = false;
+        setDockCollapsed(false);
+      } else if (!inProgrammaticScroll) {
+        if (dockHoldOpen && dockTravel > 34) {
+          dockHoldOpen = false;
+          setDockCollapsed(true);
+        } else if (!dockHoldOpen) {
+          if (dockTravel < -20) setDockCollapsed(false);
+          else if (dockTravel > 22) setDockCollapsed(true);
+        }
+      }
+
+      /* Determine active section currently in view (supports PIN TO TOP reordering) */
+      let active = null;
+      let best = -Infinity;
+      const threshold = window.innerHeight * 0.45;
       dockLinks.forEach(btn => {
-        const top = document.querySelector(btn.dataset.section).getBoundingClientRect().top;
-        if (top <= window.innerHeight * 0.45 && top > best) { best = top; active = btn; }
+        const sectionEl = document.querySelector(btn.dataset.section);
+        if (!sectionEl) return;
+        const top = sectionEl.getBoundingClientRect().top;
+        if (top <= threshold && top > best) {
+          best = top;
+          active = btn;
+        }
       });
       active = active || dockLinks[0];
-      dockLinks.forEach(btn => btn.toggleAttribute('aria-current', btn === active));
-      dockMark.style.width = `${active.offsetWidth}px`;
-      dockMark.style.transform = `translateX(${active.offsetLeft}px)`;
+
+      if (active && (force || active.id !== dockActiveId)) {
+        dockActiveId = active.id;
+        const secSelector = active.dataset.section;
+        const secName = active.dataset.dockName || 'Home';
+
+        dockLinks.forEach(btn => btn.toggleAttribute('aria-current', btn === active));
+        positionDockIndicator();
+
+        /* Swap active icon inside the collapsed single circular element */
+        dockOrbIcons.forEach(icon => {
+          icon.classList.toggle('is-active', icon.dataset.orbIcon === secSelector);
+        });
+
+        /* Smoothly swap tooltip text & ARIA label */
+        if (dockTooltipText) swapTextLabel(dockTooltipText, secName);
+        dockOrbFace.setAttribute('aria-label', `Expand navigation (current section: ${secName})`);
+
+        if (!force) triggerDockShimmer();
+      }
     }
 
-    dockLinks.slice(1).forEach(btn => btn.addEventListener('click', () => {
-      document.querySelector(btn.dataset.section).scrollIntoView({ behavior: 'smooth' });
-    }));
+    /* Unified tab click handlers with smooth scroll guard */
+    dockLinks.forEach(btn => {
+      btn.addEventListener('click', () => {
+        dockProgrammaticUntil = performance.now() + 920;
+        dockHoldOpen = false;
+        dockTravel = 0;
+        const targetSel = btn.dataset.section;
+        dockLinks.forEach(b => b.toggleAttribute('aria-current', b === btn));
+        dockActiveId = btn.id;
+        positionDockIndicator();
+        dockOrbIcons.forEach(icon => {
+          icon.classList.toggle('is-active', icon.dataset.orbIcon === targetSel);
+        });
+        if (dockTooltipText) swapTextLabel(dockTooltipText, btn.dataset.dockName || 'Home');
+        triggerDockShimmer();
+        playTick(520);
+
+        if (targetSel === '#hero-stage-shell') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const target = document.querySelector(targetSel);
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    /* Tapping the collapsed single orb expands the full tab navigation */
+    dockOrbFace.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!dockCollapsed) return;
+      dockHoldOpen = true;
+      dockTravel = 0;
+      setDockCollapsed(false);
+    });
+
+    /* Subtle 3D magnetic icon tilt inside the collapsed liquid-glass orb */
+    dockPill.addEventListener('pointermove', e => {
+      if (!dockCollapsed || state.calmMotion || e.pointerType === 'touch' || !dockOrbTilt) return;
+      const r = dockPill.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const dy = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      dockOrbTilt.style.transform = `translate3d(${(dx * 3.5).toFixed(1)}px, ${(dy * 3.5).toFixed(1)}px, 0) scale(1.08)`;
+    });
+    dockPill.addEventListener('pointerleave', () => {
+      if (dockOrbTilt) dockOrbTilt.style.transform = '';
+    });
+
+    /* Tap outside or press Escape while manually expanded to tuck back into the orb */
+    document.addEventListener('pointerdown', e => {
+      if (!dockHoldOpen || dockCollapsed) return;
+      if (!dockCluster.contains(e.target) && (window.scrollY || 0) >= 80) {
+        dockHoldOpen = false;
+        setDockCollapsed(true);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const menuOpen = !document.getElementById('menu-overlay').classList.contains('invisible');
+      const lbOpen = !document.getElementById('lightbox-modal').classList.contains('invisible');
+      const bookOpen = !document.getElementById('book-drawer').classList.contains('translate-x-full');
+      const custOpen = !document.getElementById('customize-drawer').classList.contains('translate-x-full');
+      if (!menuOpen && !lbOpen && !bookOpen && !custOpen && dockHoldOpen && (window.scrollY || 0) >= 80) {
+        dockHoldOpen = false;
+        setDockCollapsed(true);
+      }
+    });
+
+    /* Re-measure exact widths & glide offset whenever layout or fonts change */
+    window.addEventListener('resize', () => {
+      syncDockMetrics();
+      updateDock(window.scrollY || 0, true);
+    });
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => syncDockMetrics()).observe(dockItemsWrap);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        syncDockMetrics();
+        updateDock(window.scrollY || 0, true);
+      });
+    }
 
     let lastTime = performance.now();
     function tick(now) {
@@ -3139,7 +3851,7 @@
       const t = now * 0.001;
 
       const sy = window.scrollY || 0;
-      updateDock(sy);
+      updateDock(sy, false);
       state.scroll.vel = state.scroll.vel * 0.85 + (sy - state.scroll.lastY) * 0.15;
       state.scroll.lastY = sy;
       const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -3282,7 +3994,6 @@
       });
     });
     document.getElementById('btn-wordmark').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    document.getElementById('dock-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     document.getElementById('hero-launch-btn').addEventListener('click', () => {
       document.getElementById('black-stage-section').scrollIntoView({ behavior: 'smooth' });
     });
@@ -3377,6 +4088,7 @@
       e.currentTarget.classList.toggle('active', state.blackFirst);
       e.currentTarget.textContent = state.blackFirst ? 'PINNED TO TOP' : 'PIN TO TOP';
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => updateDock(window.scrollY || 0, true));
     });
 
     function handleSingleUpload(inputId, mapObj, toastText) {
@@ -3656,343 +4368,295 @@
       shootLikesMap[curId] = entry;
       const padded = String(Math.max(0, Math.min(9999, entry.count))).padStart(4, '0');
       drumStrips.forEach((strip, idx) => {
-        const digitVal = parseInt(padded[idx], 10) || 0;
-        strip.style.transform = `translate3d(0, ${-digitVal * 42}px, 0)`;
+        const digit = parseInt(padded[idx], 10) || 0;
+        strip.style.transform = `translate3d(0, ${-digit * 42}px, 0)`;
       });
       const btn = document.getElementById('flip-like-btn');
-      const svg = document.getElementById('flip-heart-svg');
+      const heartSvg = document.getElementById('flip-heart-svg');
       const led = document.getElementById('flip-led');
       if (btn) {
-        btn.classList.toggle('is-liked', !!entry.liked);
+        btn.classList.toggle('is-liked', entry.liked);
         btn.setAttribute('aria-pressed', entry.liked ? 'true' : 'false');
       }
-      if (svg) {
-        svg.setAttribute('fill', entry.liked ? 'var(--accent)' : 'none');
-        svg.style.color = entry.liked ? 'var(--accent)' : 'currentColor';
+      if (heartSvg) {
+        heartSvg.setAttribute('fill', entry.liked ? 'var(--accent)' : 'none');
+        heartSvg.setAttribute('stroke', entry.liked ? 'var(--accent)' : 'currentColor');
       }
-      if (led) led.classList.toggle('is-on', !!entry.liked);
+      if (led) led.classList.toggle('is-on', entry.liked);
     }
 
-    document.getElementById('flip-like-btn').addEventListener('click', e => {
-      const cur = getCur();
-      const entry = shootLikesMap[cur.id] || { count: 64, liked: false };
+    document.getElementById('flip-like-btn')?.addEventListener('click', e => {
+      const curId = getCur().id;
+      const entry = shootLikesMap[curId] || { count: 64, liked: false };
       entry.liked = !entry.liked;
       entry.count = Math.max(0, entry.count + (entry.liked ? 1 : -1));
-      shootLikesMap[cur.id] = entry;
+      shootLikesMap[curId] = entry;
       safeWriteStorage(LIKES_KEY, shootLikesMap);
       syncFlipCounterUI();
       playTick(entry.liked ? 660 : 420);
-      if (entry.liked) spawnPeakBurst(e.clientX, e.clientY, cur.accent);
-      showToast(entry.liked ? `LIKED ${cur.title.toUpperCase()}` : 'LIKE REMOVED');
+      if (entry.liked) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnPeakBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, getCur().accent);
+        showToast(`${getCur().title.toUpperCase()} LIKED`);
+      }
     });
 
     /* =========================================================================
-       WIDGET 2: 3-WAY THEME SWITCH (Light / Auto / Dark Detents)
+       WIDGET 2: 3-WAY THEME SWITCH (Light / Auto / Dark Detent Slider)
        ========================================================================= */
-    const DETENT_INDEX = { light: 0, auto: 1, dark: 2 };
-
-    function applyThreeWayTheme(mode, persist = true) {
-      const thumb = document.getElementById('theme-detent-thumb');
-      const idx = DETENT_INDEX[mode] ?? 1;
-      if (thumb) thumb.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
-
-      document.querySelectorAll('.theme-detent-btn').forEach(btn => {
-        btn.setAttribute('aria-pressed', btn.dataset.mode === mode ? 'true' : 'false');
-      });
-
-      let targetTheme = 'sage';
-      if (mode === 'light') targetTheme = 'paper';
-      else if (mode === 'dark') targetTheme = 'dark';
-      else {
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        targetTheme = prefersDark ? 'dark' : 'sage';
-      }
-
-      document.body.dataset.theme = targetTheme;
-      syncThemeMeta(targetTheme);
-      document.querySelectorAll('#theme-swatches button').forEach(b => {
-        b.classList.toggle('active', b.dataset.themePick === targetTheme);
-      });
-      if (persist) safeWriteStorage(THEME_MODE_KEY, mode);
-    }
+    const detentButtons = Array.from(document.querySelectorAll('.theme-detent-btn'));
+    const detentThumb = document.getElementById('theme-detent-thumb');
 
     function syncThemeDetentFromTheme(themeName) {
-      const mode = themeName === 'dark' ? 'dark' : (themeName === 'paper' ? 'light' : 'auto');
-      applyThreeWayTheme(mode, false);
+      let mode = 'auto';
+      if (themeName === 'paper' || themeName === 'cream') mode = 'light';
+      else if (themeName === 'dark') mode = 'dark';
+      const idxMap = { light: 0, auto: 1, dark: 2 };
+      if (detentThumb) detentThumb.style.transform = `translate3d(${idxMap[mode] * 100}%, 0, 0)`;
+      detentButtons.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.mode === mode ? 'true' : 'false'));
     }
 
-    document.querySelectorAll('.theme-detent-btn').forEach(btn => {
+    detentButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        applyThreeWayTheme(btn.dataset.mode, true);
-        playTick(540);
-        showToast(`THEME SWITCH: ${btn.dataset.mode.toUpperCase()}`);
+        const mode = btn.dataset.mode;
+        const themeMap = { light: 'paper', auto: 'sage', dark: 'dark' };
+        const targetTheme = themeMap[mode] || 'sage';
+        document.body.dataset.theme = targetTheme;
+        syncThemeMeta(targetTheme);
+        safeWriteStorage(THEME_MODE_KEY, targetTheme);
+        document.querySelectorAll('#theme-swatches button').forEach(b => b.classList.toggle('active', b.dataset.themePick === targetTheme));
+        syncThemeDetentFromTheme(targetTheme);
+        playTick(mode === 'dark' ? 360 : (mode === 'light' ? 620 : 490));
       });
     });
 
-    const savedThemeMode = safeReadStorage(THEME_MODE_KEY);
-    if (savedThemeMode && DETENT_INDEX[savedThemeMode] !== undefined) {
-      applyThreeWayTheme(savedThemeMode, false);
+    /* Restore saved theme preference on load */
+    const savedTheme = safeReadStorage(THEME_MODE_KEY);
+    if (savedTheme && THEME_META_COLORS[savedTheme]) {
+      document.body.dataset.theme = savedTheme;
+      syncThemeMeta(savedTheme);
+      document.querySelectorAll('#theme-swatches button').forEach(b => b.classList.toggle('active', b.dataset.themePick === savedTheme));
+      syncThemeDetentFromTheme(savedTheme);
     }
 
     /* =========================================================================
-       WIDGET 3: SEND KEY COMPOSER (Hardware Keycap Quick Note)
+       WIDGET 3: SEND KEY COMPOSER (Tactile Quick Shoot Note Keycap + Dissolve Clear)
        ========================================================================= */
     const quickNoteInput = document.getElementById('quick-note-input');
     const quickNoteWrap = document.getElementById('quick-note-wrap');
     const quickNoteClear = document.getElementById('quick-note-clear');
     const quickSendKey = document.getElementById('quick-send-key');
     const sendKeyStatus = document.getElementById('send-key-status');
-    const bkNotes = document.getElementById('bk-notes');
 
-    function syncQuickNoteState() {
-      if (!quickNoteInput || !quickNoteWrap) return;
-      quickNoteWrap.classList.toggle('has-value', quickNoteInput.value.trim().length > 0);
-    }
-    if (quickNoteInput) quickNoteInput.addEventListener('input', syncQuickNoteState);
-    if (quickNoteClear && quickNoteInput) {
-      quickNoteClear.addEventListener('click', () => {
-        quickNoteInput.classList.add('is-dissolving');
-        setTimeout(() => {
-          quickNoteInput.value = '';
-          syncQuickNoteState();
-          quickNoteInput.classList.remove('is-dissolving');
-          quickNoteInput.focus();
-        }, 220);
-      });
-    }
-
-    function triggerSendKey() {
-      const text = (quickNoteInput && quickNoteInput.value.trim()) || `Holding ${getCur().title} slot with ${state.handle}`;
-      quickSendKey.classList.add('is-pressed');
-      if (sendKeyStatus) sendKeyStatus.textContent = 'SENT ✓';
-      if (bkNotes) {
-        bkNotes.value = bkNotes.value ? `${bkNotes.value}\n${text}` : text;
+    function syncQuickNoteHasVal() {
+      if (quickNoteWrap && quickNoteInput) {
+        quickNoteWrap.classList.toggle('has-value', quickNoteInput.value.trim().length > 0);
       }
-      playTick(720);
-      showToast('QUICK NOTE ATTACHED TO BRIEF');
-      setTimeout(() => {
-        quickSendKey.classList.remove('is-pressed');
-        if (quickNoteInput) {
-          quickNoteInput.classList.add('is-dissolving');
-          setTimeout(() => {
-            quickNoteInput.value = '';
-            syncQuickNoteState();
-            quickNoteInput.classList.remove('is-dissolving');
-          }, 220);
-        }
-        setTimeout(() => {
-          if (sendKeyStatus) sendKeyStatus.textContent = 'READY';
-        }, 1200);
-      }, 220);
     }
 
-    if (quickSendKey) quickSendKey.addEventListener('click', triggerSendKey);
-    if (quickNoteInput) {
-      quickNoteInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          triggerSendKey();
-        }
-      });
+    quickNoteInput?.addEventListener('input', syncQuickNoteHasVal);
+    quickNoteClear?.addEventListener('click', () => {
+      if (!quickNoteInput || !quickNoteInput.value) return;
+      quickNoteInput.classList.add('is-dissolving');
+      playTick(440);
+      setTimeout(() => {
+        quickNoteInput.value = '';
+        quickNoteInput.classList.remove('is-dissolving');
+        syncQuickNoteHasVal();
+        quickNoteInput.focus();
+      }, 220);
+    });
+
+    function triggerQuickSendKey() {
+      if (!quickNoteInput || !quickSendKey) return;
+      const note = quickNoteInput.value.trim();
+      if (!note) {
+        triggerErrorShake(quickNoteInput.closest('.send-key-shell') || quickNoteInput);
+        showToast('TYPE A QUICK NOTE FIRST', '!');
+        return;
+      }
+      quickSendKey.classList.add('is-pressed');
+      setTimeout(() => quickSendKey.classList.remove('is-pressed'), 160);
+      const bkNotes = document.getElementById('bk-notes');
+      if (bkNotes) bkNotes.value = bkNotes.value ? `${bkNotes.value}\n${note}` : note;
+      quickNoteInput.classList.add('is-dissolving');
+      setTimeout(() => {
+        quickNoteInput.value = '';
+        quickNoteInput.classList.remove('is-dissolving');
+        syncQuickNoteHasVal();
+      }, 220);
+      if (sendKeyStatus) {
+        sendKeyStatus.textContent = 'QUEUED ✓';
+        setTimeout(() => { sendKeyStatus.textContent = 'READY'; }, 2000);
+      }
+      const r = quickSendKey.getBoundingClientRect();
+      spawnPeakBurst(r.left + r.width / 2, r.top + r.height / 2, getCur().accent);
+      playTick(720);
+      showToast('NOTE ADDED TO BRIEF', '✓');
     }
+
+    quickSendKey?.addEventListener('click', triggerQuickSendKey);
+    quickNoteInput?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerQuickSendKey();
+      }
+    });
 
     document.querySelectorAll('#accent-swatches button').forEach(btn => {
       btn.addEventListener('click', () => {
         state.accentOverride = btn.dataset.accent;
-        document.querySelectorAll('#accent-swatches button').forEach(b => {
-          const isMatch = b === btn;
-          if (b.dataset.accent === 'AUTO') {
-            b.classList.toggle('active', isMatch);
-          } else {
-            b.classList.toggle('ring-2', isMatch);
-            b.classList.toggle('ring-offset-2', isMatch);
-            b.classList.toggle('ring-[var(--ink)]', isMatch);
-            b.classList.toggle('scale-110', isMatch);
-          }
-        });
         applyAccent();
-        showToast(state.accentOverride === 'AUTO' ? 'ACCENT MATCHED TO SHOOT' : 'ACCENT UPDATED');
+        document.querySelectorAll('#accent-swatches button').forEach(b => b.classList.toggle('active', b === btn));
       });
     });
 
     document.getElementById('opt-motion-toggle').addEventListener('click', e => {
       state.calmMotion = !state.calmMotion;
       document.body.classList.toggle('calm-motion', state.calmMotion);
-      e.currentTarget.textContent = state.calmMotion ? 'Calm Motion' : 'Full Flowing';
       e.currentTarget.classList.toggle('active', !state.calmMotion);
-      updateScrubTexts();
+      e.currentTarget.textContent = state.calmMotion ? 'Calm Motion' : 'Full Flowing';
     });
     document.getElementById('opt-marquee-toggle').addEventListener('click', e => {
       state.marqueeOn = !state.marqueeOn;
-      document.getElementById('marquee-section').classList.toggle('hidden', !state.marqueeOn);
-      e.currentTarget.textContent = `Marquee: ${state.marqueeOn ? 'ON' : 'OFF'}`;
       e.currentTarget.classList.toggle('active', state.marqueeOn);
+      e.currentTarget.textContent = `Marquee: ${state.marqueeOn ? 'ON' : 'OFF'}`;
     });
     document.getElementById('opt-scrub-toggle').addEventListener('click', e => {
       state.scrubOn = !state.scrubOn;
-      e.currentTarget.textContent = `Scroll Scrub: ${state.scrubOn ? 'ON' : 'OFF'}`;
       e.currentTarget.classList.toggle('active', state.scrubOn);
+      e.currentTarget.textContent = `Scroll Scrub: ${state.scrubOn ? 'ON' : 'OFF'}`;
       updateScrubTexts();
     });
     document.getElementById('opt-peak-toggle').addEventListener('click', e => {
       state.peakFxOn = !state.peakFxOn;
-      e.currentTarget.textContent = `Peak-End FX: ${state.peakFxOn ? 'ON' : 'OFF'}`;
       e.currentTarget.classList.toggle('active', state.peakFxOn);
+      e.currentTarget.textContent = `Peak-End FX: ${state.peakFxOn ? 'ON' : 'OFF'}`;
     });
     document.getElementById('opt-cursor-toggle').addEventListener('click', e => {
       state.cursorOn = !state.cursorOn;
       document.getElementById('custom-cursor').classList.toggle('enabled', state.cursorOn);
-      e.currentTarget.textContent = `Custom Cursor: ${state.cursorOn ? 'ON' : 'OFF'}`;
       e.currentTarget.classList.toggle('active', state.cursorOn);
+      e.currentTarget.textContent = `Custom Cursor: ${state.cursorOn ? 'ON' : 'OFF'}`;
     });
 
     document.getElementById('prof-wordmark').addEventListener('input', e => {
       applySplitText(document.getElementById('btn-wordmark'), e.target.value || 'frame.ww');
     });
     document.getElementById('prof-handle').addEventListener('input', e => {
-      const val = e.target.value || DEFAULT_HANDLE;
-      state.handle = val;
-      state.shoots.forEach(s => { s.cosplayer = val; });
+      state.handle = e.target.value || DEFAULT_HANDLE;
       syncHandleUI();
+      document.getElementById('wm-handle').textContent = state.handle;
       renderMarquee();
     });
     document.getElementById('prof-copyright').addEventListener('input', e => {
-      document.getElementById('bc-copyright').textContent = e.target.value || `© 2026 ${state.handle} · FRAME.WW`;
+      document.getElementById('bc-copyright').textContent = e.target.value || `© 2026 ${state.handle}`;
     });
 
     document.getElementById('btn-add-shoot').addEventListener('click', () => {
-      const titleInput = document.getElementById('new-shoot-title');
-      const subInput = document.getElementById('new-shoot-sub');
-      const accentHex = document.getElementById('new-shoot-accent').value || '#e0a96d';
-      const title = titleInput.value.trim();
-      if (!title) { showToast('ENTER A CHARACTER TITLE'); return; }
-      const rgb = hexToRGB(accentHex);
+      const title = document.getElementById('new-shoot-title').value.trim();
+      const sub = document.getElementById('new-shoot-sub').value.trim() || 'Editorial Cosplay Set';
+      const accent = document.getElementById('new-shoot-accent').value || '#e0a96d';
+      if (!title) {
+        triggerErrorShake(document.getElementById('new-shoot-title'));
+        showToast('ENTER A CHARACTER TITLE', '!');
+        return;
+      }
+      const rgb = hexToRGB(accent);
       const newShoot = {
-        id: title.toLowerCase().replace(/[^a-z0-9]/g, '') + '-' + Date.now(),
+        id: `custom_${Date.now()}`,
         title: title,
-        subtitle: subInput.value.trim() || 'Custom Studio Editorial',
+        subtitle: sub,
         series: 'WUTHERING WAVES',
         year: '2026',
         cosplayer: state.handle,
-        role: 'CUSTOM CONCEPT / GRADE',
-        location: 'STUDIO STAGE',
-        accent: accentHex,
+        role: 'CONCEPT / SHOOT / GRADE',
+        location: 'CUSTOM STUDIO SET',
+        accent: accent,
         accentRGB: rgb,
-        bgDark: '#111014',
-        bgGlow: accentHex,
-        lore: `CUSTOM COSPLAY EDITORIAL FOR ${title.toUpperCase()} BY ${state.handle.toUpperCase()}.`,
-        iso: '200', shutter: '1/250S', aperture: 'F/1.8', focal: '50MM', lights: 'CUSTOM RIG',
+        bgDark: '#12100d',
+        bgGlow: accent,
+        lore: `CUSTOM ${title.toUpperCase()} PHOTOSHOOT SET BY ${state.handle}. UPLOAD YOUR OWN HERO, STAGE, RAW/FINAL, AND GALLERY FRAMES TO MAKE IT YOURS.`,
+        iso: '200', shutter: '1/250S', aperture: 'F/1.4', focal: '85MM', lights: 'STUDIO RIG',
         frames: [
           { cat: 'PORTRAIT', label: `${title} Key Portrait`, exif: '85MM · F/1.4', span: 'md:col-span-7 aspect-[16/10]' },
-          { cat: 'DETAIL', label: 'Craft Detail', exif: '90MM · F/2.8', span: 'md:col-span-5 aspect-[4/5]' }
+          { cat: 'DETAIL', label: 'Prop & Trim Detail', exif: '90MM · F/2.8', span: 'md:col-span-5 aspect-[4/5]' },
+          { cat: 'ACTION', label: 'Motion Frame', exif: '35MM · F/2.0', span: 'md:col-span-6 aspect-[16/10]' },
+          { cat: 'BTS', label: 'Studio Setup', exif: '24MM · F/2.8', span: 'md:col-span-6 aspect-[16/10]' }
         ],
-        props: [{ name: 'PRIMARY PROP', note: 'Custom crafted piece for this shoot' }],
-        palette: [{ name: 'KEY ACCENT', hex: accentHex }, { name: 'OBSIDIAN', hex: '#111014' }],
-        testimonials: [{ name: state.handle, role: 'COSPLAYER', quote: `"EXCITED TO SHARE THIS ${title.toUpperCase()} EDITORIAL SET."` }]
+        props: [{ name: 'HERO PROP', note: 'Custom crafted cosplay accessory' }],
+        palette: [{ name: 'ACCENT', hex: accent }, { name: 'NOIR BASE', hex: '#12100d' }],
+        testimonials: [{ name: state.handle, role: 'COSPLAYER', quote: '"CUSTOM SET ADDED TO THE ARCHIVE."' }]
       };
       state.shoots.push(newShoot);
       safeWriteStorage(STORAGE_KEY, state.shoots);
-      titleInput.value = '';
-      subInput.value = '';
+      document.getElementById('new-shoot-title').value = '';
+      document.getElementById('new-shoot-sub').value = '';
+      selectShoot(state.shoots.length - 1, false);
       closeCustomize();
-      selectShoot(state.shoots.length - 1, true);
       showToast(`${title.toUpperCase()} ADDED`);
     });
 
-    let resetArmed = false;
-    document.getElementById('btn-reset-defaults').addEventListener('click', e => {
-      if (!resetArmed) {
-        resetArmed = true;
-        e.currentTarget.textContent = 'CLICK AGAIN TO RESET';
-        setTimeout(() => { resetArmed = false; e.currentTarget.textContent = 'RESET SAVED DATA'; }, 3200);
-        return;
-      }
-      resetArmed = false;
+    document.getElementById('btn-reset-defaults').addEventListener('click', () => {
       try {
         localStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(LIKES_KEY);
         localStorage.removeItem(THEME_MODE_KEY);
       } catch (err) { /* ignore */ }
       state.shoots = DEFAULT_SHOOTS.map(s => ({ ...s }));
-      state.idx = 0; state.tIdx = 0; state.handle = DEFAULT_HANDLE; state.accentOverride = 'AUTO'; state.filter = 'ALL';
-      state.customHero = {}; state.customBC = {}; state.customGallery = {}; state.customRaw = {}; state.customFinal = {}; state.customPortrait = {};
-      document.querySelectorAll('#gallery-filters button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'ALL'));
-      document.getElementById('prof-wordmark').value = 'frame.ww';
-      applySplitText(document.getElementById('btn-wordmark'), 'frame.ww');
+      state.handle = DEFAULT_HANDLE;
+      state.customHero = {};
+      state.customBC = {};
+      state.customGallery = {};
+      state.customRaw = {};
+      state.customFinal = {};
+      state.customPortrait = {};
+      state.idx = 0;
       document.getElementById('prof-handle').value = DEFAULT_HANDLE;
-      document.getElementById('prof-copyright').value = '© 2026 @okkyuii · FRAME.WW';
-      document.getElementById('bc-copyright').textContent = '© 2026 @okkyuii · FRAME.WW';
-      document.body.dataset.theme = 'sage';
-      syncThemeMeta('sage');
-      syncThemeDetentFromTheme('sage');
-      document.querySelectorAll('#theme-swatches button').forEach(b => b.classList.toggle('active', b.dataset.themePick === 'sage'));
-      document.querySelectorAll('#accent-swatches button').forEach(b => {
-        if (b.dataset.accent === 'AUTO') b.classList.add('active');
-        else b.classList.remove('ring-2', 'ring-offset-2', 'ring-[var(--ink)]', 'scale-110');
-      });
-      const bkChar = document.getElementById('bk-char');
-      if (bkChar) delete bkChar.dataset.userEdited;
-      e.currentTarget.textContent = 'RESET SAVED DATA';
-      closeCustomize();
       renderAll();
+      closeCustomize();
       showToast('DEFAULTS RESTORED');
     });
 
-    window.addEventListener('keydown', e => {
-      const lbOpen = !document.getElementById('lightbox-modal').classList.contains('invisible');
-      if (e.key === 'Escape') {
-        closeLightbox(); closeMenu(); closeBook(); closeCustomize();
-        const card = document.getElementById('bc-card');
-        if (card.classList.contains('is-expanded')) {
-          card.classList.remove('is-expanded');
-          document.body.style.overflow = '';
-          document.getElementById('btn-expand-bc').textContent = 'EXPAND FULLSCREEN ↗';
-        }
-      } else if (lbOpen && e.key === 'ArrowRight') openLightbox(state.lbIdx + 1);
-      else if (lbOpen && e.key === 'ArrowLeft') openLightbox(state.lbIdx - 1);
-      else if (!e.target.matches('input, textarea, [contenteditable="true"]')) {
-        if (e.key === 'ArrowRight') selectShoot(state.idx + 1, false);
-        else if (e.key === 'ArrowLeft') selectShoot(state.idx - 1, false);
-      }
-    });
-
-    bindInteractiveTilt();
-    bindMagneticButtons();
-
-    let appBooted = false;
-    function bootApp() {
-      if (appBooted) return;
-      appBooted = true;
-      applySplitText(document.getElementById('btn-wordmark'), 'frame.ww');
-      renderAll();
-      requestAnimationFrame(tick);
-      let pct = 0;
-      const dot = document.getElementById('preloader-dot');
+    function runPreloader() {
       const countEl = document.getElementById('preloader-count');
-      const statusEl = document.getElementById('preloader-status');
-      const preloaderEl = document.getElementById('preloader');
-      const finishPreloader = () => {
-        if (!preloaderEl || preloaderEl.classList.contains('done')) return;
-        if (countEl) countEl.textContent = '100';
-        if (statusEl) statusEl.textContent = 'READY';
-        if (dot) dot.style.transform = 'scale(0.6)';
-        setTimeout(() => {
-          if (dot) dot.style.transform = 'scale(2.8)';
-          preloaderEl.classList.add('done');
-          document.body.classList.add('app-ready');
-        }, 190);
-      };
+      const dotEl = document.getElementById('preloader-dot');
+      const preloader = document.getElementById('preloader');
+      let finished = false;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        countEl.textContent = '100';
+        dotEl.style.transform = 'scale(14)';
+        document.body.classList.add('app-ready');
+        setTimeout(() => { preloader.classList.add('done'); }, 220);
+      }
+      let pct = 0;
       const timer = setInterval(() => {
-        pct = Math.min(100, pct + Math.floor(Math.random() * 14 + 10));
-        if (countEl) countEl.textContent = String(pct).padStart(2, '0');
-        if (pct >= 100) { clearInterval(timer); finishPreloader(); }
+        pct = Math.min(100, pct + Math.floor(14 + Math.random() * 18));
+        countEl.textContent = String(pct).padStart(2, '0');
+        dotEl.style.transform = `scale(${(1 + pct * 0.015).toFixed(2)})`;
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(finish, 180);
+        }
       }, 60);
-      setTimeout(() => { clearInterval(timer); finishPreloader(); }, 2800);
+      setTimeout(finish, 1900);
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
-    else bootApp();
-    window.addEventListener('load', bootApp);
+    try {
+      applySplitText(document.getElementById('btn-wordmark'), 'frame.ww');
+      renderAll();
+      syncDockMetrics();
+      updateDock(window.scrollY || 0, true);
+      bindInteractiveTilt();
+      bindMagneticButtons();
+      requestAnimationFrame(tick);
+      runPreloader();
+    } catch (err) {
+      const pre = document.getElementById('preloader');
+      if (pre) pre.classList.add('done');
+    }
   </script>
 </body>
 </html>
