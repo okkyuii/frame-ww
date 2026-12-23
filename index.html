@@ -530,6 +530,9 @@
         width: 46px;
         height: 44px;
       }
+      #dock-indicator {
+        width: 46px;
+      }
     }
 
     .dock-item:hover {
@@ -1615,7 +1618,7 @@
     <!-- SECTION 2: BLACK DRAG CAROUSEL -->
     <section id="black-stage-section" style="order: 3;" class="w-full px-5 sm:px-8 pt-14 sm:pt-20 pb-8">
       <div id="bc-card"
-           class="reveal-solid relative isolate w-full h-[76svh] min-h-[500px] max-h-[780px] rounded-[24px] bg-[#000000] text-[#f3f4ef] overflow-hidden flex flex-col justify-between shadow-tint-strong select-none touch-none"
+           class="reveal-solid relative isolate w-full h-[76svh] min-h-[500px] max-h-[780px] rounded-[24px] bg-[#000000] text-[#f3f4ef] overflow-hidden flex flex-col justify-between shadow-tint-strong select-none touch-pan-y"
            data-cursor-icon="↕" data-cursor-label="CLICK &amp; DRAG">
 
         <div class="absolute inset-x-[7%] sm:inset-x-[11%] inset-y-[12%] rounded-[4px] overflow-hidden bg-[#080808]">
@@ -2061,13 +2064,13 @@
 
       <div id="book-packages" class="grid grid-cols-1 gap-2">
         <button type="button" class="choice-btn active p-3 rounded-[10px] text-left cursor-pointer" data-pkg="MINI CON SET">
-          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">MINI CON SET</span><span class="whitespace-nowrap">45 MIN · 10</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">MINI CON SET</span><span class="whitespace-nowrap">45 MIN · 10 EDITS</span></div>
         </button>
         <button type="button" class="choice-btn p-3 rounded-[10px] text-left cursor-pointer" data-pkg="STUDIO EDITORIAL">
-          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">STUDIO EDITORIAL</span><span class="whitespace-nowrap">2 HR · 20</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">STUDIO EDITORIAL</span><span class="whitespace-nowrap">2 HR · 20 EDITS</span></div>
         </button>
         <button type="button" class="choice-btn p-3 rounded-[10px] text-left cursor-pointer" data-pkg="FULL CONCEPT">
-          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">FULL CONCEPT + HAZE</span><span class="whitespace-nowrap">4 HR · 35</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">FULL CONCEPT + HAZE</span><span class="whitespace-nowrap">4 HR · 35 EDITS</span></div>
         </button>
       </div>
 
@@ -2783,7 +2786,7 @@
       scrubOn: true,
       peakFxOn: true,
       cursorOn: true,
-      calmMotion: false,
+      calmMotion: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || false,
       blackFirst: false,
       soundOn: false,
       lbIdx: 0,
@@ -2810,6 +2813,9 @@
       audioNodes: null
     };
 
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
     function getCur() { return state.shoots[state.idx % state.shoots.length]; }
     function getNext() { return state.shoots[(state.idx + 1) % state.shoots.length]; }
     function getPrev() { return state.shoots[(state.idx - 1 + state.shoots.length) % state.shoots.length]; }
@@ -2985,13 +2991,20 @@
        CLIPBOARD, TOAST, TEXT & PARTICLE HELPERS
        ========================================================================= */
     function copyTextSafe(text, toastMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(toastMsg || 'COPIED');
+        }).catch(() => fallbackCopy(text, toastMsg));
+        return;
+      }
+      fallbackCopy(text, toastMsg);
+    }
+    function fallbackCopy(text, toastMsg) {
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).catch(() => {});
-        }
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
@@ -3438,8 +3451,8 @@
         meta.className = 'absolute inset-x-0 bottom-0 p-5 flex items-end justify-between text-[#f2f3ee] z-10';
         meta.innerHTML = `
           <div>
-            <p class="mono-ui text-white/75">${f.cat} · ${f.exif || ''}</p>
-            <h4 class="display-font text-xl font-medium mt-0.5">${f.label}</h4>
+            <p class="mono-ui text-white/75">${escapeHtml(f.cat)} · ${escapeHtml(f.exif || '')}</p>
+            <h4 class="display-font text-xl font-medium mt-0.5">${escapeHtml(f.label)}</h4>
           </div>
           <span class="mono-ui px-2.5 py-1 rounded-full bg-white/14 backdrop-blur-sm group-hover:bg-white group-hover:text-black transition-colors whitespace-nowrap">↗</span>
         `;
@@ -3460,7 +3473,7 @@
           const div = document.createElement('div');
           div.className = 'reveal-solid in-view rounded-[18px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] shadow-tint p-5 space-y-2';
           div.style.transitionDelay = `${idx * 65}ms`;
-          div.innerHTML = `<p class="mono-ui opacity-60">PROP 0${idx + 1}</p><h4 class="display-font text-xl font-medium">${p.name}</h4><p class="mono-ui opacity-78">${p.note}</p>`;
+          div.innerHTML = `<p class="mono-ui opacity-60">PROP 0${idx + 1}</p><h4 class="display-font text-xl font-medium">${escapeHtml(p.name)}</h4><p class="mono-ui opacity-78">${escapeHtml(p.note)}</p>`;
           propsGrid.appendChild(div);
         });
       }
@@ -3585,7 +3598,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `flex items-baseline justify-between text-left py-2 border-b border-white/10 hover:pl-3 transition-all cursor-pointer group ${i === state.idx ? 'text-[var(--accent)]' : 'text-white'}`;
-        btn.innerHTML = `<span class="ww-condensed text-4xl sm:text-6xl">${s.title}</span><span class="mono-ui text-white/65 group-hover:text-white tabular-nums">0${i + 1} · ${s.subtitle}</span>`;
+        btn.innerHTML = `<span class="ww-condensed text-4xl sm:text-6xl">${escapeHtml(s.title)}</span><span class="mono-ui text-white/65 group-hover:text-white tabular-nums">0${i + 1} · ${escapeHtml(s.subtitle)}</span>`;
         btn.addEventListener('click', (e) => {
           closeMenu();
           transitionToShoot(i, e.clientX, e.clientY);
@@ -4402,7 +4415,7 @@
         btn.classList.add('active');
         document.body.dataset.theme = picked;
         syncThemeMeta(picked);
-        const mapped = picked === 'dark' ? 'dark' : (picked === 'paper' ? 'light' : 'auto');
+        const mapped = picked === 'dark' ? 'dark' : (picked === 'paper' ? 'light' : (picked === 'cream' ? 'cream' : 'auto'));
         if (typeof applyThemeMode === 'function') applyThemeMode(mapped, true);
       });
     });
@@ -4613,10 +4626,11 @@
     const themeDetentThumb = document.getElementById('theme-detent-thumb');
     const THEME_MODE_ORDER = ['light', 'auto', 'dark'];
     function applyThemeMode(mode, silent) {
-      const idx = Math.max(0, THEME_MODE_ORDER.indexOf(mode));
+      const detentMode = mode === 'cream' ? 'light' : mode;
+      const idx = Math.max(0, THEME_MODE_ORDER.indexOf(detentMode));
       if (themeDetentThumb) themeDetentThumb.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
-      themeDetentBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-      const themeName = mode === 'light' ? 'paper' : (mode === 'dark' ? 'dark' : 'sage');
+      themeDetentBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === detentMode)));
+      const themeName = mode === 'light' ? 'paper' : (mode === 'dark' ? 'dark' : (mode === 'cream' ? 'cream' : 'sage'));
       document.body.dataset.theme = themeName;
       syncThemeMeta(themeName);
       document.querySelectorAll('#theme-swatches button').forEach(sw => {
@@ -4742,6 +4756,11 @@
         if (savedThemeMode && THEME_MODE_ORDER.includes(savedThemeMode)) {
           applyThemeMode(savedThemeMode, true);
         }
+        if (state.calmMotion) {
+          document.body.classList.add('calm-motion');
+          const mt = document.getElementById('opt-motion-toggle');
+          if (mt) { mt.textContent = 'Calm Reduced'; mt.classList.remove('active'); }
+        }
         setDockTabIndex(false);
         updateDock(window.scrollY || 0, true);
       } catch (err) {
@@ -4759,7 +4778,7 @@
       setTimeout(() => {
         clearInterval(pInterval);
         finishPreloader();
-      }, 1500);
+      }, 1200);
     }
 
     if (document.readyState === 'loading') {
