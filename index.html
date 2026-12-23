@@ -1073,6 +1073,137 @@
       clip-path: circle(160% at var(--cx, 50%) var(--cy, 50%));
     }
 
+
+    /* =========================================================================
+       SMOOTH MOTION SYSTEM & BLACK STAGE CHOREOGRAPHY
+       ========================================================================= */
+    :root {
+      --ease-fluid: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-silk: cubic-bezier(0.25, 0.8, 0.25, 1);
+      --ease-spring-soft: cubic-bezier(0.22, 1.28, 0.36, 1);
+    }
+
+    @keyframes stageAuraPulse {
+      0%, 100% {
+        opacity: 0.22;
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        opacity: 0.38;
+        transform: scale(1.05) rotate(6deg);
+      }
+    }
+
+    @keyframes stageEdgeFloat {
+      0%, 100% {
+        transform: translateY(-50%) rotate(180deg) translateX(0px);
+      }
+      50% {
+        transform: translateY(-50%) rotate(180deg) translateX(3px);
+      }
+    }
+
+    @keyframes badgeIdleBreath {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.04);
+      }
+    }
+
+    #bc-tacet-svg {
+      transform-origin: center center;
+      animation: stageAuraPulse 9s var(--ease-fluid) infinite;
+      will-change: transform, opacity;
+    }
+
+    #bc-book-edge {
+      animation: stageEdgeFloat 4.6s var(--ease-fluid) infinite;
+    }
+
+    #bc-drag-badge:hover #bc-drag-circle {
+      animation: none;
+      transform: scale(1.12);
+    }
+
+    #bc-drag-circle {
+      animation: badgeIdleBreath 3.6s var(--ease-fluid) infinite;
+      transition: transform 0.36s var(--ease-spring-soft), box-shadow 0.3s ease;
+    }
+
+    #bc-prev, #bc-active, #bc-next {
+      transition:
+        color 0.34s var(--ease-fluid),
+        opacity 0.34s var(--ease-fluid),
+        transform 0.46s var(--ease-spring-soft),
+        text-shadow 0.34s var(--ease-fluid);
+      will-change: transform, opacity;
+    }
+
+    #bc-active:hover {
+      transform: translate3d(8px, 0, 0) scale(1.015);
+    }
+
+    #bc-prev:hover, #bc-next:hover {
+      transform: translate3d(5px, 0, 0);
+    }
+
+    .choice-btn,
+    .pill-tab,
+    header button,
+    footer button {
+      transition:
+        background-color 0.24s var(--ease-fluid),
+        color 0.24s var(--ease-fluid),
+        border-color 0.24s var(--ease-fluid),
+        box-shadow 0.28s var(--ease-fluid),
+        opacity 0.24s var(--ease-fluid),
+        transform 0.34s var(--ease-spring-soft);
+    }
+
+    .gallery-card,
+    .reveal-up,
+    .reveal-solid,
+    .exif-cell,
+    .footer-link-stagger {
+      transition-timing-function: var(--ease-fluid) !important;
+    }
+
+    #custom-cursor {
+      transition: opacity 0.24s var(--ease-fluid);
+    }
+
+    #cursor-circle,
+    #cursor-pill {
+      transition:
+        transform 0.32s var(--ease-spring-soft),
+        background-color 0.24s var(--ease-fluid),
+        color 0.24s var(--ease-fluid);
+    }
+
+    #custom-cursor.is-active-target #cursor-circle {
+      transform: scale(1.14);
+    }
+
+    #custom-cursor.is-active-target #cursor-pill {
+      transform: translate3d(2px, 0, 0);
+    }
+
+    .calm-motion #bc-tacet-svg,
+    .calm-motion #bc-book-edge,
+    .calm-motion #bc-drag-circle {
+      animation: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bc-tacet-svg,
+      #bc-book-edge,
+      #bc-drag-circle {
+        animation: none !important;
+      }
+    }
+
     /* =========================================================================
        FLIP-DIGIT LIKE COUNTER, 3-WAY THEME SWITCH & SEND KEY COMPOSER
        ========================================================================= */
@@ -3768,8 +3899,9 @@
         stack.style.transform = `translate3d(0, 0, 0) skewY(${(state.calmMotion ? 0 : vClamp * -0.06).toFixed(2)}deg)`;
       }
 
-      state.cursor.x += (state.cursor.tx - state.cursor.x) * 0.18;
-      state.cursor.y += (state.cursor.ty - state.cursor.y) * 0.18;
+      const cLerp = state.calmMotion ? 1 : 0.13;
+      state.cursor.x += (state.cursor.tx - state.cursor.x) * cLerp;
+      state.cursor.y += (state.cursor.ty - state.cursor.y) * cLerp;
       const curEl = document.getElementById('custom-cursor');
       if (curEl) {
         curEl.style.transform = `translate3d(${(state.cursor.x + 12).toFixed(1)}px, ${(state.cursor.y + 12).toFixed(1)}px, 0)`;
@@ -3852,9 +3984,11 @@
 
         const target = e.target.closest('[data-cursor-label]');
         if (target) {
+          curEl.classList.add('is-active-target');
           document.getElementById('cursor-pill').textContent = target.dataset.cursorLabel;
           document.getElementById('cursor-circle').textContent = target.dataset.cursorIcon || '↗';
         } else {
+          curEl.classList.remove('is-active-target');
           document.getElementById('cursor-pill').textContent = 'SCROLL, SCROLL';
           document.getElementById('cursor-circle').textContent = '↓';
         }
@@ -4177,14 +4311,36 @@
     };
     dragZone.addEventListener('pointerup', endDrag);
     dragZone.addEventListener('pointercancel', endDrag);
-    document.getElementById('bc-prev').addEventListener('click', () => { state.idx = (state.idx - 1 + state.shoots.length) % state.shoots.length; playTick(190); renderAll(); });
-    document.getElementById('bc-next').addEventListener('click', () => { state.idx = (state.idx + 1) % state.shoots.length; playTick(260); renderAll(); });
+    function animateStageStep(dir) {
+      if (titleStack && !state.calmMotion) {
+        titleStack.style.transition = 'transform 0.22s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.18s ease';
+        titleStack.style.opacity = '0.35';
+        titleStack.style.transform = `translate3d(0, ${dir * 26}px, 0)`;
+        setTimeout(() => {
+          state.idx = (state.idx + (dir > 0 ? 1 : -1) + state.shoots.length) % state.shoots.length;
+          playTick(dir > 0 ? 260 : 190);
+          renderAll();
+          titleStack.style.transform = `translate3d(0, ${-dir * 18}px, 0)`;
+          requestAnimationFrame(() => {
+            titleStack.style.transition = 'transform 0.44s cubic-bezier(0.22, 1.28, 0.36, 1), opacity 0.28s ease';
+            titleStack.style.opacity = '1';
+            titleStack.style.transform = 'translate3d(0, 0, 0)';
+          });
+        }, 120);
+      } else {
+        state.idx = (state.idx + (dir > 0 ? 1 : -1) + state.shoots.length) % state.shoots.length;
+        playTick(dir > 0 ? 260 : 190);
+        renderAll();
+      }
+    }
+    document.getElementById('bc-prev').addEventListener('click', () => animateStageStep(-1));
+    document.getElementById('bc-next').addEventListener('click', () => animateStageStep(1));
     document.getElementById('bc-active').addEventListener('click', () => {
       document.getElementById('bc-card').classList.remove('is-expanded');
       document.getElementById('gallery-section').scrollIntoView({ behavior: 'smooth' });
     });
     document.getElementById('bc-sound-toggle').addEventListener('click', toggleSound);
-    document.getElementById('bc-drag-badge').addEventListener('click', () => { state.idx = (state.idx + 1) % state.shoots.length; playTick(260); renderAll(); });
+    document.getElementById('bc-drag-badge').addEventListener('click', () => animateStageStep(1));
 
     document.getElementById('btn-load-into-case').addEventListener('click', () => {
       document.getElementById('gallery-section').scrollIntoView({ behavior: 'smooth' });
