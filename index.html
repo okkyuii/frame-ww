@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>frame.ww — @okkyuii · Wuthering Waves Cosplay Photoshoot &amp; Editorial Archive</title>
 
   <!-- SEO Meta Tags & Social Preview Image -->
@@ -306,45 +306,52 @@
       );
     }
 
+    /* Collapsing pill dock */
     #floating-dock {
-      background: rgba(var(--mist-rgb), 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--ink-faint);
-      box-shadow: 0 -10px 30px -18px rgba(var(--shadow-rgb), 0.24);
-      transition:
-        background 0.45s ease,
-        border-color 0.45s ease,
-        width 0.36s var(--ease-slow-in-out),
-        left 0.36s var(--ease-slow-in-out),
-        right 0.36s var(--ease-slow-in-out),
-        bottom 0.36s var(--ease-slow-in-out),
-        padding 0.36s var(--ease-slow-in-out),
-        border-radius 0.36s var(--ease-slow-in-out),
-        box-shadow 0.36s var(--ease-slow-in-out);
+      --item-w: min(64px, calc((100vw - 112px) / 5));
+      --item-h: 52px;
+      position: fixed; left: 0; right: 0;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      pointer-events: none;
     }
-
-    #floating-dock.is-shrunk {
-      left: 50%;
-      right: auto;
-      bottom: 14px;
-      width: min(92vw, 390px);
-      transform: translateX(-50%);
-      padding: 6px 12px;
-      border-radius: 9999px;
+    .dock-glass {
+      pointer-events: auto;
+      background: rgba(var(--mist-rgb), 0.68);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--ink-faint);
-      background: rgba(var(--mist-rgb), 0.88);
-      box-shadow: 0 18px 40px -14px rgba(var(--shadow-rgb), 0.42), 0 0 0 1px rgba(var(--accent-rgb), 0.14);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 14px 36px -12px rgba(var(--shadow-rgb), 0.45);
     }
-
-    #floating-dock.is-shrunk .dock-expandable {
-      display: none !important;
+    .dock-pill { position: relative; display: flex; padding: 4px; border-radius: 9999px; }
+    #dock-indicator {
+      position: absolute; top: 4px; bottom: 4px; left: 0; width: 0;
+      border-radius: 9999px; background: rgba(var(--accent-rgb), 0.2);
+      transition: transform 0.4s var(--ease-rubber), opacity 0.2s ease;
     }
-
-    #floating-dock.is-shrunk #dock-book {
-      padding: 5px 12px;
-      font-size: 10px;
+    .dock-item {
+      position: relative; width: var(--item-w); height: var(--item-h);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--ink); cursor: pointer; border-radius: 9999px;
+      transition: width 0.38s var(--ease-slow-in-out), height 0.38s var(--ease-slow-in-out), transform 0.2s var(--ease-rubber);
     }
+    .dock-item svg { width: 20px; height: 20px; flex: none; }
+    .dock-label {
+      font-size: 9px; line-height: 12px; max-height: 12px; margin-top: 3px; overflow: hidden;
+      transition: max-height 0.3s ease, margin 0.3s ease, opacity 0.2s ease;
+    }
+    #dock-book {
+      pointer-events: auto; width: 60px; height: 60px; border-radius: 9999px; font-size: 10px;
+      cursor: pointer; flex: none;
+      transition: width 0.38s var(--ease-slow-in-out), height 0.38s var(--ease-slow-in-out), transform 0.2s var(--ease-rubber);
+    }
+    .dock-item:active, #dock-book:active { transform: scale(0.92); }
+    #floating-dock.is-shrunk:not(:has(:focus-visible)) { --item-w: min(42px, calc((100vw - 136px) / 5)); --item-h: 36px; }
+    #floating-dock.is-shrunk:not(:has(:focus-visible)) .dock-label { max-height: 0; margin-top: 0; opacity: 0; }
+    #floating-dock.is-shrunk:not(:has(:focus-visible)) #dock-book { width: 44px; height: 44px; font-size: 9px; }
+    .calm-motion #floating-dock * { transition: none !important; }
+    @media (prefers-reduced-motion: reduce) { #floating-dock * { transition: none !important; } }
 
     .shadow-tint { box-shadow: var(--shadow-tint); }
     .shadow-tint-strong { box-shadow: var(--shadow-tint-strong); }
@@ -1115,7 +1122,7 @@
         <div class="scrim-hero absolute inset-0 pointer-events-none"></div>
       </div>
 
-      <div class="relative z-10 w-full flex flex-col justify-end px-5 sm:px-8 pb-8 sm:pb-10 text-[#f2f3ee]">
+      <div class="relative z-10 w-full flex flex-col justify-end px-5 sm:px-8 pb-28 text-[#f2f3ee]">
         <div class="hero-meta-stagger flex flex-wrap items-center gap-3 mb-3 mono-ui text-white/80" style="transition-delay: 80ms;">
           <span id="hero-counter" class="tabular-nums">01 / 07</span>
           <button id="hero-prev" data-magnetic aria-label="Previous shoot" class="hover:text-white cursor-pointer px-2 py-0.5 rounded bg-white/12 hover:bg-white/22 whitespace-nowrap">←</button>
@@ -1503,21 +1510,32 @@
   </main>
 
   <!-- Floating Dock -->
-  <div id="floating-dock" class="fixed bottom-0 left-0 right-0 z-40 px-5 sm:px-8 py-3 flex items-center justify-between gap-3 mono-ui">
-    <button id="dock-top" class="dock-expandable hover:opacity-65 cursor-pointer whitespace-nowrap shrink-0">TOP ↑</button>
-    <button id="dock-picker" class="hover:opacity-65 cursor-pointer font-medium tabular-nums truncate min-w-0">
-      <span class="dock-expandable opacity-65 mr-1.5 hidden sm:inline handle-case sync-handle">@okkyuii</span>
-      <span class="dock-expandable opacity-65 mr-1.5 hidden sm:inline">·</span>
-      <span id="dock-shoot-label">CHANGLI · 01/07</span>
-    </button>
-    <div class="flex items-center gap-4 shrink-0">
-      <label class="dock-expandable hidden sm:inline hover:opacity-65 cursor-pointer whitespace-nowrap">
-        UPLOAD
-        <input id="dock-upload-input" type="file" accept="image/*" class="hidden" />
-      </label>
-      <button id="dock-book" data-magnetic class="von-restorff-pill px-4 py-1.5 rounded-full hover:opacity-90 cursor-pointer whitespace-nowrap">BOOK NOW</button>
+  <nav id="floating-dock" aria-label="Quick navigation">
+    <div class="dock-pill dock-glass">
+      <span id="dock-indicator" aria-hidden="true"></span>
+      <button id="dock-top" type="button" class="dock-item" aria-label="Home" data-section="#hero-stage-shell">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/></svg>
+        <span class="dock-label mono-ui" style="font-size:9px">Home</span>
+      </button>
+      <button id="dock-stage" type="button" class="dock-item" aria-label="Stage" data-section="#black-stage-section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
+        <span class="dock-label mono-ui" style="font-size:9px">Stage</span>
+      </button>
+      <button id="dock-gallery" type="button" class="dock-item" aria-label="Gallery" data-section="#gallery-section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>
+        <span class="dock-label mono-ui" style="font-size:9px">Gallery</span>
+      </button>
+      <button id="dock-lab" type="button" class="dock-item" aria-label="Lab" data-section="#playground-section">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 20h6M12 16v4"/></svg>
+        <span class="dock-label mono-ui" style="font-size:9px">Lab</span>
+      </button>
+      <button id="dock-picker" type="button" class="dock-item" aria-label="Shoots" >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="dock-label mono-ui" style="font-size:9px">Shoots</span>
+      </button>
     </div>
-  </div>
+    <button id="dock-book" type="button" class="von-restorff-pill mono-ui">BOOK</button>
+  </nav>
 
   <!-- Menu Overlay -->
   <div id="menu-overlay" class="fixed inset-0 min-h-[100svh] z-[75] isolate bg-[#0d0f0c]/96 text-[#edf0eb] backdrop-blur-xl px-6 sm:px-10 py-8 flex flex-col justify-between opacity-0 invisible transition-all duration-300">
@@ -3030,7 +3048,7 @@
       }
 
       const nextRGB = next.accentRGB || hexToRGB(next.accent);
-      document.getElementById('dock-shoot-label').textContent = `${cur.title.toUpperCase()} · ${padIdx}/${padTot}`;
+      document.getElementById('dock-picker').setAttribute('aria-label', `Shoots, current: ${cur.title} ${padIdx} of ${padTot}`);
       document.getElementById('next-shoot-kicker').textContent = `NEXT SHOOT · ${nextPad}/${padTot}`;
       document.getElementById('next-shoot-title').textContent = next.title;
       document.getElementById('next-shoot-sub').textContent = next.subtitle.toUpperCase();
@@ -3084,6 +3102,36 @@
       }
     }
 
+    const dockEl = document.getElementById('floating-dock');
+    const dockMark = document.getElementById('dock-indicator');
+    const dockLinks = [...dockEl.querySelectorAll('[data-section]')];
+    let dockLastY = window.scrollY, dockTravel = 0;
+
+    function updateDock(rawY) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(rawY, max)); // ignore iOS rubber-banding
+      const d = y - dockLastY;
+      dockLastY = y;
+      if (d !== 0) dockTravel = Math.sign(d) === Math.sign(dockTravel) ? dockTravel + d : d;
+      if (y < 80 || dockTravel < -16) dockEl.classList.remove('is-shrunk');
+      else if (dockTravel > 24) dockEl.classList.add('is-shrunk');
+
+      // highlight the section currently in view (works with PIN TO TOP too)
+      let active = null, best = -Infinity;
+      dockLinks.forEach(btn => {
+        const top = document.querySelector(btn.dataset.section).getBoundingClientRect().top;
+        if (top <= window.innerHeight * 0.45 && top > best) { best = top; active = btn; }
+      });
+      active = active || dockLinks[0];
+      dockLinks.forEach(btn => btn.toggleAttribute('aria-current', btn === active));
+      dockMark.style.width = `${active.offsetWidth}px`;
+      dockMark.style.transform = `translateX(${active.offsetLeft}px)`;
+    }
+
+    dockLinks.slice(1).forEach(btn => btn.addEventListener('click', () => {
+      document.querySelector(btn.dataset.section).scrollIntoView({ behavior: 'smooth' });
+    }));
+
     let lastTime = performance.now();
     function tick(now) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
@@ -3091,16 +3139,7 @@
       const t = now * 0.001;
 
       const sy = window.scrollY || 0;
-      const dockEl = document.getElementById('floating-dock');
-      if (dockEl) {
-        const scrollingDown = sy > state.scroll.lastY + 4 && sy > 180;
-        const atTop = sy < 110;
-        if (scrollingDown && !dockEl.classList.contains('is-shrunk')) {
-          dockEl.classList.add('is-shrunk');
-        } else if (atTop && dockEl.classList.contains('is-shrunk')) {
-          dockEl.classList.remove('is-shrunk');
-        }
-      }
+      updateDock(sy);
       state.scroll.vel = state.scroll.vel * 0.85 + (sy - state.scroll.lastY) * 0.15;
       state.scroll.lastY = sy;
       const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -3356,7 +3395,6 @@
       });
     }
     handleSingleUpload('hero-upload-input', state.customHero, 'HERO PHOTO UPDATED');
-    handleSingleUpload('dock-upload-input', state.customHero, 'HERO PHOTO UPDATED');
     handleSingleUpload('bc-upload-input', state.customBC, 'STAGE PLATE UPDATED');
     handleSingleUpload('ba-raw-upload', state.customRaw, 'RAW PLATE LOADED');
     handleSingleUpload('ba-final-upload', state.customFinal, 'FINAL PLATE LOADED');
