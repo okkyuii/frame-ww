@@ -235,26 +235,18 @@
 
         <div class="md:col-span-6 space-y-6">
           <p id="context-lore" data-scrub-text="true" class="mono-body hanging-quote-wrap opacity-90"></p>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mono-ui">
+          <div class="camera-settings-grid grid gap-2.5 mono-ui">
             <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 40ms;">
               <p class="opacity-55">ISO</p>
-              <p id="exif-iso" class="text-sm font-semibold mt-0.5 tabular-nums">400</p>
+              <p id="exif-iso" class="text-sm font-semibold mt-0.5 tabular-nums">—</p>
             </div>
             <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 90ms;">
               <p class="opacity-55">SHUTTER</p>
-              <p id="exif-shutter" class="text-sm font-semibold mt-0.5 tabular-nums">1/250S</p>
+              <p id="exif-shutter" class="text-sm font-semibold mt-0.5 tabular-nums">—</p>
             </div>
             <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 140ms;">
               <p class="opacity-55">APERTURE</p>
-              <p id="exif-aperture" class="text-sm font-semibold mt-0.5 tabular-nums">F/2.0</p>
-            </div>
-            <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 190ms;">
-              <p class="opacity-55">LENS</p>
-              <p id="exif-focal" class="text-sm font-semibold mt-0.5 tabular-nums">50MM</p>
-            </div>
-            <div class="exif-cell col-span-2 sm:col-span-1 rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 240ms;">
-              <p class="opacity-55">RIG</p>
-              <p id="exif-lights" class="text-xs font-semibold mt-0.5 truncate">NATURAL + HALATION</p>
+              <p id="exif-aperture" class="text-sm font-semibold mt-0.5 tabular-nums">—</p>
             </div>
           </div>
         </div>
@@ -517,7 +509,7 @@
             </span>
           </button>
 
-          <button id="dock-picker" type="button" class="dock-item" aria-label="Shoots" data-tab-name="Shoots">
+          <button id="dock-picker" type="button" class="dock-item" aria-label="Browse shoots" aria-controls="menu-overlay" aria-haspopup="dialog" data-tab-name="Shoots">
             <span class="dock-avatar-wrap" aria-hidden="true">
               <span id="dock-avatar-ring" class="dock-avatar-ring"></span>
               <span id="dock-avatar-dot" class="dock-avatar-dot"></span>
@@ -553,7 +545,7 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 min-h-[100svh] z-[85] isolate bg-[#070906]/92 backdrop-blur-md flex flex-col justify-between p-5 sm:p-8 text-[#edf0eb] opacity-0 invisible transition-all duration-300">
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" inert class="fixed inset-0 min-h-[100svh] z-[85] isolate bg-[#070906]/92 backdrop-blur-md flex flex-col justify-between p-5 sm:p-8 text-[#edf0eb] opacity-0 invisible transition-all duration-300">
     <div class="flex items-center justify-between mono-ui">
       <span id="lb-counter" class="text-white/78 tabular-nums">01 / 04</span>
       <button id="lb-close" class="px-3.5 py-1.5 rounded-full border border-white/25 hover:bg-white/10 cursor-pointer whitespace-nowrap">CLOSE ✕</button>

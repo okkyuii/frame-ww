@@ -30,6 +30,7 @@ function openPhotoEditor(photo,trigger){
   if(!photo||activeAction)return;
   editingPhoto=photo;editTrigger=trigger;
   $('#edit-photo-title').value=photo.title;$('#edit-photo-category').value=photo.category;
+  $('#edit-camera-original').value='';const c=photo.camera||{};$('#edit-camera-current').textContent=[c.iso?'ISO '+c.iso:'',c.shutter?(c.shutter<1?'1/'+Math.round(1/c.shutter)+'s':c.shutter+'s'):'',c.aperture?'f/'+c.aperture:''].filter(Boolean).join(' · ')||'No camera settings saved';
   $('#edit-photo-preview').src=photo.src;$('#edit-photo-preview').alt=photo.title;
   $('#edit-photo-notice').textContent=photo.gallery?'Private collection · access stays unchanged.':'Public portfolio · visibility stays unchanged.';
   photoEditor.showModal();$('#edit-photo-title').focus();
@@ -41,7 +42,7 @@ editPhotoForm.addEventListener('submit',async e=>{
   e.preventDefault();if(!editingPhoto||activeAction)return;
   const title=$('#edit-photo-title').value.trim(),category=$('#edit-photo-category').value.trim();if(!title||!category){msg('Enter a title and category.','error',true);return;}
   const id=editingPhoto.id,button=e.submitter;let saved=false;
-  await run(async()=>{await api('/api/admin/photo/'+encodeURIComponent(id),json('PUT',{title,category}));saved=true;},'Photo details updated',button,'Saving…');
+  await run(async()=>{const original=$('#edit-camera-original').files[0];let options=json('PUT',{title,category});if(original){if(!allowedPhoto(original))throw Error('Choose an original JPEG, PNG or WebP up to 15 MB.');const form=new FormData();form.set('title',title);form.set('category',category);form.set('original',original);options={method:'PUT',body:form};}await api('/api/admin/photo/'+encodeURIComponent(id),options);saved=true;},'Photo details updated',button,'Saving…');
   if(saved){photoEditor.close();const next=[...document.querySelectorAll('[data-edit]')].find(b=>b.dataset.edit===id);next?.focus();}
 });
 async function run(fn,success,button,pending='Working…',syncSettings=false){if(activeAction){msg('Another update is in progress. Please wait.','pending',true);return;}activeAction=true;const original=button?.innerHTML;if(button){button.disabled=true;button.setAttribute('aria-busy','true');button.textContent=pending;}msg(pending,'pending',true);try{await fn();if(syncSettings && typeof syncSettings==='function' && syncSettings())setDirty(false);await refresh(!!syncSettings);msg(success);}catch(e){msg(e.message,'error',true);}finally{activeAction=false;if(button?.isConnected){button.innerHTML=original;button.disabled=false;button.removeAttribute('aria-busy');}}}

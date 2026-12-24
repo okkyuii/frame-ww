@@ -73,3 +73,24 @@ res=await request('/api/admin/gallery/'+g.id,{method:'PUT',headers:{cookie:sessi
 res=await request('/api/client?code='+g.code);const renamed=await res.json();assert.equal(renamed.title,'Renamed private gallery');assert.deepEqual(renamed.photos.filter(p=>p.title.startsWith('Abang ')).map(p=>p.title),sorted);
 res=await request('/api/admin/gallery/'+g.id,{method:'PUT',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({title:'Unauthorized'})});assert.equal(res.status,403);
 console.log('PASS: gallery rename retains share code, sorted photos, and owner restriction.');
+
+// Minimal EXIF-bearing JPEG header: TIFF root, EXIF IFD, 3 numeric values,
+// a GPS pointer and focal length deliberately ignored.
+const tiff=new Uint8Array(116),dv=new DataView(tiff.buffer);
+tiff.set([73,73,42,0]);dv.setUint32(4,8,true);dv.setUint16(8,1,true);
+function entry(off,tag,type,val){dv.setUint16(off,tag,true);dv.setUint16(off+2,type,true);dv.setUint32(off+4,1,true);dv.setUint32(off+8,val,true);}
+entry(10,0x8769,4,26);dv.setUint16(26,5,true);
+entry(28,0x8827,3,640);entry(40,0x829a,5,94);entry(52,0x829d,5,102);entry(64,0x920a,5,102);entry(76,0x8825,4,90);
+dv.setUint32(94,1,true);dv.setUint32(98,320,true);dv.setUint32(102,28,true);dv.setUint32(106,10,true);
+const exifJpeg=new Uint8Array(2+4+6+tiff.length+2);exifJpeg.set([255,216,255,225,0,2+6+tiff.length,69,120,105,102,0,0]);exifJpeg.set(tiff,12);exifJpeg.set([255,217],12+tiff.length);
+const camera={iso:640,shutter:1/320,aperture:2.8};
+let cameraForm=new FormData();cameraForm.set('title','EXIF test');cameraForm.set('category','Portrait');cameraForm.set('gallery',g.id);cameraForm.set('file',new File([exifJpeg],'exif.jpg',{type:'image/jpeg'}));
+res=await request('/api/admin/photo',{method:'POST',headers:{cookie:session,origin},body:cameraForm});assert.equal(res.status,200);const cameraId=(await res.json()).id;
+res=await request('/api/client?code='+g.code);assert.deepEqual((await res.json()).photos.find(p=>p.id===cameraId).camera,camera);
+res=await request('/api/portfolio');const publicPhotos=(await res.json()).photos;assert.equal(publicPhotos.some(p=>p.id===cameraId),false);assert.deepEqual(publicPhotos.find(p=>p.id==='yui-3291').camera,{iso:100,shutter:1/200,aperture:2.8});
+let editCamera=new FormData();editCamera.set('title','Renamed frame');editCamera.set('category','Cinematic');editCamera.set('original',new File([exifJpeg],'original.jpg',{type:'image/jpeg'}));
+res=await request('/api/admin/photo/'+bulkId,{method:'PUT',headers:{origin},body:editCamera});assert.equal(res.status,403);
+res=await request('/api/admin/photo/'+bulkId,{method:'PUT',headers:{cookie:session,origin},body:editCamera});assert.equal(res.status,200);
+res=await request('/api/client?code='+g.code);assert.deepEqual((await res.json()).photos.find(p=>p.id===bulkId).camera,camera);
+res=await request('/media/'+bulkId+'?code='+g.code);assert.deepEqual(new Uint8Array(await res.arrayBuffer()),sampleBulkBytes);
+console.log('PASS: camera settings imported from EXIF, only three requested tags retained, owner-provided bundled settings, original media unchanged, private access preserved.');

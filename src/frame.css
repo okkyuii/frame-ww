@@ -2408,3 +2408,18 @@ html.stage-expanded{overflow:hidden;overscroll-behavior:none;}
 #marquee-section:hover #marquee-row-1{animation-play-state:running}
 @keyframes marquee-arrive{from{opacity:.55;transform:translateX(16px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#marquee-row-1{animation:none!important}}
+
+/* Reliable mobile dock and readable photo viewer. */
+#floating-dock .dock-item,#floating-dock #dock-book,#floating-dock #dock-orb{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#floating-dock .dock-item>*{pointer-events:none}
+#floating-dock #dock-picker{min-height:44px}
+#floating-dock.is-collapsed .dock-items,#floating-dock.is-collapsed #dock-book{pointer-events:none}
+#floating-dock .dock-goo-bridge{pointer-events:none}
+#lightbox-modal{background:#0b0d0b;min-height:0;height:100dvh;overflow:hidden;color:#f5f5f2;padding-bottom:max(20px,env(safe-area-inset-bottom));padding-top:max(20px,env(safe-area-inset-top))}
+#lightbox-modal [hidden]{display:none!important}
+#lightbox-modal #lb-close,#lightbox-modal #lb-prev,#lightbox-modal #lb-next{min-width:44px;min-height:44px;background:#232923;border:1px solid #ffffff66;color:white;touch-action:manipulation}
+#lb-counter,#lb-meta{color:#e6e9e4;line-height:1.5}
+html.lightbox-open{overflow:hidden;overscroll-behavior:none}
+html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:hidden!important}
+
+.camera-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
