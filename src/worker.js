@@ -1,0 +1,53 @@
+const initial = {
+ settings:{headline:'Characters,\nbrought to life.',tagline:'Cinematic cosplay portraits, in character and beyond the frame.',about:"I'm Yamada Yui, a cosplay photographer based in Malaysia. I enjoy translating the details, personality, and atmosphere of a character into a photograph."},
+ photos:[
+ {id:'yui-3377',title:'Side by side',category:'Group cosplay',src:'/photos/YUI_3377.webp',bundled:true,orientation:'landscape'},
+ {id:'yui-3441',title:'A rose in the woods',category:'Cosplay portraits',src:'/photos/YUI_3441.webp',bundled:true},
+ {id:'yui-3375',title:'In tandem',category:'Group cosplay',src:'/photos/YUI_3375.webp',bundled:true},
+ {id:'yui-3353',title:'Golden hour',category:'Cinematic',src:'/photos/YUI_3353.webp',bundled:true},
+ {id:'yui-3291',title:'Into the shadows',category:'Cinematic',src:'/photos/YUI_3291.webp',bundled:true},
+ {id:'yui-3271',title:'Framed in detail',category:'Cosplay portraits',src:'/photos/YUI_3271.webp',bundled:true},
+ {id:'yui-3244',title:'Light and armor',category:'Cosplay portraits',src:'/photos/YUI_3244.webp',bundled:true},
+ {id:'yui-3166',title:'A little sweetness',category:'Cosplay portraits',src:'/photos/YUI_3166-revised.webp',bundled:true}
+ ],galleries:[],inquiries:[],originalPortfolioV1:true
+};
+const previousSettings={headline:'Moments,\nseen differently.',tagline:'Photography for the things that matter.',about:"I'm Danial Hakeem. This is a space for photographs, stories, and the quiet details that make a moment worth keeping."};
+function refreshDefaults(d){
+ for(const k of Object.keys(previousSettings))if(d.settings[k]===previousSettings[k])d.settings[k]=initial.settings[k];
+if(typeof d.settings.about==="string")d.settings.about=d.settings.about.replace(/Danial Hakeem/g,"Yamada Yui");
+ if(!d.originalPortfolioV1){
+  d.photos=d.photos.filter(p=>!p.sample);
+  const ids=new Set(d.photos.map(p=>p.id));
+  d.photos.push(...structuredClone(initial.photos.filter(p=>!ids.has(p.id))));
+  d.originalPortfolioV1=true;
+ }
+ return d;
+}
+const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const error=(error,status=400)=>json({error},status);const clean=(s,n)=>String(s??'').trim().slice(0,n);const validEmail=s=>/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(s);
+const key='portfolio/state.json';
+async function read(env){if(!env.BUCKET)return structuredClone(initial);const obj=await env.BUCKET.get(key);return obj?refreshDefaults(JSON.parse(await obj.text())):structuredClone(initial)}
+async function save(env,data){if(!env.BUCKET)throw Error('Storage unavailable');await env.BUCKET.put(key,JSON.stringify(data),{httpMetadata:{contentType:'application/json'}})}
+function identity(req,env){const email=req.headers.get('oai-authenticated-user-email')||'';const id=req.headers.get('oai-authenticated-user-id');return{email,signedIn:!!id,admin:!!id&&[env.ADMIN_EMAIL,env.HOSTED_OWNER_EMAIL].filter(Boolean).some(allowed=>email.toLowerCase()===allowed.toLowerCase())}}
+function photo(p,code){return {...p,src:p.bundled?(p.src==='/photos/YUI_3166.webp'?'/photos/YUI_3166-revised.webp':p.src):('/media/'+p.id+(code?'?code='+encodeURIComponent(code):''))}}
+const headers={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'"};
+async function handler(req,env){const u=new URL(req.url),p=u.pathname,m=req.method,auth=identity(req,env);const sameOrigin=()=>!req.headers.get('origin')||req.headers.get('origin')===u.origin;
+ if(p==='/api/session')return json({...auth,local:!!env.LOCAL,signIn:env.LOCAL?'/auth/google':'/signin-with-chatgpt?return_to=%2Fadmin',signOut:env.LOCAL?'/auth/logout':'/signout-with-chatgpt?return_to=%2F'});
+ if(p.startsWith('/api/admin')&&!auth.admin)return error('Owner access required',403);
+ if(m!=='GET'&&m!=='HEAD'&&!sameOrigin())return error('Invalid origin',403);
+ if(p==='/api/portfolio'&&m==='GET'){const d=await read(env);return json({settings:d.settings,photos:d.photos.filter(x=>!x.gallery).map(x=>photo(x))})}
+ if(p==='/api/client'&&m==='GET'){const d=await read(env),code=u.searchParams.get('code')||'',g=d.galleries.find(x=>x.code===code);if(!g)return error('Gallery not found. Check your access code.',404);return json({title:g.title,photos:d.photos.filter(x=>x.gallery===g.id).map(x=>photo(x,g.code))})}
+ if(p.startsWith('/media/')&&m==='GET'){const d=await read(env),x=d.photos.find(q=>q.id===p.slice(7));if(!x||x.bundled)return error('Not found',404);if(x.gallery&&!auth.admin&&!d.galleries.some(g=>g.id===x.gallery&&g.code===u.searchParams.get('code')))return error('Not found',404);const o=await env.BUCKET.get('images/'+x.id);if(!o)return error('Not found',404);return new Response(o.body,{headers:{...headers,'Content-Type':x.mime,'Cache-Control':x.gallery?'private, no-store':'public, max-age=3600'}})}
+ if(p==='/api/inquiry'&&m==='POST'){let b=await req.json(),name=clean(b.name,100),email=clean(b.email,200),message=clean(b.message,3000);if(!name||!validEmail(email)||!message)return error('Name, valid email and message required.');const d=await read(env);if(d.inquiries.length>=500)return error('Inbox is full. Try again later.',503);d.inquiries.unshift({id:crypto.randomUUID(),name,email,message,date:new Date().toISOString()});await save(env,d);return json({ok:true})}
+ if(p==='/api/admin'&&m==='GET'){const d=await read(env);return json({...d,photos:d.photos.map(x=>photo(x))})}
+ if(p==='/api/admin/settings'&&m==='PUT'){const b=await req.json(),d=await read(env);const settings={headline:clean(b.headline,180),tagline:clean(b.tagline,300),about:clean(b.about,2000)};if(Object.values(settings).some(s=>!s))return error('All fields required.');d.settings=settings;await save(env,d);return json({ok:true})}
+ if(p==='/api/admin/gallery'&&m==='POST'){const b=await req.json(),d=await read(env),title=clean(b.title,100);if(!title)return error('Gallery name required');const code=crypto.randomUUID().replaceAll('-','');d.galleries.push({id:crypto.randomUUID(),title,code});await save(env,d);return json({ok:true})}
+ if(p==='/api/admin/photo'&&m==='POST'){if(Number(req.headers.get('content-length')||0)>16*1024*1024)return error('Photograph is too large',413);const b=await req.formData(),d=await read(env),f=b.get('file'),title=clean(b.get('title'),100),category=clean(b.get('category'),50),gallery=clean(b.get('gallery'),100);if(!f||typeof f==='string'||!title||!category||f.size<12||f.size>15*1024*1024)return error('Valid photo, title and category required');if(gallery&&!d.galleries.some(x=>x.id===gallery))return error('Unknown gallery');const a=new Uint8Array(await f.arrayBuffer());let mime=a[0]===255&&a[1]===216&&a[2]===255?'image/jpeg':a[0]===137&&a[1]===80&&a[2]===78&&a[3]===71?'image/png':String.fromCharCode(...a.slice(0,4))==='RIFF'&&String.fromCharCode(...a.slice(8,12))==='WEBP'?'image/webp':null;if(!mime)return error('Only JPEG, PNG and WebP are accepted');const id=crypto.randomUUID();await env.BUCKET.put('images/'+id,a,{httpMetadata:{contentType:mime}});d.photos.unshift({id,title,category,gallery,mime});await save(env,d);return json({ok:true})}
+ if(p.startsWith('/api/admin/photo/')&&m==='DELETE'){const d=await read(env),id=p.split('/').pop(),x=d.photos.find(q=>q.id===id);if(!x)return error('Not found',404);d.photos=d.photos.filter(q=>q.id!==id);await save(env,d);if(!x.bundled)await env.BUCKET.delete('images/'+id);return json({ok:true})}
+ if(p.startsWith('/api/admin/gallery/')&&m==='DELETE'){const d=await read(env),id=p.split('/').pop(),photos=d.photos.filter(q=>q.gallery===id);d.galleries=d.galleries.filter(g=>g.id!==id);d.photos=d.photos.filter(q=>q.gallery!==id);await save(env,d);for(const x of photos)await env.BUCKET.delete('images/'+x.id);return json({ok:true})}
+ if(p.startsWith('/api/'))return error('Not found',404);
+ const route=p==='/'?'/index.html':p==='/admin'?'/admin.html':p;
+ const asset=ASSETS[route];if(asset&&(m==='GET'||m==='HEAD')){const [mime,b64]=asset;return new Response(m==='HEAD'?null:Uint8Array.from(atob(b64),c=>c.charCodeAt(0)),{headers:{...headers,'Content-Type':mime,'Cache-Control':route.startsWith('/photos/')?'public, max-age=86400':'no-cache'}})}
+ return new Response('Not found',{status:404,headers});
+}
+export default{async fetch(req,env){try{return await handler(req,env)}catch(e){console.error(e);return error('Request could not be completed.',500)}}};
