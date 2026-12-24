@@ -2532,18 +2532,24 @@ html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:h
  }
 }
 
-/* Upstream's actual WebGL2 lens is an isolated, non-interactive layer. */
-#dock-real-glass{position:absolute;inset:0 auto auto 0;width:var(--dock-open-width);height:var(--dock-height);border-radius:9999px;isolation:isolate;pointer-events:none;z-index:1;background:transparent;box-sizing:border-box}
+/* The CSS shell is always present; the real optical layer enhances it.
+   Never let a briefly blank/stale WebGL canvas erase the navigation silhouette.
+   Clip the optical canvas to the same lens so scrolling Safari cannot expose
+   the engine's padded drawing area. Keep a high-contrast rim over the lens. */
+#dock-real-glass{position:absolute;inset:0 auto auto 0;width:var(--dock-open-width);height:var(--dock-height);border-radius:9999px;isolation:isolate;pointer-events:none;z-index:1;background:transparent;box-sizing:border-box;overflow:hidden;clip-path:inset(0 round 9999px);visibility:hidden;opacity:0}
 #floating-dock.is-collapsed #dock-real-glass{width:var(--dock-height)}
-#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill,
-#floating-dock.is-collapsed:has(#dock-real-glass[data-glass-ready]) .dock-pill{
- background:transparent!important;box-shadow:none!important;border-color:transparent!important;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+#dock-real-glass[data-glass-ready][data-glass-paused="false"]{visibility:visible;opacity:.76}
+#dock-real-glass::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #ffffff80;box-shadow:inset 0 1px 0 #fffc,inset 0 -1px 0 #ffffff3b;pointer-events:none}
+#floating-dock.is-scrolling #dock-real-glass,#floating-dock.is-morphing #dock-real-glass{visibility:hidden;opacity:0}
+#floating-dock.is-scrolling .dock-glass,#floating-dock.is-morphing .dock-glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+@media(max-width:600px){
+ #floating-dock{--dock-lens:linear-gradient(165deg,rgba(255,255,255,.32),rgba(255,255,255,.08) 42%,rgba(255,255,255,.14) 78%,rgba(255,255,255,.24)),rgba(28,35,37,.56)}
+ #floating-dock.is-scrolling .dock-pill::before,#floating-dock.is-scrolling .dock-pill::after{-webkit-backdrop-filter:none;backdrop-filter:none}
+ /* The departing surface remains opaque until the circular surface arrives. */
+ #floating-dock.is-collapsed .dock-pill::before{transition:transform var(--dock-motion),opacity 300ms ease 240ms}
+ #floating-dock.is-collapsed .dock-pill::after{transition:transform var(--dock-motion),opacity 260ms ease 90ms}
 }
-#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill::before,
-#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill::after{opacity:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-item{filter:none}
-#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill{overflow:visible}
+@media(prefers-reduced-motion:reduce){#dock-real-glass{visibility:hidden!important;opacity:0!important}}
 
 /* Spell Blur Reveal-inspired character sequence. Only short editorial titles
    get the optical entrance; text remains sharp thereafter and wraps by word. */

@@ -15,6 +15,7 @@ if (nav && host) {
   let engine, root, initPending=false;
   let enabled = null, scrolling=false, scrollTimer=0;
   host.dataset.glassEngine='pending';
+  host.dataset.glassPaused='true';
   const optics = { tintColor: '#182023', saturation: 1.15, refraction: 1.1, borderColor: '#ffffff', borderAlpha: .20 };
   const update = () => {
     const morphing = nav.classList.contains('is-morphing');
@@ -29,10 +30,14 @@ if (nav && host) {
       // Give the headline and initial photo first paint before compiling a shader.
       setTimeout(()=>{if('requestIdleCallback' in window)requestIdleCallback(initialize,{timeout:1500});else initialize();},900);
     }
+    // Disable the optical overlay synchronously, not after React cleanup.
+    // The independent CSS shell stays underneath even if a canvas is blank.
+    host.dataset.glassPaused=permitted && engine && root ? 'false' : 'true';
     if(!root)return;
     const active=!!engine && permitted;
     if (active === enabled) return;
     enabled = active;
+    delete host.dataset.glassReady;
     if(!active) root.render(null);
     else root.render(<GlassLayer surface="liquid" material="clear" tint={.22} blur={3} optics={optics} swell={false} pull={false} except="#floating-dock" />);
   };
@@ -44,8 +49,8 @@ if (nav && host) {
   // DOM readback/refraction while a long mobile scroll is in flight is expensive.
   // Keep the optical CSS surface during movement and resume real WebGL after settling.
   window.addEventListener('scroll',()=>{
-    if(!scrolling){scrolling=true;update();}
-    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;update();},180);
+    if(!scrolling){scrolling=true;nav.classList.add('is-scrolling');update();}
+    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;nav.classList.remove('is-scrolling');update();},250);
   },{passive:true});
   update();
 }
