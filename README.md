@@ -19,3 +19,23 @@ The hero is an AI-generated demo visual. Other placeholders are Unsplash photogr
 
 ### frame.ww visual integration
 The portfolio now uses the owner's original frame.ww HTML/CSS and animation system, with a compiled local utility stylesheet, real photo archive data, private client galleries and server-backed inquiries. Original image proportions are retained in the gallery and lightbox. Theme and motion preferences are client-local; the like control is a personal bookmark-like reaction, not a fabricated global count. External font styles require network access; system fallbacks are provided. The liquid-glass dock uses the original CSS rather than adding a React/WebGL dependency. Inspiration: [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass), [unslop](https://github.com/heydamir/unslop).
+
+## Netlify full-stack deployment (free plan compatible)
+
+Use the Netlify GitHub import, choose the `netlify-migration` branch, and keep the free plan. The repository's `netlify.toml` builds static public files and routes API, authenticated admin and private media requests to a Netlify edge function backed by a private site-wide Blobs store. It does not publish the Worker source or credentials.
+
+Configure the following as **runtime-only environment variables** in Netlify (do not commit values):
+- `APP_ORIGIN` — the exact HTTPS Netlify site origin (no path)
+- `ADMIN_EMAIL` — authorized owner's Google account
+- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` — Google OAuth credentials from the owner's Google Cloud project; add the exact callback `APP_ORIGIN/auth/google/callback`
+- `SESSION_SECRET` — random 32+ character secret (e.g. generate 32 random bytes and encode as hex)
+
+The Google OAuth callback validates a signed state cookie and PKCE, verifies the account email, then issues a signed HttpOnly Secure session. Admin routes reject untrusted client authentication headers. The existing photo and gallery API uses a private Netlify Blobs adapter; public portfolio JSON excludes private-gallery photos. The bundled public portfolio is available without OAuth credentials; administration is disabled until the owner configures sign-in. The currently published ChatGPT Site has separate storage, so any existing private galleries, uploaded photos and inquiries need an explicitly authorized, owner-authenticated export and migration, not a copy to GitHub. Do not switch the public link until that has been checked.
+
+```sh
+npm install
+npm run build:netlify
+node tests/netlify-adapter.test.mjs
+```
+
+Local tests exercise the adapter with mocked OAuth and storage; production OAuth and Netlify Blobs must also be verified on the deployed site.
