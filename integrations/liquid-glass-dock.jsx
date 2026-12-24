@@ -10,19 +10,21 @@ const nav = document.getElementById('floating-dock');
 const host = document.getElementById('dock-real-glass');
 if (nav && host) {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  // One renderer, only mounted while the dock is settled. The CSS surface
-  // handles the transform-only transition and remains the WebGL fallback.
+  // One optical renderer persists across ordinary scrolling. A slightly
+  // oversized vertical capture permits reuse as content travels underneath.
+  // Only the shape morph temporarily suspends the renderer; the live CSS
+  // backdrop is always present and independently responds to movement.
   let engine, root, initPending=false;
   let enabled = null, scrolling=false, scrollTimer=0;
   host.dataset.glassEngine='pending';
   host.dataset.glassPaused='true';
-  const optics = { tintColor: '#182023', saturation: 1.15, refraction: 1.1, borderColor: '#ffffff', borderAlpha: .20 };
+  const optics = { tintColor: '#202522', saturation: 1.26, bendMode:'bezel', bendDepth:.55, refraction:1.2, dispersion:.12, rimShine:.85, borderColor:'#ffffff', borderAlpha:.24, cursorLight:false, pointerLight:false, shadow:.45 };
   const update = () => {
     const morphing = nav.classList.contains('is-morphing');
-    const permitted = document.body.classList.contains('app-ready') && !scrolling && !morphing && !reduce.matches && !document.documentElement.classList.contains('calm-motion') && !document.body.classList.contains('calm-motion');
+    const permitted = document.body.classList.contains('app-ready') && !morphing && !reduce.matches && !document.documentElement.classList.contains('calm-motion') && !document.body.classList.contains('calm-motion');
     if(permitted && engine===undefined && !initPending){
       initPending=true;const initialize=()=>{initPending=false;
-        if(scrolling || nav.classList.contains('is-morphing') || reduce.matches || document.body.classList.contains('calm-motion'))return;
+        if(nav.classList.contains('is-morphing') || reduce.matches || document.body.classList.contains('calm-motion'))return;
         try{engine=getGlassEngine();}catch{engine=null;}
         host.dataset.glassEngine=engine?'webgl2':'css-fallback';
         if(engine)root=createRoot(host);update();
@@ -39,18 +41,18 @@ if (nav && host) {
     enabled = active;
     delete host.dataset.glassReady;
     if(!active) root.render(null);
-    else root.render(<GlassLayer surface="liquid" material="clear" tint={.22} blur={3} optics={optics} swell={false} pull={false} except="#floating-dock" />);
+    else root.render(<GlassLayer surface="clear" material="clear" tint={.10} blur={3} slack={{y:160,fixedWidth:true}} optics={optics} swell={false} pull={false} except="#floating-dock" />);
   };
   const watch = new MutationObserver(update);
   watch.observe(nav,{attributes:true,attributeFilter:['class']});
   watch.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   watch.observe(document.body,{attributes:true,attributeFilter:['class']});
   reduce.addEventListener('change',update);
-  // DOM readback/refraction while a long mobile scroll is in flight is expensive.
-  // Keep the optical CSS surface during movement and resume real WebGL after settling.
+  // Mark scroll state for the rest of the dock. Do not remove or remount the
+  // glass canvas here: the upstream engine already handles scroll sampling.
   window.addEventListener('scroll',()=>{
-    if(!scrolling){scrolling=true;nav.classList.add('is-scrolling');update();}
-    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;nav.classList.remove('is-scrolling');update();},550);
+    if(!scrolling){scrolling=true;nav.classList.add('is-scrolling');}
+    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;nav.classList.remove('is-scrolling');},550);
   },{passive:true});
   update();
 }

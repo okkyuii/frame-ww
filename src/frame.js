@@ -1217,6 +1217,22 @@ const DEFAULT_SHOOTS = [];
       }
     }
 
+    // Keep glyphs readable against clear glass. Sample the document surface
+    // below the lens, not its own translucent pixels. Throttle to avoid
+    // re-running hit testing on every scroll animation frame.
+    let dockToneAt=0,dockToneTimer=0;
+    function syncDockTone(force=false){
+      if(!dockEl||!dockPill||typeof document.elementsFromPoint!=='function')return;
+      const now=performance.now();if(!force&&now-dockToneAt<95){clearTimeout(dockToneTimer);dockToneTimer=setTimeout(()=>syncDockTone(true),100);return;}clearTimeout(dockToneTimer);dockToneTimer=0;dockToneAt=now;
+      const target=dockCollapsed?dockOrb:dockPill,r=target.getBoundingClientRect();
+      if(!r.width||!r.height)return;
+      const x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(1,Math.min(innerHeight-1,r.top+r.height/2));
+      const under=document.elementsFromPoint(x,y).find(el=>!dockEl.contains(el)&&!el.closest('#custom-cursor,#toast,#preloader'));
+      const onDarkSurface=under?.closest('#hero-stage-shell,#bc-card,#client-terminal,#next-shoot-card,.gallery-card,.client-photo-card');
+      const tone=document.body.dataset.theme==='dark'||onDarkSurface?'dark':'light';
+      if(dockEl.dataset.dockTone!==tone)dockEl.dataset.dockTone=tone;
+    }
+
     function setDockCollapsed(collapsed) {
       if (!dockEl || dockCollapsed === collapsed) return;
       dockCollapsed = collapsed;
@@ -1225,7 +1241,7 @@ const DEFAULT_SHOOTS = [];
       dockEl.classList.toggle('is-collapsed', collapsed);
       dockEl.classList.add('is-morphing');
       clearTimeout(dockMorphTimer);
-      dockMorphTimer = setTimeout(() => dockEl.classList.remove('is-morphing'), collapsed ? 790 : 500);
+      dockMorphTimer = setTimeout(() => {dockEl.classList.remove('is-morphing');syncDockTone(true);}, collapsed ? 790 : 500);
 
       const focused=document.activeElement;
       setDockTabIndex(collapsed);
@@ -1313,6 +1329,7 @@ const DEFAULT_SHOOTS = [];
       }
 
       if (tabChanged || forceIndicator) syncDockIndicator();
+      syncDockTone(forceIndicator);
     }
 
     if (dockOrb) {
