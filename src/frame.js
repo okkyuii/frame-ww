@@ -1877,7 +1877,7 @@ const DEFAULT_SHOOTS = [];
     });
 
     document.getElementById('prof-wordmark').addEventListener('input', (e) => {
-      const val = e.target.value || 'frame.ww';
+      const val = e.target.value || 'yui.hhh';
       applySplitText(document.getElementById('btn-wordmark'), val);
     });
     document.getElementById('prof-handle').addEventListener('input', (e) => {
@@ -2166,7 +2166,7 @@ const DEFAULT_SHOOTS = [];
       appBooted = true;
       try {
         buildFlipDrums();
-        document.getElementById('btn-wordmark').textContent = 'frame.ww';
+        document.getElementById('btn-wordmark').textContent = 'yui.hhh';
         document.querySelectorAll('.reveal-split').forEach(el => applySplitText(el));
         renderAll();
         const savedThemeMode = safeReadStorage(THEME_MODE_KEY);
@@ -2190,7 +2190,7 @@ const DEFAULT_SHOOTS = [];
           ['marquee-section','bc-card'].forEach(id=>{const el=document.getElementById(id);if(el)motionObserver.observe(el);});
         }
       } catch (err) {
-        console.error('frame.ww boot warning:', err);
+        console.error('yui.hhh boot warning:', err);
       }
 
       const pInterval = setInterval(() => {
