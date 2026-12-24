@@ -1949,7 +1949,7 @@ body:has(#client-terminal:hover) #custom-cursor,body:has(#client-terminal:focus-
 @media(prefers-reduced-motion:reduce){
  .lens-text .focus-word,.lens-text .focus-ink {filter:none!important;animation:none!important;opacity:1!important}
 }
-#btn-footer-book {color:var(--ink)}
+#footer-heading {color:var(--ink)}
 .tactile-button,#hero-prev,#hero-next {
   position:relative;transition:translate .22s var(--ease-spring-soft),box-shadow .22s ease,background-color .2s ease;
   box-shadow:0 3px 0 color-mix(in srgb,var(--ink) 35%,transparent),inset 0 1px 0 #ffffff35;
@@ -2314,7 +2314,7 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
   #hero-stage-frame,.stage-photo,.next-card-media{background:#111310;}
   #custom-cursor{display:none!important;}body{cursor:auto!important;}
   #page-flow.edge-pulling{translate:none!important;}
-  #hero-caption #hero-title,#studio-headline,#bc-active,#bc-prev,#bc-next,#next-shoot-title,.client-title,#btn-footer-book{line-height:1.16!important;overflow-wrap:anywhere;white-space:normal!important;word-break:normal;overflow:visible!important;padding-block:.05em .08em;}
+  #hero-caption #hero-title,#studio-headline,#bc-active,#bc-prev,#bc-next,#next-shoot-title,.client-title,#footer-heading{line-height:1.16!important;overflow-wrap:anywhere;white-space:normal!important;word-break:normal;overflow:visible!important;padding-block:.05em .08em;}
   #hero-caption,#hero-caption>.grid,#hero-caption>.grid>div,.stage-copy,#bc-title-stack,#gallery-grid .gallery-card>div:last-child{min-width:0;max-width:100%;}
   #gallery-grid .gallery-card>div:last-child>div:first-child{min-width:0;flex:1;}
   #gallery-grid .gallery-card>div:last-child h4,.client-result span{line-height:1.35;white-space:normal;overflow-wrap:anywhere;}
@@ -2386,3 +2386,25 @@ html.stage-expanded{overflow:hidden;overscroll-behavior:none;}
 .flip-heart-btn:disabled{cursor:wait;opacity:.78;}.flip-heart-btn[aria-busy="true"] #flip-heart-svg{animation:like-sync-pulse .75s ease-in-out infinite alternate;}@keyframes like-sync-pulse{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.flip-heart-btn[aria-busy="true"] #flip-heart-svg{animation:none!important;}}
 #flip-likes-status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}
+
+/* The normal editorial stage uses the shared dock; controls appear only in fullscreen. */
+#bc-stage-header[hidden]{display:none!important}
+#bc-card.is-expanded #bc-stage-header{display:flex;justify-content:flex-end}
+.stage-shoot-picker{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;padding:9px 13px;border:1px solid #ffffff42;background:#ffffff0b;color:#f3f4ef;font:600 11px/1.3 var(--font-mono);white-space:nowrap;transition:transform .25s var(--ease-overshoot),background-color .2s;cursor:pointer}
+.stage-shoot-picker:hover{background:#ffffff24}.stage-shoot-picker:active{transform:scale(.96,.92)}
+@media(max-width:380px){.stage-shoot-picker{font-size:10px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.stage-shoot-picker{transition:none!important}}
+
+/* One main navigation: wordmark and Appearance above, shared dock below. */
+#site-header>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#site-header>div>div{flex:none;min-width:0}
+#site-header #btn-open-customize{min-height:44px}
+#marquee-section{padding:14px 0}
+#marquee-section .marquee-window{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 0%,#000 95%,transparent 100%)}
+#marquee-section .marquee-window::-webkit-scrollbar{display:none}
+#marquee-row-1{animation:marquee-arrive .65s var(--ease-fluid) both;will-change:auto}
+#marquee-section .marquee-copy{min-width:0;justify-content:flex-start;padding-inline:clamp(18px,3vw,32px)}
+.marquee-paused #marquee-row-1{animation:none!important}
+#marquee-section:hover #marquee-row-1{animation-play-state:running}
+@keyframes marquee-arrive{from{opacity:.55;transform:translateX(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#marquee-row-1{animation:none!important}}

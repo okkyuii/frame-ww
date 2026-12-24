@@ -60,18 +60,7 @@
         <button id="btn-wordmark" class="display-wordmark text-xl sm:text-2xl hover:opacity-70 cursor-pointer whitespace-nowrap" data-split="true">yui.hhh</button>
       </div>
 
-      <nav class="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-center gap-5 mono-ui">
-        <button data-scroll="#black-stage-section" class="hover:opacity-65 cursor-pointer whitespace-nowrap">STAGE</button>
-        <button data-scroll="#gallery-section" class="hover:opacity-65 cursor-pointer whitespace-nowrap">GALLERY</button>
-        <button data-scroll="#playground-section" class="hover:opacity-65 cursor-pointer whitespace-nowrap">CLIENTS</button>
-        <button id="btn-social-copy" class="hover:opacity-65 cursor-pointer handle-case font-medium whitespace-nowrap sync-handle">@okkyuii</button>
-      </nav>
-
-      <div class="col-span-7 md:col-span-5 lg:col-span-4 flex items-center justify-end gap-2.5 sm:gap-3.5 mono-ui">
-        <button id="btn-open-menu" class="md:hidden hover:opacity-65 cursor-pointer whitespace-nowrap shrink-0">MENU =</button>
-        <button id="btn-open-book-top" aria-controls="book-drawer" aria-expanded="false" data-magnetic class="tactile-button hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full von-restorff-pill hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
-          <span>←</span><span>BOOK NOW</span>
-        </button>
+      <div class="flex items-center justify-end gap-2.5 mono-ui">
         <button id="btn-open-customize" aria-controls="customize-drawer" aria-expanded="false" data-magnetic class="inline-flex items-center gap-1 font-medium hover:opacity-65 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
           <span>←</span><span>APPEARANCE</span>
         </button>
@@ -144,7 +133,7 @@
     <!-- MARQUEE -->
     <section id="marquee-section" style="order: 2;" aria-label="Photography collections">
       <div class="marquee-window"><div id="marquee-row-1" class="marquee-track ww-condensed" aria-hidden="true"></div></div>
-      <div class="marquee-meta"><p id="marquee-row-2" class="mono-ui"></p><button id="marquee-pause" type="button" aria-pressed="false" class="mono-ui">PAUSE</button></div>
+      
     </section>
 
     <!-- SECTION 2: BLACK DRAG CAROUSEL -->
@@ -157,22 +146,15 @@
 
 
 
-        <div id="bc-stage-header" class="relative z-30 flex items-center justify-between px-6 sm:px-10 pt-6 sm:pt-8">
-          <div class="flex items-center gap-4">
-            <span class="font-bold tracking-tight text-lg sm:text-xl">// CS</span>
+        <div id="bc-stage-header" class="relative z-30 flex items-center justify-end px-6 sm:px-10 pt-6 sm:pt-8" hidden>
+          <div class="stage-header-actions">
+            <button id="bc-menu-btn" type="button" aria-label="Browse all shoots" class="stage-shoot-picker mono-ui">SHOOTS <span aria-hidden="true">↗</span></button>
+            <button id="bc-exit-fullscreen" type="button" hidden aria-label="Exit fullscreen" class="stage-exit-fullscreen mono-ui">EXIT FULLSCREEN <span aria-hidden="true">↙</span></button>
           </div>
-          <div class="stage-header-actions"><button id="bc-exit-fullscreen" type="button" hidden aria-label="Exit fullscreen" class="stage-exit-fullscreen mono-ui">EXIT FULLSCREEN <span aria-hidden="true">↙</span></button>
-          <button id="bc-menu-btn" class="inline-flex items-center gap-2 mono-ui text-white/90 hover:opacity-70 cursor-pointer whitespace-nowrap">
-            <span>MENU</span>
-            <span class="flex flex-col gap-[3px]">
-              <span class="w-4 h-[1.5px] bg-white block"></span>
-              <span class="w-4 h-[1.5px] bg-white block"></span>
-            </span>
-          </button></div>
         </div>
 
         <div id="bc-drag-zone" class="relative z-20 flex-1 flex items-center pl-5 pr-12 sm:pl-[8.5%] sm:pr-16 overflow-hidden cursor-grab active:cursor-grabbing">
-          <div class="stage-copy"><div class="stage-kicker mono-ui"><span id="stage-counter">01 / 07</span><span class="stage-line"></span><span>SHOOT</span></div><div id="bc-title-stack" class="min-w-0 max-w-full flex flex-col items-start justify-center gap-0.5 sm:gap-1 will-change-transform">
+          <div class="stage-copy"><div class="stage-kicker mono-ui"><span id="stage-counter">01 / 07</span></div><div id="bc-title-stack" class="min-w-0 max-w-full flex flex-col items-start justify-center gap-0.5 sm:gap-1 will-change-transform">
             <button id="bc-prev" class="ww-condensed max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">ROVER</button>
             <button id="bc-active" class="ww-condensed max-w-full truncate text-left text-white cursor-pointer origin-left" style="font-size: clamp(2.65rem, 9.2vw, 8rem);">MORTENAX BLADE</button>
             <button id="bc-next" class="ww-condensed max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">SHINOBU KOCHO</button>
@@ -461,15 +443,12 @@
             <span class="opacity-45">·</span>
             <span id="footer-handle" class="handle-case font-medium opacity-90 sync-handle">@okkyuii</span>
           </div>
-          <button id="btn-footer-book" data-magnetic class="reveal-up block w-fit max-w-full text-left display-font font-medium cursor-pointer leading-tight" style="font-size: clamp(2.5rem, 5vw, 4.4rem); transition-delay: 80ms;" data-split="true">Let’s make a frame ↗</button>
+          <h2 id="footer-heading" class="reveal-up block w-fit max-w-full text-left display-font font-medium leading-tight" style="font-size: clamp(2.5rem, 5vw, 4.4rem); transition-delay: 80ms;" data-split="true">Let’s make a frame.</h2>
           <p class="reveal-up mono-ui opacity-72 max-w-sm" style="transition-delay: 140ms;">
-            LET’S PLAN YOUR CHARACTER SHOOT — DM <span class="handle-case font-semibold opacity-100 sync-handle">@okkyuii</span> OR SEND AN INQUIRY.
+            LET’S PLAN YOUR CHARACTER SHOOT — DM <span class="handle-case font-semibold opacity-100 sync-handle">@okkyuii</span> OR TAP BOOK IN THE NAVIGATION.
           </p>
           <div class="flex flex-wrap gap-5 mono-ui opacity-75 pt-2">
-            <button data-scroll="#hero-stage-shell" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 40ms;">TOP</button>
-            <button data-scroll="#black-stage-section" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 100ms;">BLACK STAGE</button>
-            <button data-scroll="#gallery-section" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 160ms;">GALLERY</button>
-            <a class="footer-link-stagger hover:opacity-100 whitespace-nowrap" href="/admin">STUDIO ADMIN ↗</a><a href="https://www.instagram.com/okkyuii/" target="_blank" rel="noopener noreferrer" class="footer-link-stagger hover:opacity-100 whitespace-nowrap">INSTAGRAM ↗</a><button id="btn-footer-menu" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 220ms;">ALL SHOOTS</button>
+            <a class="footer-link-stagger hover:opacity-100 whitespace-nowrap" href="/admin">STUDIO ADMIN ↗</a><a href="https://www.instagram.com/okkyuii/" target="_blank" rel="noopener noreferrer" class="footer-link-stagger hover:opacity-100 whitespace-nowrap">INSTAGRAM ↗</a>
           </div>
         </div>
 
@@ -563,7 +542,7 @@
   <!-- Shoot navigation overlay -->
   <div id="menu-overlay" class="opacity-0 invisible" role="dialog" aria-modal="true" aria-label="Shoot archive" aria-hidden="true" inert>
     <div class="shoot-menu-header mono-ui">
-      <span class="handle-case">// CS · <span class="sync-handle">@okkyuii</span> — SHOOT ARCHIVE</span>
+      <span class="handle-case">SHOOT ARCHIVE · <span class="sync-handle">@okkyuii</span></span>
       <button id="btn-close-menu" type="button">CLOSE ✕</button>
     </div>
     <div id="menu-shoot-list" aria-label="Photography collections"></div>
@@ -724,7 +703,7 @@
         <p class="mono-ui opacity-50">MOTION CONTROLS</p>
         <div class="grid grid-cols-2 gap-2">
           <button id="opt-motion-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Full Flowing</button>
-          <button id="opt-marquee-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Marquee: ON</button>
+          <button id="opt-marquee-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Ticker motion: ON</button>
           <button id="opt-scrub-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Scroll Scrub: ON</button>
           <button id="opt-peak-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Peak-End FX: ON</button>
           <button id="opt-cursor-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer col-span-2">Custom Cursor: ON</button>
