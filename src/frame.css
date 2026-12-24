@@ -2156,3 +2156,104 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
 }
 .calm-motion .stage-light-rays::before,.calm-motion .stage-light-rays::after{animation:none!important}
 @media(prefers-reduced-motion:reduce){.stage-light-rays::before,.stage-light-rays::after{animation:none!important}}
+
+
+/* Stable dock geometry: animate a fixed coordinate system, not max-content layout.
+   Tabs and BOOK retain their intrinsic dimensions while fading; only the glass
+   silhouette changes width. Motion is shared so the shell and orb arrive together. */
+#floating-dock {
+  --dock-gap: 8px;
+  --dock-open-width: calc(5 * var(--dock-tab-width) + 2 * var(--dock-padding) + 2px);
+  --dock-total-width: calc(var(--dock-open-width) + var(--dock-gap) + var(--dock-book-width));
+  --dock-motion: 540ms cubic-bezier(.22,.72,.25,1);
+  left: 0;
+  width: var(--dock-total-width);
+  transform: translate3d(calc((100vw - var(--dock-total-width)) / 2),0,0);
+  transition: transform var(--dock-motion);
+  will-change: transform;
+}
+#floating-dock.is-collapsed {
+  left: 0;
+  transform: translate3d(max(16px,env(safe-area-inset-left,0px)),0,0);
+}
+#floating-dock .dock-shell {
+  width: var(--dock-total-width);
+  height: var(--dock-height);
+  transform-style: flat;
+}
+#floating-dock .dock-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--dock-open-width);
+  padding: 0;
+  transition: width var(--dock-motion), background-color .3s ease,
+    box-shadow .3s ease, transform .2s ease;
+}
+#floating-dock.is-collapsed .dock-pill { width: var(--dock-height); padding: 0; }
+#floating-dock .dock-items {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(5 * var(--dock-tab-width));
+  max-width: none;
+  transform: translate3d(-50%,-50%,0) scale(1);
+  transition: opacity 240ms ease 100ms, transform var(--dock-motion);
+  will-change: opacity, transform;
+}
+#floating-dock.is-collapsed .dock-items {
+  max-width: none;
+  overflow: visible;
+  opacity: 0;
+  transform: translate3d(-50%,-50%,0) scale(.78);
+  transition: opacity 180ms ease, transform var(--dock-motion);
+}
+#floating-dock #dock-book {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: var(--dock-book-width);
+  height: var(--dock-book-width);
+  transform: translate3d(calc(var(--dock-open-width) + var(--dock-gap)),-50%,0) scale(1);
+  transition: transform var(--dock-motion), opacity 230ms ease 100ms,
+    scale .2s var(--ease-spring-soft), box-shadow .24s ease;
+  will-change: transform, opacity;
+}
+#floating-dock.is-collapsed #dock-book {
+  width: var(--dock-book-width);
+  height: var(--dock-book-width);
+  border: 1px solid rgba(255,255,255,.24) !important;
+  transform: translate3d(calc((var(--dock-height) - var(--dock-book-width)) / 2),-50%,0) scale(.5);
+  transition: transform var(--dock-motion), opacity 170ms ease, scale .2s var(--ease-spring-soft);
+}
+#floating-dock .dock-goo-bridge {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 10px;
+  margin: 0;
+  transform: translate3d(calc(var(--dock-open-width) - 1px),-50%,0) scaleX(.4);
+  transition: transform var(--dock-motion), opacity .24s ease;
+}
+#floating-dock.is-morphing .dock-goo-bridge {
+  transform: translate3d(calc(var(--dock-open-width) - 1px),-50%,0) scaleX(1.35);
+}
+#floating-dock.is-collapsed .dock-goo-bridge {
+  width: 10px;
+  transform: translate3d(calc(var(--dock-height) - 5px),-50%,0) scaleX(0);
+  opacity: 0;
+}
+#floating-dock #dock-orb {
+  transition: opacity 130ms ease, transform var(--dock-motion), scale .2s var(--ease-spring-soft);
+}
+#floating-dock.is-collapsed #dock-orb {
+  transition: opacity 240ms ease 140ms, transform var(--dock-motion), scale .2s var(--ease-spring-soft);
+}
+@media(max-width:600px) {
+  #floating-dock.is-collapsed {
+    transform: translate3d(calc((100vw - var(--dock-height)) / 2),0,0);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #floating-dock,#floating-dock * { will-change: auto; }
+}
