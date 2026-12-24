@@ -6,13 +6,15 @@ const initial = {
  {id:'yui-3375',title:'In tandem',category:'Group cosplay',src:'/photos/YUI_3375.webp',bundled:true},
  {id:'yui-3353',title:'Golden hour',category:'Cinematic',src:'/photos/YUI_3353.webp',bundled:true},
  {id:'yui-3291',title:'Into the shadows',category:'Cinematic',src:'/photos/YUI_3291.webp',bundled:true},
- {id:'yui-3271',title:'Framed in detail',category:'Cosplay portraits',src:'/photos/YUI_3271.webp',bundled:true},
+ {id:'yui-3271',title:'Dan Heng',category:'Cosplay portraits',src:'/photos/YUI_3271.webp',bundled:true},
  {id:'yui-3244',title:'Light and armor',category:'Cosplay portraits',src:'/photos/YUI_3244.webp',bundled:true},
  {id:'yui-3166',title:'A little sweetness',category:'Cosplay portraits',src:'/photos/YUI_3166-revised.webp',bundled:true}
  ],galleries:[],inquiries:[],originalPortfolioV1:true
 };
 const previousSettings={headline:'Moments,\nseen differently.',tagline:'Photography for the things that matter.',about:"I'm Danial Hakeem. This is a space for photographs, stories, and the quiet details that make a moment worth keeping."};
 function refreshDefaults(d){
+ const danHeng=d.photos.find(p=>p.id==='yui-3271'&&/^framed in detail$/i.test(p.title));
+ if(danHeng)danHeng.title='Dan Heng';
  for(const k of Object.keys(previousSettings))if(d.settings[k]===previousSettings[k])d.settings[k]=initial.settings[k];
 if(typeof d.settings.about==="string")d.settings.about=d.settings.about.replace(/Danial Hakeem/g,"Yamada Yui");
  if(!d.originalPortfolioV1){
