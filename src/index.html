@@ -53,7 +53,7 @@
     <span id="cursor-pill" class="mono-ui px-2.5 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--ink)] border border-[var(--ink-faint)] shadow-md whitespace-nowrap">SCROLL, SCROLL</span>
   </div>
 
-  <!-- Persistent Feathered Top Header -->
+  <!-- Persistent Compact Top Header -->
   <header id="site-header" class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 pt-4 pb-8 pointer-events-none">
     <div class="grid grid-cols-12 items-center gap-3 pointer-events-auto">
       <div class="col-span-5 md:col-span-3 lg:col-span-4 flex items-center gap-3">
@@ -69,7 +69,7 @@
 
       <div class="col-span-7 md:col-span-5 lg:col-span-4 flex items-center justify-end gap-2.5 sm:gap-3.5 mono-ui">
         <button id="btn-open-menu" class="md:hidden hover:opacity-65 cursor-pointer whitespace-nowrap shrink-0">MENU =</button>
-        <button id="btn-open-book-top" data-magnetic class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full von-restorff-pill hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
+        <button id="btn-open-book-top" data-magnetic class="tactile-button hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full von-restorff-pill hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
           <span>←</span><span>BOOK NOW</span>
         </button>
         <button id="btn-open-customize" data-magnetic class="inline-flex items-center gap-1 font-medium hover:opacity-65 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
@@ -91,12 +91,14 @@
         <div class="scrim-hero absolute inset-0 pointer-events-none"></div>
       </div>
 
-      <div class="relative z-10 w-full flex flex-col justify-end px-5 sm:px-8 pb-28 text-[#f2f3ee]">
+      <div id="hero-caption" class="relative z-10 w-full flex flex-col justify-end px-5 sm:px-8 pb-28 text-[#f2f3ee]">
         <div class="hero-meta-stagger flex flex-wrap items-center gap-3 mb-3 mono-ui text-white/80" style="transition-delay: 80ms;">
           <span id="hero-counter" class="tabular-nums">01 / 07</span>
-          <button id="hero-prev" data-magnetic aria-label="Previous shoot" class="hover:text-white cursor-pointer px-2 py-0.5 rounded bg-white/12 hover:bg-white/22 whitespace-nowrap">←</button>
-          <button id="hero-next" data-magnetic aria-label="Next shoot" class="hover:text-white cursor-pointer px-2 py-0.5 rounded bg-white/12 hover:bg-white/22 whitespace-nowrap">→</button>
-          <span class="hidden sm:inline opacity-60">·</span>
+          <div class="hero-nav-control" role="group" aria-label="Browse shoots">
+            <button id="hero-prev" type="button" aria-label="Previous shoot"><span class="hero-nav-chevron" aria-hidden="true"></span></button>
+            <button id="hero-next" type="button" aria-label="Next shoot"><span class="hero-nav-chevron" aria-hidden="true"></span></button>
+          </div>
+
           <label class="hidden sm:inline hover:text-white underline underline-offset-4 cursor-pointer whitespace-nowrap">
             UPLOAD HERO PHOTO
             <input id="hero-upload-input" type="file" accept="image/*" class="hidden" />
@@ -105,7 +107,7 @@
 
         <div class="grid grid-cols-12 items-end gap-y-5 w-full">
           <div class="col-span-12 md:col-span-7">
-            <h1 id="hero-title" class="display-font font-medium flowing-hero-title wave-hover" style="font-size: clamp(3.2rem, 7.2vw, 6.8rem);" data-split="true">
+            <h1 id="hero-title" class="display-font font-medium flowing-hero-title" style="font-size: clamp(3.2rem, 7.2vw, 6.8rem);" data-split="true">
               Crimson &amp; Silver
             </h1>
             <p id="hero-subtitle" class="hero-meta-stagger mono-ui text-white/82 mt-2" style="transition-delay: 170ms;">BACK-TO-BACK CANOPY EDITORIAL</p>
@@ -133,9 +135,7 @@
               <p class="text-white/65">LOCATION</p>
               <p id="hero-location" class="text-white">DARK FOREST · NATURAL FILL</p>
             </div>
-            <button id="hero-launch-btn" data-magnetic class="learn-more-link text-white underline underline-offset-4 hover:opacity-75 cursor-pointer pt-1 whitespace-nowrap">
-              <span>ENTER BLACK STAGE</span><span class="learn-more-arrow">↓</span>
-            </button>
+
           </div>
         </div>
       </div>
@@ -152,20 +152,13 @@
       <div id="bc-card"
            class="reveal-solid relative isolate w-full h-[76svh] min-h-[500px] max-h-[780px] rounded-[24px] bg-[#000000] text-[#f3f4ef] overflow-hidden flex flex-col justify-between shadow-tint-strong select-none touch-pan-y"
            data-cursor-icon="↕" data-cursor-label="CLICK &amp; DRAG">
+        <div class="stage-light-rays" aria-hidden="true"></div>
 
 
 
         <div class="relative z-30 flex items-center justify-between px-6 sm:px-10 pt-6 sm:pt-8">
           <div class="flex items-center gap-4">
             <span class="font-bold tracking-tight text-lg sm:text-xl">// CS</span>
-            <button id="bc-sound-toggle" class="inline-flex items-center gap-2 mono-ui text-white/78 hover:text-white cursor-pointer px-3 py-1 rounded-full border border-white/20 whitespace-nowrap">
-              <span id="bc-sound-bars" class="inline-flex items-end gap-[2px] h-3">
-                <span class="sound-bar"></span>
-                <span class="sound-bar"></span>
-                <span class="sound-bar"></span>
-              </span>
-              <span id="bc-sound-label">SOUND</span>
-            </button>
           </div>
           <button id="bc-menu-btn" class="inline-flex items-center gap-2 mono-ui text-white/90 hover:opacity-70 cursor-pointer whitespace-nowrap">
             <span>MENU</span>
@@ -184,7 +177,7 @@
           </div><p id="stage-category" class="mono-ui stage-category"></p></div>
         <div class="stage-photo">
           <canvas id="bc-canvas" class="absolute inset-0 w-full h-full block"></canvas>
-          <img id="bc-img" src="" alt="Editorial stage plate" class="hidden absolute inset-0 w-full h-full object-cover" />
+          <img id="bc-img" src="" alt="Editorial stage plate" draggable="false" class="hidden absolute inset-0 w-full h-full object-cover" />
           <svg id="bc-tacet-svg" viewBox="0 0 240 240" class="absolute right-[-4%] bottom-[-6%] w-[240px] sm:w-[320px] h-[240px] sm:h-[320px] opacity-25 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.4">
             <circle cx="120" cy="120" r="96" stroke-dasharray="6 8" />
             <circle cx="120" cy="120" r="64" />
@@ -200,13 +193,13 @@
 
         <div class="relative z-30 flex items-center justify-between px-6 sm:px-10 pb-6 sm:pb-8">
           <span id="bc-copyright" class="mono-ui text-white/68 handle-case">© 2026 @okkyuii · FRAME.WW</span>
-          <button id="bc-drag-badge" data-magnetic class="flex items-center gap-3 cursor-pointer group whitespace-nowrap shrink-0">
+          <button id="bc-drag-badge" aria-label="Next shoot; swipe or drag vertically to browse" data-magnetic class="flex items-center gap-3 cursor-pointer group whitespace-nowrap shrink-0">
             <span id="bc-drag-circle" class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 4v16" /><path d="M8 8l4-4 4 4" /><path d="M8 16l4 4 4-4" />
               </svg>
             </span>
-            <span class="text-xs font-medium text-white/90 hidden sm:inline">Click and drag</span>
+            <span class="stage-gesture-desktop text-xs font-medium text-white/90">Drag up or down</span><span class="stage-gesture-touch text-xs font-medium text-white/90">Swipe up or down</span>
           </button>
         </div>
       </div>
@@ -400,7 +393,20 @@
       </div>
     <div id="client-access" class="client-panel reveal-up">
  <div><p class="mono-ui opacity-65">CLIENT DELIVERY · PRIVATE</p><h2 class="display-font client-title">Your photographs.</h2><p class="client-description">Enter the share code from your photographer to view your private collection.</p></div>
- <form id="client-form" class="client-form"><label for="client-code" class="mono-ui">GALLERY ACCESS CODE</label><input id="client-code" autocomplete="off" required placeholder="Enter share code" class="client-input"><button class="von-restorff-pill client-button" type="submit">OPEN GALLERY ↗</button><p id="client-status" role="status" class="mono-ui"></p></form>
+ <div id="client-terminal" class="client-terminal" data-phase="ready">
+  <div class="terminal-chrome">
+    <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="terminal-caption">frame.ww — client vault</span>
+    <span class="terminal-connection"><i aria-hidden="true"></i><span id="terminal-phase">READY</span></span>
+  </div>
+  <form id="client-form" class="client-form terminal-body">
+    <div class="terminal-intro"><span class="terminal-prompt" aria-hidden="true">~</span><span>open private gallery</span></div>
+    <label for="client-code">Gallery access code</label>
+    <div class="terminal-entry"><span aria-hidden="true" class="terminal-prompt">❯</span><input id="client-code" autocomplete="off" spellcheck="false" autocapitalize="off" required placeholder="Paste your share code" class="client-input" aria-describedby="client-status"></div>
+    <div class="terminal-actions"><button id="client-submit" class="client-button tactile-button" type="submit">Open gallery <span aria-hidden="true">↵</span></button><button id="client-reset" type="button" class="terminal-reset">Clear</button></div>
+    <div class="terminal-output"><span id="terminal-status-icon" aria-hidden="true">·</span><p id="client-status" role="status" aria-live="polite">Waiting for your access code.</p></div>
+  </form>
+</div>
  <div id="client-results" class="client-results"></div>
  </div></section>
 
@@ -452,7 +458,7 @@
             <span class="opacity-45">·</span>
             <span id="footer-handle" class="handle-case font-medium opacity-90 sync-handle">@okkyuii</span>
           </div>
-          <button id="btn-footer-book" data-magnetic class="reveal-up block w-fit max-w-full text-left display-font font-medium shimmer-text cursor-pointer leading-tight" style="font-size: clamp(2.5rem, 5vw, 4.4rem); transition-delay: 80ms;" data-split="true">Let’s make a frame ↗</button>
+          <button id="btn-footer-book" data-magnetic class="reveal-up block w-fit max-w-full text-left display-font font-medium cursor-pointer leading-tight" style="font-size: clamp(2.5rem, 5vw, 4.4rem); transition-delay: 80ms;" data-split="true">Let’s make a frame ↗</button>
           <p class="reveal-up mono-ui opacity-72 max-w-sm" style="transition-delay: 140ms;">
             LET’S PLAN YOUR CHARACTER SHOOT — DM <span class="handle-case font-semibold opacity-100 sync-handle">@okkyuii</span> OR SEND AN INQUIRY.
           </p>
@@ -464,7 +470,7 @@
           </div>
         </div>
 
-        <button id="next-shoot-card" class="reveal-solid lg:col-span-6 w-full text-left text-[#f2f3ee] cursor-pointer shadow-tint-strong" data-cursor-icon="→" data-cursor-label="LOAD SHOOT">
+        <button id="next-shoot-card" data-tilt="soft" class="reveal-solid lg:col-span-6 w-full text-left text-[#f2f3ee] cursor-pointer shadow-tint-strong" data-cursor-icon="→" data-cursor-label="LOAD SHOOT">
           <div class="next-card-content">
             <p id="next-shoot-kicker" class="mono-ui next-kicker">NEXT SHOOT</p>
             <div class="next-title-wrap"><h3 id="next-shoot-title" class="display-font font-medium">Rose Kingdom</h3><p id="next-shoot-sub" class="mono-ui next-sub">COSPLAY PORTRAITS</p></div>
@@ -522,7 +528,7 @@
             </span>
           </button>
 
-          <button id="dock-lab" type="button" class="dock-item" aria-label="Client galleries" data-section="#playground-section" data-tab-name="Clients" data-tab-key="lab">
+          <button id="dock-lab" type="button" class="dock-item" aria-label="Client galleries" data-section="#client-access" data-tab-name="Clients" data-tab-key="lab">
             <span class="dock-icon-swap" aria-hidden="true">
               <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="M20 20l-4.2-4.2"/></svg>
               <svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3.2a7.8 7.8 0 1 0 4.82 13.92l3.44 3.44a1.1 1.1 0 0 0 1.56-1.56l-3.44-3.44A7.8 7.8 0 0 0 11 3.2zm0 2.8a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
@@ -551,14 +557,14 @@
     </div>
   </nav>
 
-  <!-- Menu Overlay -->
-  <div id="menu-overlay" class="fixed inset-0 min-h-[100svh] z-[75] isolate bg-[#0d0f0c]/96 text-[#edf0eb] backdrop-blur-xl px-6 sm:px-10 py-8 flex flex-col justify-between opacity-0 invisible transition-all duration-300">
-    <div class="flex items-center justify-between mono-ui">
-      <span class="handle-case text-white/75">// CS · <span class="sync-handle">@okkyuii</span> — SHOOT ARCHIVE</span>
-      <button id="btn-close-menu" class="px-3.5 py-1.5 rounded-full border border-white/25 hover:bg-white/10 cursor-pointer whitespace-nowrap">CLOSE ✕</button>
+  <!-- Shoot navigation overlay -->
+  <div id="menu-overlay" class="opacity-0 invisible" role="dialog" aria-modal="true" aria-label="Shoot archive" aria-hidden="true" inert>
+    <div class="shoot-menu-header mono-ui">
+      <span class="handle-case">// CS · <span class="sync-handle">@okkyuii</span> — SHOOT ARCHIVE</span>
+      <button id="btn-close-menu" type="button">CLOSE ✕</button>
     </div>
-    <div id="menu-shoot-list" class="flex flex-col gap-2 sm:gap-3 my-auto py-6 overflow-y-auto max-h-[70svh]"></div>
-    <div class="flex items-center justify-between mono-ui text-white/65">
+    <div id="menu-shoot-list" aria-label="Photography collections"></div>
+    <div class="shoot-menu-footer mono-ui">
       <span id="menu-count">7 SETS AVAILABLE</span>
       <span>CLICK ANY SET TO LAUNCH</span>
     </div>
@@ -586,7 +592,7 @@
 
   <!-- Booking Drawer -->
   <div id="book-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
-  <aside id="book-drawer" class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[430px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
+  <aside id="book-drawer" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[430px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
         <div>
@@ -640,7 +646,7 @@
           </span>
           <span>INCLUDE RAW GRADE PREVIEW &amp; STUDIO HAZE</span>
         </label>
-        <button type="submit" class="w-full py-3 rounded-full von-restorff-pill mono-ui cursor-pointer hover:opacity-90 whitespace-nowrap">SEND INQUIRY ↗</button>
+        <button type="submit" class="w-full py-3 rounded-full von-restorff-pill tactile-button mono-ui cursor-pointer hover:opacity-90 whitespace-nowrap">SEND INQUIRY ↗</button>
       </form>
 
       <div id="book-confirm" class="hidden rounded-[14px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-5 space-y-4 shadow-tint">
@@ -665,7 +671,7 @@
 
   <!-- Customize Drawer -->
   <div id="customize-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
-  <aside id="customize-drawer" class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
+  <aside id="customize-drawer" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
         <div>
