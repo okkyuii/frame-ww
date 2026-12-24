@@ -2382,3 +2382,7 @@ html.stage-expanded{overflow:hidden;overscroll-behavior:none;}
 @media(max-width:850px){#bc-card.is-expanded{inset:max(8px,env(safe-area-inset-top,0px)) 8px max(8px,env(safe-area-inset-bottom,0px))!important;height:auto!important;border-radius:20px!important;}#bc-card.is-expanded #bc-stage-header{padding:14px 15px 10px;gap:12px;}#bc-card.is-expanded #bc-stage-header .stage-header-actions{gap:10px;}#bc-card.is-expanded .stage-photo{max-height:50dvh;}#bc-card.is-expanded #bc-drag-zone{padding:10px 14px 16px;}#bc-card.is-expanded #bc-title-stack{gap:5px;}#bc-card.is-expanded .stage-copy{padding:0 4px 12px;}}
 @media(max-width:380px){.stage-exit-fullscreen{font-size:10px;padding:8px 10px;gap:4px;}#bc-card.is-expanded #bc-stage-header .stage-header-actions{gap:8px;}}
 @media(prefers-reduced-motion:reduce){#stage-fullscreen-backdrop,.stage-exit-fullscreen{transition:none!important;}}
+/* Shared counter keeps the existing mechanical flip animation. */
+.flip-heart-btn:disabled{cursor:wait;opacity:.78;}.flip-heart-btn[aria-busy="true"] #flip-heart-svg{animation:like-sync-pulse .75s ease-in-out infinite alternate;}@keyframes like-sync-pulse{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.flip-heart-btn[aria-busy="true"] #flip-heart-svg{animation:none!important;}}
+#flip-likes-status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;}

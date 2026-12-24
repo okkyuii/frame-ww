@@ -16,6 +16,12 @@ function bucketAdapter(store){return{
  async put(k,v,{httpMetadata}={}){const body=ArrayBuffer.isView(v)?v.buffer.slice(v.byteOffset,v.byteOffset+v.byteLength):v;await store.set(k,body,{metadata:{contentType:httpMetadata?.contentType||'application/octet-stream'}})},
  async delete(k){await store.delete(k)}
 }}
+// Like data stays separate from private photographs and client records. Use
+// Netlify Blobs conditional writes, not a non-atomic read/modify/write counter.
+function likesAdapter(store){return {
+ async read(){const r=await store.getWithMetadata('metrics/likes-v1.json',{type:'json',consistency:'strong'});return r?{value:r.data,etag:r.etag}:null},
+ async compareAndSet(previous,value){const r=await store.setJSON('metrics/likes-v1.json',value,previous?{onlyIfMatch:previous.etag}:{onlyIfNew:true});return r.modified===true;}
+};}
 export function createHandler(store,env,{fetcher=fetch}={}){
   const origin=env.APP_ORIGIN?.replace(/\/$/,'');
   const provider=env.AUTH_PROVIDER==='github'?'github':'google';
@@ -64,6 +70,6 @@ export function createHandler(store,env,{fetcher=fetch}={}){
     if(validSession(session)){headers.set('oai-authenticated-user-id',session.id);headers.set('oai-authenticated-user-email',session.email)}
     if(p.startsWith('/api/admin')&&!validSession(session))return Response.json({error:'Owner access required'},{status:403,headers:{'Cache-Control':'no-store'}});
     const safe=new Request(req,{headers});
-    return worker.fetch(safe,{BUCKET:bucketAdapter(store),ADMIN_EMAIL:env.ADMIN_EMAIL||'',ADMIN_GITHUB_ID:github?env.ADMIN_GITHUB_ID:'',AUTH_PROVIDER:provider,LOCAL:true});
+    return worker.fetch(safe,{BUCKET:bucketAdapter(store),LIKES:likesAdapter(store),ADMIN_EMAIL:env.ADMIN_EMAIL||'',ADMIN_GITHUB_ID:github?env.ADMIN_GITHUB_ID:'',AUTH_PROVIDER:provider,LOCAL:true});
   }
 }

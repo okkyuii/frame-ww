@@ -1966,7 +1966,18 @@ const DEFAULT_SHOOTS = [];
     /* =========================================================================
        FLIP-DIGIT LIKE COUNTER, 3-WAY THEME SWITCH & QUICK SEND KEY
        ========================================================================= */
-    const shootLikesMap = safeReadStorage('yui_personal_likes_v1') || {};
+    // One anonymous visitor token per browser; the aggregate tally lives on the server.
+    const LIKE_VISITOR_KEY='frameww_like_visitor_v1';
+    let likeVisitor=safeReadStorage(LIKE_VISITOR_KEY);
+    if(typeof likeVisitor!=='string'||!/^[a-f0-9]{32}$/i.test(likeVisitor)){likeVisitor=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');safeWriteStorage(LIKE_VISITOR_KEY,likeVisitor);}
+    const shootLikesMap=Object.create(null),pendingLikes=new Set();
+    let likeReady=false,likeOnline=false,likeRefreshActive=false,likeEpoch=0,lastLikeRefresh=0;
+    function likeEntry(id){return shootLikesMap[id]||(shootLikesMap[id]={count:0,liked:false});}
+    async function likeAPI(options={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const res=await fetch('/api/likes',{...options,cache:'no-store',signal:controller.signal,headers:{'X-Frame-Visitor':likeVisitor,...(options.headers||{})}});const d=await res.json();if(!res.ok)throw Error(d.error||'Like could not sync');return d;}finally{clearTimeout(timer);}}
+    async function refreshLikes(force=false){if(likeRefreshActive||pendingLikes.size||(!force&&Date.now()-lastLikeRefresh<10000))return;likeRefreshActive=true;const epoch=likeEpoch;try{const d=await likeAPI();if(epoch!==likeEpoch||pendingLikes.size)return;for(const shoot of state.shoots){const e=likeEntry(shoot.id);e.count=Math.max(0,Number(d.counts?.[shoot.id])||0);e.liked=d.liked?.[shoot.id]===true;}likeOnline=true;lastLikeRefresh=Date.now();}catch{if(epoch===likeEpoch)likeOnline=false;}finally{likeRefreshActive=false;likeReady=true;if(state.shoots.length)syncFlipCounterUI();}}
+    window.addEventListener('focus',()=>{if(likeReady)refreshLikes();});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&likeReady)refreshLikes();});
+    // Synchronize related tabs without polling continuously or consuming extra credits.
+    window.addEventListener('storage',e=>{if(e.key==='frameww_like_changed_v1'&&likeReady)refreshLikes(true);});
 
     function buildFlipDrums() {
       const container = document.getElementById('flip-drums');
@@ -1990,8 +2001,7 @@ const DEFAULT_SHOOTS = [];
 
     function syncFlipCounterUI() {
       const curId = getCur().id;
-      if (!shootLikesMap[curId]) shootLikesMap[curId] = { count: 0, liked: false };
-      const entry = shootLikesMap[curId];
+      const entry = likeEntry(curId);
       const str = String(Math.min(999, Math.max(0, entry.count))).padStart(3, '0');
       const strips = document.querySelectorAll('#flip-drums .flip-drum-strip');
       strips.forEach((strip, i) => {
@@ -2004,26 +2014,26 @@ const DEFAULT_SHOOTS = [];
       if (btn) {
         btn.classList.toggle('is-liked', entry.liked);
         btn.setAttribute('aria-pressed', String(entry.liked));
+        btn.disabled=!likeReady||pendingLikes.has(curId);btn.setAttribute('aria-busy',String(!likeReady||pendingLikes.has(curId)));btn.setAttribute('aria-label',entry.liked?'Unlike shoot':'Like shoot');
       }
       if (svg) {
         svg.setAttribute('fill', entry.liked ? 'var(--accent)' : 'none');
         svg.style.stroke = entry.liked ? 'var(--accent)' : 'currentColor';
       }
       if (led) led.classList.toggle('is-on', entry.liked);
+      const label=document.getElementById('flip-likes-label'), status=document.getElementById('flip-likes-status');if(label)label.textContent=!likeReady?'SYNCING…':(!likeOnline?'LIKES · OFFLINE':entry.count>999?'999+ LIKES':'TOTAL LIKES');if(status)status.textContent=!likeReady?'Loading shared likes':`${entry.count} total likes${entry.liked?', liked by you':''}${likeOnline?'':', offline'}`;
     }
 
     const flipLikeBtn = document.getElementById('flip-like-btn');
     if (flipLikeBtn) {
-      flipLikeBtn.addEventListener('click', (e) => {
-        const curId = getCur().id;
-        if (!shootLikesMap[curId]) shootLikesMap[curId] = { count: 0, liked: false };
-        const entry = shootLikesMap[curId];
-        entry.liked = !entry.liked;
-        entry.count = Math.max(0, entry.count + (entry.liked ? 1 : -1));
-        safeWriteStorage('yui_personal_likes_v1', shootLikesMap);
-        syncFlipCounterUI();
-
-        if (entry.liked) spawnPeakBurst(e.clientX, e.clientY, getCur().accent);
+      flipLikeBtn.addEventListener('click', async (e) => {
+        if(!likeReady)return;const curId=getCur().id;if(pendingLikes.has(curId))return;
+        const entry=likeEntry(curId),old={...entry},desired=!old.liked;pendingLikes.add(curId);likeEpoch++;
+        entry.liked=desired;entry.count=Math.max(0,old.count+(desired?1:-1));syncFlipCounterUI();
+        if(desired)spawnPeakBurst(e.clientX,e.clientY,getCur().accent);
+        try{const d=await likeAPI({method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({shoot:curId,liked:desired})});entry.count=d.count;entry.liked=d.liked;likeOnline=true;lastLikeRefresh=Date.now();safeWriteStorage('frameww_like_changed_v1',Date.now());}
+        catch(err){Object.assign(entry,old);likeOnline=false;showToast('LIKE NOT SAVED · TRY AGAIN','!');}
+        finally{pendingLikes.delete(curId);if(state.shoots.length)syncFlipCounterUI();}
       });
     }
 
@@ -2299,6 +2309,7 @@ async function hydrateAndBoot(){
  }catch(err){console.error(err);}
  if(!state.shoots.length){state.shoots=[{id:'empty',title:'Photo archive',subtitle:'No public photos yet',series:'',year:'',cosplayer:DEFAULT_HANDLE,role:'',location:'',photo:'',accent:'#c4b77c',accentRGB:[196,183,124],bgDark:'#111410',bgGlow:'#303a2b',lore:'Check back for new photographs.',iso:'',shutter:'',aperture:'',focal:'',lights:'',frames:[],props:[],palette:[],testimonials:[]}];}
  bootApp();
+ refreshLikes(true);
  if(clientPreview){setTimeout(()=>document.getElementById('client-access').scrollIntoView({block:'start'}),700);return;}
  const code=new URLSearchParams(location.search).get('gallery');if(code){document.getElementById('client-code').value=code;openClient(code);setTimeout(()=>document.getElementById('client-access').scrollIntoView({block:'start'}),700);}
 }

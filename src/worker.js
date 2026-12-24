@@ -33,7 +33,35 @@ async function save(env,data){if(!env.BUCKET)throw Error('Storage unavailable');
 function identity(req,env){const email=req.headers.get('oai-authenticated-user-email')||'';const id=req.headers.get('oai-authenticated-user-id');return{email,signedIn:!!id,admin:!!id&&([env.ADMIN_EMAIL,env.HOSTED_OWNER_EMAIL].filter(Boolean).some(allowed=>email.toLowerCase()===allowed.toLowerCase())||(env.ADMIN_GITHUB_ID&&id==='github:'+String(env.ADMIN_GITHUB_ID)))}}
 function photo(p,code){return {...p,src:p.bundled?(p.src==='/photos/YUI_3166.webp'?'/photos/YUI_3166-revised.webp':p.src):('/media/'+p.id+(code?'?code='+encodeURIComponent(code):''))}}
 const headers={'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://api.fontshare.com; font-src 'self' https://fonts.gstatic.com https://cdn.fontshare.com; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'"};
+const shootGroups=new Map([['yui-3377','duo'],['yui-3375','duo'],['yui-3441','rose'],['yui-3291','shinobu'],['yui-3244','cipher'],['yui-3166','marine'],['yui-3353','golden'],['yui-3271','detail']]);
+const emptyLikes=()=>({version:1,shoots:{}});
+const visitorPattern=/^[a-f0-9]{32}$/i;
+async function anonymousLikeHash(token){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('frameww-likes-v1:'+token.toLowerCase()));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');}
+function likesSummary(db,hash){const counts={},liked={};for(const [shoot,voters] of Object.entries(db.shoots||{})){counts[shoot]=Object.keys(voters).length;if(hash&&Object.hasOwn(voters,hash))liked[shoot]=true;}return {counts,liked};}
+async function handleLikes(req,env){
+ if(!env.LIKES)return error('Like synchronization is temporarily unavailable.',503);
+ const token=req.headers.get('x-frame-visitor')||'',hash=visitorPattern.test(token)?await anonymousLikeHash(token):null;
+ if(req.method==='GET'){const saved=await env.LIKES.read();return json(likesSummary(saved?.value||emptyLikes(),hash));}
+ if(req.method!=='PUT')return error('Method not allowed',405);
+ if(req.headers.get('origin')!==new URL(req.url).origin)return error('Invalid origin',403);
+ if(!hash)return error('Invalid anonymous visitor token',400);
+ if(Number(req.headers.get('content-length')||0)>1024)return error('Like request too large',413);
+ let data;try{const body=await req.text();if(body.length>1024)return error('Like request too large',413);data=JSON.parse(body);}catch{return error('Invalid like request',400);}
+ const shoot=data?.shoot;if(typeof shoot!=='string'||!/^[a-zA-Z0-9-]{1,80}$/.test(shoot)||typeof data.liked!=='boolean')return error('Invalid like request',400);
+ const portfolio=await read(env);if(!portfolio.photos.some(p=>!p.gallery&&(shootGroups.get(p.id)||p.id)===shoot))return error('Unknown public shoot',404);
+ for(let attempt=0;attempt<6;attempt++){
+   const previous=await env.LIKES.read(),db=previous?.value||emptyLikes();
+   if(previous&&!previous.etag)return error('Like storage unavailable.',503);
+   const votes=Object.hasOwn(db.shoots,shoot)?db.shoots[shoot]:{};const already=Object.hasOwn(votes,hash);const count=Object.keys(votes).length;
+   if(data.liked===already)return json({shoot,count,liked:already});
+   if(data.liked){const total=Object.values(db.shoots).reduce((n,v)=>n+Object.keys(v).length,0);if(total>=20000)return error('Like storage is full.',507);votes[hash]=true;}else delete votes[hash];
+   if(Object.keys(votes).length)db.shoots[shoot]=votes;else delete db.shoots[shoot];
+   if(await env.LIKES.compareAndSet(previous,db))return json({shoot,count:Object.keys(votes).length,liked:data.liked});
+ }
+ return error('Another like was being saved. Please try again.',409);
+}
 async function handler(req,env){const u=new URL(req.url),p=u.pathname,m=req.method,auth=identity(req,env);const sameOrigin=()=>!req.headers.get('origin')||req.headers.get('origin')===u.origin;
+ if(p==='/api/likes')return handleLikes(req,env);
  if(p==='/api/session')return json({...auth,local:!!env.LOCAL,authProvider:env.AUTH_PROVIDER||(!env.LOCAL?'chatgpt':'google'),signIn:env.LOCAL?(env.AUTH_PROVIDER==='github'?'/auth/github':'/auth/google'):'/signin-with-chatgpt?return_to=%2Fadmin',signOut:env.LOCAL?'/auth/logout':'/signout-with-chatgpt?return_to=%2F'});
  if(p.startsWith('/api/admin')&&!auth.admin)return error('Owner access required',403);
  if(m!=='GET'&&m!=='HEAD'&&!sameOrigin())return error('Invalid origin',403);

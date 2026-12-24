@@ -9,7 +9,8 @@
     "start": "node scripts/dev.mjs",
     "build:netlify": "node scripts/build-netlify.mjs",
     "test:netlify": "node tests/netlify-adapter.test.mjs",
-    "test:client": "node tests/client-downloads.test.mjs"
+    "test:client": "node tests/client-downloads.test.mjs",
+    "test:likes": "node tests/shared-likes.test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.15"
