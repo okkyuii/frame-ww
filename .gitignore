@@ -2,3 +2,7 @@ dist/
 .local/
 .env
 node_modules/
+
+netlify-dist/
+.netlify/
+.dev.vars
