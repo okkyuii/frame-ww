@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build:netlify"
+  publish = "netlify-dist"
+
+[[edge_functions]]
+  function = "frame"
+  path = "/api/*"
+
+[[edge_functions]]
+  function = "frame"
+  path = "/media/*"
+
+[[edge_functions]]
+  function = "frame"
+  path = "/auth/*"
