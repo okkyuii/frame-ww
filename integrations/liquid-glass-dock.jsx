@@ -50,7 +50,7 @@ if (nav && host) {
   // Keep the optical CSS surface during movement and resume real WebGL after settling.
   window.addEventListener('scroll',()=>{
     if(!scrolling){scrolling=true;nav.classList.add('is-scrolling');update();}
-    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;nav.classList.remove('is-scrolling');update();},250);
+    clearTimeout(scrollTimer);scrollTimer=setTimeout(()=>{scrolling=false;nav.classList.remove('is-scrolling');update();},550);
   },{passive:true});
   update();
 }

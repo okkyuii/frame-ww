@@ -2570,3 +2570,54 @@ html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:h
 .calm-motion .char-reveal .focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
 .char-reveal:focus-visible .focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.char-reveal .focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}}
+
+/* One continuous capsule, not squashed ellipses or overlapping crossfades.
+   The shell is absolutely positioned, independent of the fixed button layout.
+   Its radius never changes as its width animates from pill to circle. */
+#floating-dock{--dock-lens:linear-gradient(165deg,rgba(255,255,255,.26),rgba(255,255,255,.065) 42%,rgba(255,255,255,.12) 78%,rgba(255,255,255,.20)),rgba(28,35,37,.55)}
+#dock-real-glass[data-glass-ready][data-glass-paused="false"]{opacity:.22;transition:opacity 220ms ease}
+#dock-real-glass::after{display:none}
+#floating-dock .dock-glass,#floating-dock.is-collapsed .dock-glass,
+#floating-dock.is-scrolling .dock-glass,#floating-dock.is-morphing .dock-glass{
+ -webkit-backdrop-filter:blur(8px) saturate(1.20);backdrop-filter:blur(8px) saturate(1.20)
+}
+@media(max-width:600px){
+ #floating-dock .dock-glass,#floating-dock.is-collapsed .dock-glass,#floating-dock.is-scrolling .dock-glass,#floating-dock.is-morphing .dock-glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+ #floating-dock .dock-pill::after,#floating-dock.is-collapsed .dock-pill::after{content:none;display:none}
+ #floating-dock .dock-pill::before,
+ #floating-dock.is-collapsed .dock-pill::before,
+ #floating-dock.is-morphing .dock-pill::before,
+ #floating-dock.is-scrolling .dock-pill::before,
+ #floating-dock:not(.is-morphing):not(.is-collapsed) .dock-pill::before{
+  opacity:1;transform:none;border-radius:calc(var(--dock-height) / 2);box-sizing:border-box;
+  width:var(--dock-open-width);height:var(--dock-height);
+  transition:width var(--dock-motion);will-change:auto;
+  -webkit-backdrop-filter:blur(8px) saturate(1.20);backdrop-filter:blur(8px) saturate(1.20);
+ }
+ #floating-dock.is-collapsed .dock-pill::before{width:var(--dock-height)}
+ #floating-dock .dock-items{transition:opacity 180ms ease 190ms,transform var(--dock-motion)}
+ #floating-dock.is-collapsed .dock-items{transition:opacity 135ms ease,transform var(--dock-motion)}
+ #floating-dock #dock-book{transition:transform var(--dock-motion),opacity 180ms ease 190ms,scale .2s var(--ease-spring-soft)}
+ #floating-dock.is-collapsed #dock-book{transition:transform var(--dock-motion),opacity 135ms ease,scale .2s var(--ease-spring-soft)}
+ #dock-real-glass[data-glass-ready][data-glass-paused="false"]{opacity:.16}
+}
+.calm-motion #floating-dock .dock-pill::before{transition:none!important}
+@media(prefers-reduced-motion:reduce){#floating-dock .dock-pill::before{transition:none!important}}
+/* A real, accessible switch (iOS provides native feedback on its direct tap). */
+#customize-drawer .haptic-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--ink-faint);background:var(--bg-surface);border-radius:12px;padding:12px;min-height:52px;cursor:pointer}
+#customize-drawer .haptic-setting span{display:block;color:var(--ink);font:600 12px/1.4 var(--font-mono)}
+#customize-drawer .haptic-setting small{display:block;font:400 11px/1.4 var(--font-mono);color:var(--ink-soft);margin-top:3px}
+#opt-haptic-toggle{appearance:auto;-webkit-appearance:auto;accent-color:var(--accent);width:44px;height:28px;flex:none;margin:0;cursor:pointer}
+
+/* Continuous character-name banner, two equal-width copies for a seamless
+   wrap. Transform-only movement with no repeated layout or network work. */
+#marquee-section .marquee-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+#marquee-section #marquee-row-1{animation:yui-ticker-loop 42s linear infinite;will-change:transform;gap:0;opacity:1}
+#marquee-section .marquee-copy{min-width:100vw;flex:none;justify-content:space-around;gap:clamp(18px,3vw,42px);padding-inline:clamp(9px,1.5vw,21px)}
+@keyframes yui-ticker-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+#marquee-section.ticker-offscreen #marquee-row-1,#marquee-section.motion-offscreen #marquee-row-1{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){#marquee-section:hover #marquee-row-1{animation-play-state:paused}}
+.marquee-paused #marquee-section #marquee-row-1,.calm-motion #marquee-section #marquee-row-1{animation:none!important;transform:none!important;will-change:auto}
+.marquee-paused #marquee-section .marquee-copy[aria-hidden="true"],.calm-motion #marquee-section .marquee-copy[aria-hidden="true"]{display:none}
+.marquee-paused #marquee-section .marquee-window,.calm-motion #marquee-section .marquee-window{overflow-x:auto}
+@media(prefers-reduced-motion:reduce){#marquee-section #marquee-row-1{animation:none!important;transform:none!important;will-change:auto}#marquee-section .marquee-copy[aria-hidden="true"]{display:none}#marquee-section .marquee-window{overflow-x:auto}}

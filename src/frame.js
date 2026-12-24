@@ -4,6 +4,7 @@
     const STORAGE_KEY = 'frameww_shoots_v3';
     const LIKES_KEY = 'frameww_shoot_likes_v1';
     const THEME_MODE_KEY = 'frameww_theme_mode_v1';
+    const HAPTIC_KEY = 'yuihhh_haptics_v1';
 
     function safeReadStorage(key) {
       try {
@@ -46,7 +47,11 @@ function makeShoots(photos){
  if(!groups.has(id))groups.set(id,{id,title,subtitle:p.category,series:series || p.category.toUpperCase(),year:'',cosplayer:DEFAULT_HANDLE,role:'COSPLAY PHOTOGRAPHY',location:'',photo:p.src,photoPos:'center',accent,accentRGB:[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16)),bgDark:'#111410',bgGlow:'#303a2b',lore:p.title+' — original cosplay photography by Yamada Yui.',iso:p.camera?.iso??'',shutter:p.camera?.shutter?(p.camera.shutter<1?'1/'+Math.round(1/p.camera.shutter)+'s':p.camera.shutter+'s'):'',aperture:p.camera?.aperture?'f/'+p.camera.aperture:'',focal:'',lights:'',frames:[],props:[],palette:[],testimonials:[]});
  groups.get(id).frames.push({cat:p.category==='Cinematic'?'ACTION':'PORTRAIT',label:p.title,exif:cameraLabel(p.camera),span:p.orientation==='landscape'?'photo-landscape':'photo-portrait',photo:p.src,photoPos:'center'});
  }
- return [...groups.values()];
+ // Curated featured positions: only existing shoots are ranked, so removing
+ // the temporary Mafuyu photo never produces a placeholder or stale entry.
+ const featuredOrder=['duo','84a260a6-8bd3-4c1b-a8b8-57fff0654f2d'];
+ const rank=id=>{const i=featuredOrder.indexOf(id);return i<0?featuredOrder.length:i;};
+ return [...groups.values()].sort((a,b)=>rank(a.id)-rank(b.id));
 }
 const DEFAULT_SHOOTS = [];
 /* Hydrate saved shoots safely so partial or older storage records never crash render */
@@ -708,8 +713,9 @@ const DEFAULT_SHOOTS = [];
       const signature=state.shoots.map(s=>s.id+':'+s.title).join('|');
       if(track.dataset.signature!==signature){
         track.replaceChildren();track.dataset.signature=signature;
-        for(let copy=0;copy<1;copy++){
+        for(let copy=0;copy<2;copy++){
           const group=document.createElement('div');group.className='marquee-copy';
+          if(copy)group.setAttribute('aria-hidden','true');
           state.shoots.forEach(s=>{
             const label=document.createElement('span');label.className='marquee-character';label.textContent=s.title;
             const sep=document.createElement('span');sep.className='marquee-separator';sep.textContent='✦';sep.style.color=s.accent;
@@ -1847,6 +1853,25 @@ const DEFAULT_SHOOTS = [];
       });
     });
 
+    // Only deliberate real taps receive a short pulse. Never buzz while scrolling,
+    // animating, playing media, accepting a synthetic click, or retrying an API.
+    const hapticOption = document.getElementById('opt-haptic-toggle');
+    const hapticSupported = typeof navigator.vibrate === 'function';
+    let hapticEnabled=safeReadStorage(HAPTIC_KEY)!==false;
+    hapticOption.checked=hapticEnabled;
+    const hapticSupport=document.getElementById('haptic-support');
+    hapticSupport.textContent=hapticSupported
+      ? 'A light pulse on supported touch controls.'
+      : 'Device-dependent. iPhone supports native switch taps only.';
+    hapticOption.addEventListener('change',()=>{hapticEnabled=hapticOption.checked;safeWriteStorage(HAPTIC_KEY,hapticEnabled)});
+    document.addEventListener('click',event=>{
+      if(!hapticEnabled||!hapticSupported||!event.isTrusted||event.detail===0)return;
+      if(event.pointerType && event.pointerType!=='touch' && event.pointerType!=='pen')return;
+      if(!event.pointerType && !matchMedia('(pointer:coarse)').matches)return;
+      const control=event.target.closest?.('#floating-dock button,#hero-next,#hero-prev,#bc-next,#bc-prev,#flip-heart-btn,#lb-next,#lb-prev,#lb-close,#btn-open-customize,#btn-close-customize');
+      if(!control||control.disabled||control.getAttribute('aria-hidden')==='true')return;
+      try{navigator.vibrate(12)}catch{}
+    },{capture:true,passive:true});
     document.getElementById('opt-motion-toggle').addEventListener('click', (e) => {
       state.calmMotion = !state.calmMotion;
       document.body.classList.toggle('calm-motion', state.calmMotion);
@@ -2187,6 +2212,11 @@ const DEFAULT_SHOOTS = [];
         }
         setDockTabIndex(false);
         updateDock(window.scrollY || 0, true);
+        const ticker=document.getElementById('marquee-section');
+        if(ticker && 'IntersectionObserver' in window){
+          const tickerObserver=new IntersectionObserver(([entry])=>ticker.classList.toggle('ticker-offscreen',!entry.isIntersecting),{rootMargin:'80px'});
+          tickerObserver.observe(ticker);
+        }
         const stageCard=document.getElementById('bc-card');
         if(stageCard && 'IntersectionObserver' in window){
           const raysObserver=new IntersectionObserver(([entry])=>stageCard.classList.toggle('rays-in-view',entry.isIntersecting),{threshold:0});
