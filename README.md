@@ -39,3 +39,6 @@ node tests/netlify-adapter.test.mjs
 ```
 
 Local tests exercise the adapter with mocked OAuth and storage; production OAuth and Netlify Blobs must also be verified on the deployed site.
+
+### GitHub owner login option (recommended on Netlify)
+Set the runtime-only variables `AUTH_PROVIDER=github`, `ADMIN_GITHUB_ID` (the owner's numeric GitHub user ID), `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `APP_ORIGIN`, and `SESSION_SECRET`. Register a GitHub OAuth app with callback `APP_ORIGIN/auth/github/callback`. This requests read-only identity access, not repository access. A signed session admits only the configured numeric GitHub account ID. Existing Google OAuth remains supported when AUTH_PROVIDER is not github. Never commit the OAuth client secret or session secret.

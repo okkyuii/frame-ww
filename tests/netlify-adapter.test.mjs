@@ -26,3 +26,18 @@ res=await request('/media/'+photo.id+'?code='+g.code);assert.equal(res.status,20
 res=await request('/api/portfolio');assert.equal((await res.json()).photos.some(x=>x.id===photo.id),false);
 res=await request('/api/admin/gallery',{method:'POST',headers:{cookie:session,origin:'https://attacker.example','Content-Type':'application/json'},body:JSON.stringify({title:'bad'})});assert.equal(res.status,403);
 console.log('PASS: public portfolio, Dan Heng metadata, spoofed identity rejected, OAuth state validation, owner session, private gallery creation and access, private media protection, private assets excluded from public data and cross-origin write rejected.');
+const githubEnv={...env,AUTH_PROVIDER:'github',ADMIN_GITHUB_ID:'123456',GITHUB_CLIENT_ID:'test-id',GITHUB_CLIENT_SECRET:'test-only-credential'};
+let githubUser={id:987654,login:'not-owner'};
+const githubFetch=async url=>String(url).includes('access_token')?Response.json({access_token:'test-token'}):Response.json(githubUser);
+const gHandle=createHandler(store,githubEnv,{fetcher:githubFetch});
+const gReq=(p,opts={})=>gHandle(new Request(origin+p,opts));
+res=await gReq('/api/session');assert.equal((await res.json()).authProvider,'github');
+res=await gReq('/auth/github');assert.equal(res.status,302);
+let gStateCookie=res.headers.getSetCookie()[0].split(';')[0];let gState=new URL(res.headers.get('location')).searchParams.get('state');
+assert.ok(new URL(res.headers.get('location')).searchParams.get('code_challenge'));
+res=await gReq('/auth/github/callback?state='+gState+'&code=test',{headers:{cookie:gStateCookie}});assert.equal(res.status,403);
+githubUser={id:123456,login:'owner'};
+res=await gReq('/auth/github/callback?state='+gState+'&code=test',{headers:{cookie:gStateCookie}});assert.equal(res.status,302);
+const gSession=res.headers.getSetCookie()[0].split(';')[0];res=await gReq('/api/admin',{headers:{cookie:gSession}});assert.equal(res.status,200);
+res=await gReq('/api/admin',{headers:{'oai-authenticated-user-id':'github:123456','oai-authenticated-user-email':'@owner'}});assert.equal(res.status,403);
+console.log('PASS: GitHub OAuth with PKCE, exact account ID restriction, forged identity rejection, and authorized owner access.');
