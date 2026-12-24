@@ -636,7 +636,7 @@ const DEFAULT_SHOOTS = [];
     // Lens-focus reveal: the actual text remains in place, with a staggered optical focus.
     const focusObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
       entries.forEach(({target,isIntersecting}) => {
-        if(desktopMotion.matches){
+        if(desktopMotion.matches||target.classList.contains('char-reveal')){
           if(isIntersecting){target.classList.add('focus-active');focusObserver.unobserve(target);}
         }else target.classList.toggle('focus-active',isIntersecting);
       });
@@ -648,9 +648,15 @@ const DEFAULT_SHOOTS = [];
       if(el.dataset.focusText===raw && el.querySelector('.focus-word'))return;
       el.dataset.focusText=raw;
       el.classList.add('lens-text');
+      const characterReveal=el.matches('#hero-title,#bc-active,#studio-headline,#client-access .client-title,#footer-heading,#next-shoot-title');
+      el.classList.toggle('char-reveal',characterReveal);
+      if(characterReveal)el.classList.remove('focus-active');
       if(el.matches('h1,h2,h3,button'))el.setAttribute('aria-label',raw);
       const frag=document.createDocumentFragment();
-      let index=0;
+      let index=0,characterIndex=0;
+      const graphemes = part => typeof Intl.Segmenter==='function' ? [...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(part)].map(x=>x.segment) : Array.from(part);
+      const characterCount=Math.max(1,graphemes(raw.replace(/\s+/g,'')).length-1);
+      const characterDelay=Math.min(36,530/characterCount);
       const totalWords=raw.split(/\s+/).filter(Boolean).length;
       raw.split(/(\s+)/).forEach(part=>{
         if(!part)return;
@@ -659,7 +665,9 @@ const DEFAULT_SHOOTS = [];
         const ink=document.createElement('span');
         word.className='focus-word';
         ink.className='focus-ink';
-        ink.textContent=part;
+        if(characterReveal){
+          for(const letter of graphemes(part)){const ch=document.createElement('span');ch.className='focus-char';ch.textContent=letter;ch.style.setProperty('--char-delay',Math.round(characterIndex++*characterDelay)+'ms');ink.append(ch);}
+        }else ink.textContent=part;
         word.style.setProperty('--word-strength',(2.5+6.5*(totalWords===1?1:index/(totalWords-1))).toFixed(2)+'px');
         word.style.setProperty('--focus-delay',Math.min(index++*74,580)+'ms');
         if(el.matches('h1,h2,h3,button'))word.setAttribute('aria-hidden','true');
@@ -1149,6 +1157,8 @@ const DEFAULT_SHOOTS = [];
     };
 
     const RING_CIRCUMFERENCE = 163.36;
+    // A deliberate scroll, not a small adjustment, should collapse the dock.
+    const DOCK_COLLAPSE_TRAVEL=140, DOCK_COLLAPSE_MIN_Y=200, DOCK_EXPAND_TRAVEL=48;
     let dockCollapsed = false;
     let dockManualOpen = false;
     let dockActiveKey = '';
@@ -1158,7 +1168,7 @@ const DEFAULT_SHOOTS = [];
     let dockNavigationUntil=0;
 
     function triggerDockShimmer() {
-      if (!dockShimmer || state.calmMotion) return;
+      if (!dockShimmer || state.calmMotion || matchMedia('(max-width:600px)').matches) return;
       dockShimmerAnimation?.cancel();
       dockShimmerAnimation = dockShimmer.animate([
         {transform:'translate3d(-135%,0,0)',opacity:0},
@@ -1192,11 +1202,12 @@ const DEFAULT_SHOOTS = [];
     function setDockCollapsed(collapsed) {
       if (!dockEl || dockCollapsed === collapsed) return;
       dockCollapsed = collapsed;
+      if(collapsed&&dockProgressRing){const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);dockProgressRing.style.strokeDashoffset=(RING_CIRCUMFERENCE*(1-Math.max(0,Math.min(max,window.scrollY))/max)).toFixed(2);}
       if (dockPill) dockPill.style.transform = '';
       dockEl.classList.toggle('is-collapsed', collapsed);
       dockEl.classList.add('is-morphing');
       clearTimeout(dockMorphTimer);
-      dockMorphTimer = setTimeout(() => dockEl.classList.remove('is-morphing'), 560);
+      dockMorphTimer = setTimeout(() => dockEl.classList.remove('is-morphing'), collapsed ? 790 : 500);
 
       const focused=document.activeElement;
       setDockTabIndex(collapsed);
@@ -1218,8 +1229,9 @@ const DEFAULT_SHOOTS = [];
       rawY = Math.max(0, Math.min(maxScroll, rawY));
       dockScrollAnchor = Math.max(0, Math.min(maxScroll, dockScrollAnchor));
       const progress = rawY / maxScroll;
-      if (dockProgressRing) {
-        dockProgressRing.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - progress)).toFixed(2);
+      if (dockProgressRing && dockCollapsed) {
+        const offset=(RING_CIRCUMFERENCE*(1-progress)).toFixed(2);
+        if(dockProgressRing.style.strokeDashoffset!==offset)dockProgressRing.style.strokeDashoffset=offset;
       }
 
       // Keep the dock steady during a deliberate section jump.
@@ -1231,11 +1243,11 @@ const DEFAULT_SHOOTS = [];
         setDockCollapsed(false);
       } else {
         const delta = rawY - dockScrollAnchor;
-        if (!dockManualOpen && rawY >= 120 && delta > 40) {
+        if (!dockCollapsed && !dockManualOpen && rawY >= DOCK_COLLAPSE_MIN_Y && delta >= DOCK_COLLAPSE_TRAVEL) {
           dockManualOpen = false;
           dockScrollAnchor = rawY;
           setDockCollapsed(true);
-        } else if (delta < -36) {
+        } else if (delta <= -DOCK_EXPAND_TRAVEL) {
           dockScrollAnchor = rawY;
           setDockCollapsed(false);
         } else if (!dockManualOpen && Math.abs(delta) > 4) {
@@ -1298,7 +1310,7 @@ const DEFAULT_SHOOTS = [];
     // Subtle 3D magnetic pointer tilt on the smoked glass dock pill
     if (dockPill && hasFinePointer) {
       dockPill.addEventListener('pointermove', (e) => {
-        if (state.calmMotion || dockCollapsed || dockEl.classList.contains('is-morphing')) return;
+        if (state.calmMotion || matchMedia('(max-width:600px)').matches || dockCollapsed || dockEl.classList.contains('is-morphing')) return;
         const r = dockPill.getBoundingClientRect();
         const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
         const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
@@ -1317,6 +1329,8 @@ const DEFAULT_SHOOTS = [];
 
     // Tap outside collapses a manually expanded dock while scrolled down
     document.addEventListener('click', (e) => {
+      // Dismissing a dock-opened dialog should not immediately hide its navigation.
+      if(e.target.closest?.('#menu-overlay,#book-drawer,#book-backdrop,#customize-drawer,#lightbox-modal'))return;
       if (dockManualOpen && !dockCollapsed && (window.scrollY || 0) >= 96) {
         if (dockEl && !dockEl.contains(e.target)) {
           dockManualOpen = false;
@@ -1334,7 +1348,7 @@ const DEFAULT_SHOOTS = [];
         const top=document.getElementById('site-header').getBoundingClientRect().bottom;
         const edge=Math.min(120,h*.17);
         const updates=[];
-        document.querySelectorAll('.lens-text').forEach(el=>{
+        document.querySelectorAll('.lens-text:not(.char-reveal)').forEach(el=>{
           const r=el.getBoundingClientRect();
           const t=Math.max(0,Math.min(1,Math.min(r.bottom-top,h-r.top)/edge));
           if(desktopMotion.matches && (r.bottom<top-50 || r.top>h+50))return;
@@ -2246,7 +2260,7 @@ const DEFAULT_SHOOTS = [];
           card.append(b,link);clientResults.append(card);
         });
         clientPhase('success',d.photos.length? 'Access granted. '+d.photos.length+' photograph'+(d.photos.length===1?'':'s')+' available below.':'Access granted. No photos have been delivered yet.');
-        clientField.value='';
+        // Retain the validated code so shared links visibly prefill the vault.
     }
     function clientPhase(phase, message){
       clientTerminal.dataset.phase=phase;
@@ -2268,6 +2282,7 @@ const DEFAULT_SHOOTS = [];
       clientField.focus({preventScroll:true});
     }
     async function openClient(code){
+      clientField.value=code;
       cancelClientDownload();lightboxDownload.hidden=true;lightboxDownload.removeAttribute('href');
       if(clientPreview){clientResults.replaceChildren();if(code!==previewCode){clientPhase('error','Demo mode: enter FRAME-DEMO to preview the sample collection.');return;}renderClientCollection(previewCollection);return;}
       if(!code){clientPhase('error','Enter the share code from your photographer.');clientField.focus();return;}
@@ -2303,7 +2318,7 @@ async function hydrateAndBoot(){
  if(!state.shoots.length){state.shoots=[{id:'empty',title:'Photo archive',subtitle:'No public photos yet',series:'',year:'',cosplayer:DEFAULT_HANDLE,role:'',location:'',photo:'',accent:'#c4b77c',accentRGB:[196,183,124],bgDark:'#111410',bgGlow:'#303a2b',lore:'Check back for new photographs.',iso:'',shutter:'',aperture:'',focal:'',lights:'',frames:[],props:[],palette:[],testimonials:[]}];}
  bootApp();
  refreshLikes(true);
- if(clientPreview){setTimeout(()=>document.getElementById('client-access').scrollIntoView({block:'start'}),700);return;}
+ if(clientPreview){if(new URLSearchParams(location.search).get('gallery')===previewCode)openClient(previewCode);setTimeout(()=>document.getElementById('client-access').scrollIntoView({block:'start'}),700);return;}
  const code=new URLSearchParams(location.search).get('gallery');if(code){document.getElementById('client-code').value=code;openClient(code);setTimeout(()=>document.getElementById('client-access').scrollIntoView({block:'start'}),700);}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hydrateAndBoot);

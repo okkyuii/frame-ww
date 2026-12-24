@@ -2165,7 +2165,7 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
   --dock-gap: 8px;
   --dock-open-width: calc(5 * var(--dock-tab-width) + 2 * var(--dock-padding) + 2px);
   --dock-total-width: calc(var(--dock-open-width) + var(--dock-gap) + var(--dock-book-width));
-  --dock-motion: 540ms cubic-bezier(.22,.72,.25,1);
+  --dock-motion: 460ms cubic-bezier(.22,.72,.25,1);
   left: 0;
   width: var(--dock-total-width);
   transform: translate3d(calc((100vw - var(--dock-total-width)) / 2),0,0);
@@ -2173,6 +2173,7 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
   will-change: transform;
 }
 #floating-dock.is-collapsed {
+  --dock-motion: 760ms cubic-bezier(.28,.64,.25,1);
   left: 0;
   transform: translate3d(max(16px,env(safe-area-inset-left,0px)),0,0);
 }
@@ -2206,7 +2207,7 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
   overflow: visible;
   opacity: 0;
   transform: translate3d(-50%,-50%,0) scale(.78);
-  transition: opacity 180ms ease, transform var(--dock-motion);
+  transition: opacity 340ms ease 110ms, transform var(--dock-motion);
 }
 #floating-dock #dock-book {
   position: absolute;
@@ -2224,7 +2225,7 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
   height: var(--dock-book-width);
   border: 1px solid rgba(255,255,255,.24) !important;
   transform: translate3d(calc((var(--dock-height) - var(--dock-book-width)) / 2),-50%,0) scale(.5);
-  transition: transform var(--dock-motion), opacity 170ms ease, scale .2s var(--ease-spring-soft);
+  transition: transform var(--dock-motion), opacity 340ms ease 110ms, scale .2s var(--ease-spring-soft);
 }
 #floating-dock .dock-goo-bridge {
   position: absolute;
@@ -2247,7 +2248,7 @@ html.shoot-menu-open #custom-cursor{opacity:0!important;visibility:hidden}
   transition: opacity 130ms ease, transform var(--dock-motion), scale .2s var(--ease-spring-soft);
 }
 #floating-dock.is-collapsed #dock-orb {
-  transition: opacity 240ms ease 140ms, transform var(--dock-motion), scale .2s var(--ease-spring-soft);
+  transition: opacity 300ms ease 280ms, transform var(--dock-motion), scale .2s var(--ease-spring-soft);
 }
 @media(max-width:600px) {
   #floating-dock.is-collapsed {
@@ -2423,3 +2424,143 @@ html.lightbox-open{overflow:hidden;overscroll-behavior:none}
 html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:hidden!important}
 
 .camera-settings-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Mobile compositor-only dock morph: two fixed-size surfaces crossfade.
+   No animated width, padding, blur or shadow; buttons retain their touch targets. */
+@media(max-width:600px){
+ #floating-dock .dock-pill,#floating-dock.is-collapsed .dock-pill{
+   width:var(--dock-open-width);height:var(--dock-height);overflow:visible;
+   background:none;box-shadow:none;border:0;
+   -webkit-backdrop-filter:none;backdrop-filter:none;
+   transition:none;pointer-events:none;
+ }
+ #floating-dock .dock-pill::before,#floating-dock .dock-pill::after{
+   content:"";position:absolute;left:0;top:0;height:var(--dock-height);
+   border-radius:999px;pointer-events:none;
+   background:rgba(20,22,19,.88);border:1px solid #ffffff35;
+   box-shadow:inset 0 1px 0 #ffffff4d,0 8px 20px -8px #0006;
+   will-change:transform,opacity;
+ }
+ #floating-dock .dock-pill::before{
+   width:var(--dock-open-width);transform-origin:left center;
+   opacity:1;transform:translate3d(0,0,0) scaleX(1);
+   transition:transform var(--dock-motion),opacity 300ms ease;
+ }
+ #floating-dock .dock-pill::after{
+   width:var(--dock-height);opacity:0;transform:scale(.7);
+   transition:transform var(--dock-motion),opacity 260ms ease;
+ }
+ #floating-dock.is-collapsed .dock-pill::before{
+   opacity:0;transform:translate3d(0,0,0) scaleX(.28);
+   transition:transform var(--dock-motion),opacity 360ms ease 85ms;
+ }
+ #floating-dock.is-collapsed .dock-pill::after{
+   opacity:1;transform:scale(1);transition:transform var(--dock-motion),opacity 300ms ease 180ms;
+ }
+ #floating-dock .dock-items{pointer-events:auto}
+ #floating-dock.is-collapsed .dock-items{
+   transform:translate3d(calc(-50% - 40px),-50%,0) scale(.82);
+   pointer-events:none;
+ }
+ #floating-dock .dock-progress-svg,#floating-dock #dock-orb{
+   width:var(--dock-height);height:var(--dock-height);inset:0 auto auto 0;
+ }
+ #floating-dock .dock-orb{z-index:5}
+ #floating-dock .dock-shimmer,#floating-dock .dock-goo-bridge{display:none}
+ #floating-dock #dock-book{box-shadow:0 5px 16px #0004;animation:none}
+ #floating-dock.is-collapsed #dock-book{box-shadow:0 5px 16px #0004;animation:none}
+ #floating-dock .dock-item{transition:color .18s ease,scale .18s ease;transform:none}
+ #floating-dock .dock-item:hover{transform:none}
+ #floating-dock .dock-avatar-ring{transition:none}
+ .calm-motion #floating-dock .dock-pill::before,.calm-motion #floating-dock .dock-pill::after{transition:none!important}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){
+ #floating-dock .dock-pill::before,#floating-dock .dock-pill::after{transition:none!important;will-change:auto}
+}
+
+/* Keep the full 32-character verified access code readable in compact vaults. */
+@media(max-width:600px){
+ #client-terminal[data-phase="success"] .client-input:not(:focus){font-size:clamp(11px,3.1vw,14px);letter-spacing:0}
+}
+
+/* Liquid-glass inspired optics: static translucent gradients and specular
+   rims, with compositor-only layers on phones instead of animated blur. */
+#floating-dock{
+ --dock-lens:linear-gradient(156deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.10) 18%,rgba(255,255,255,.025) 49%,rgba(255,255,255,.08) 78%,rgba(255,255,255,.19) 100%),rgba(22,26,29,.68);
+ --dock-lens-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.30),inset 1px 0 0 rgba(255,255,255,.18),inset -1px 0 0 rgba(255,255,255,.14),0 8px 22px -9px rgba(0,0,0,.52);
+}
+#floating-dock .dock-glass,#floating-dock.is-collapsed .dock-glass{
+ background:var(--dock-lens);border:1px solid rgba(255,255,255,.38);box-shadow:var(--dock-lens-shadow);
+ -webkit-backdrop-filter:blur(13px) saturate(1.28);backdrop-filter:blur(13px) saturate(1.28);
+}
+#floating-dock #dock-indicator{
+ background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,.12));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 3px 8px -5px rgba(0,0,0,.5);
+}
+#floating-dock #dock-book,#floating-dock.is-collapsed #dock-book{
+ background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.05) 43%,rgba(0,0,0,.10) 78%,rgba(255,255,255,.13)),rgba(var(--accent-rgb),.92)!important;
+ border:1px solid rgba(255,255,255,.48)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.22),0 6px 16px -5px rgba(var(--accent-rgb),.42);
+ animation:none;
+}
+@media(max-width:600px){
+ #floating-dock .dock-glass,#floating-dock.is-collapsed .dock-glass{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #floating-dock .dock-pill::before,#floating-dock .dock-pill::after{background:var(--dock-lens);border:1px solid rgba(255,255,255,.38);box-shadow:var(--dock-lens-shadow)}
+ #floating-dock .dock-item,#floating-dock .dock-orb{color:#fff;text-shadow:0 1px 3px #0008}
+}
+
+/* Clearer glass treatment, with actual backdrop diffusion on settled surfaces. */
+#floating-dock{
+ --dock-lens:linear-gradient(165deg,rgba(255,255,255,.39) 0%,rgba(255,255,255,.10) 22%,rgba(255,255,255,.025) 49%,rgba(255,255,255,.08) 74%,rgba(255,255,255,.30) 100%),rgba(36,44,45,.30);
+ --dock-lens-shadow:inset 0 1.5px 0 rgba(255,255,255,.76),inset 0 -1px 0 rgba(255,255,255,.45),inset 1.5px 0 0 rgba(255,255,255,.30),inset -1.5px 0 0 rgba(255,255,255,.24),inset 0 5px 10px -6px rgba(255,255,255,.46),0 5px 16px -6px rgba(0,0,0,.38);
+}
+#floating-dock .dock-item,#floating-dock .dock-orb{
+ color:#fff;filter:drop-shadow(0 1px 1px rgba(0,0,0,.42));
+}
+#floating-dock #dock-indicator{background:linear-gradient(135deg,#ffffff6b,#ffffff1f);box-shadow:inset 0 1px 0 #fffc,inset 0 -1px 0 #ffffff2e}
+#floating-dock .dock-glass,#floating-dock.is-collapsed .dock-glass{border-color:#ffffff70;backdrop-filter:blur(9px) saturate(1.35);-webkit-backdrop-filter:blur(9px) saturate(1.35)}
+@media(max-width:600px){
+ #floating-dock .dock-glass,#floating-dock.is-collapsed .dock-glass{border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #floating-dock .dock-pill::before,#floating-dock .dock-pill::after{border-color:#ffffff70}
+ #floating-dock:not(.is-morphing):not(.is-collapsed) .dock-pill::before,
+ #floating-dock.is-collapsed:not(.is-morphing) .dock-pill::after{
+  -webkit-backdrop-filter:blur(8px) saturate(1.30);backdrop-filter:blur(8px) saturate(1.30)
+ }
+ /* In a morph use only translated translucent layers, without live blur. */
+ #floating-dock.is-morphing .dock-pill::before,#floating-dock.is-morphing .dock-pill::after{
+  -webkit-backdrop-filter:none;backdrop-filter:none
+ }
+}
+
+/* Upstream's actual WebGL2 lens is an isolated, non-interactive layer. */
+#dock-real-glass{position:absolute;inset:0 auto auto 0;width:var(--dock-open-width);height:var(--dock-height);border-radius:9999px;isolation:isolate;pointer-events:none;z-index:1;background:transparent;box-sizing:border-box}
+#floating-dock.is-collapsed #dock-real-glass{width:var(--dock-height)}
+#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill,
+#floating-dock.is-collapsed:has(#dock-real-glass[data-glass-ready]) .dock-pill{
+ background:transparent!important;box-shadow:none!important;border-color:transparent!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill::before,
+#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill::after{opacity:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-item{filter:none}
+#floating-dock:has(#dock-real-glass[data-glass-ready]) .dock-pill{overflow:visible}
+
+/* Spell Blur Reveal-inspired character sequence. Only short editorial titles
+   get the optical entrance; text remains sharp thereafter and wraps by word. */
+.lens-text.char-reveal .focus-word,.lens-text.char-reveal .focus-ink{
+ display:inline-block;filter:none!important;animation:none!important;opacity:1!important;transform:none!important;
+ max-width:100%;white-space:normal;overflow-wrap:anywhere;
+}
+.char-reveal .focus-char{display:inline-block;opacity:1;filter:none;transform:none}
+.app-ready .char-reveal.focus-active .focus-char{
+ animation:yui-char-focus 690ms cubic-bezier(.19,.65,.26,1) backwards;
+ animation-delay:var(--char-delay,0ms);
+}
+@keyframes yui-char-focus{
+ 0%{opacity:0;filter:blur(.16em);transform:translate3d(0,.10em,0)}
+ 36%{opacity:.75;filter:blur(.075em)}
+ 100%{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}
+}
+.calm-motion .char-reveal .focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
+.char-reveal:focus-visible .focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.char-reveal .focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}}

@@ -457,7 +457,7 @@
   </main>
 
   <!-- Smoked Liquid-Glass Collapsing Floating Dock -->
-  <nav id="floating-dock" aria-label="Quick navigation">
+  <nav data-glass-skip id="floating-dock" aria-label="Quick navigation">
     <div id="dock-tooltip" class="dock-tooltip mono-ui" role="status" aria-live="polite">
       <span id="dock-tooltip-label" class="text-swap">Home</span>
       <span class="opacity-45">·</span>
@@ -468,6 +468,7 @@
 
     <div id="dock-shell" class="dock-shell">
       <div id="dock-pill" class="dock-pill dock-glass">
+        <div id="dock-real-glass" data-glass-host data-glass-skip aria-hidden="true"></div>
         <!-- Specular liquid glass shimmer overlay -->
         <span id="dock-shimmer" class="dock-shimmer" aria-hidden="true"></span>
 
@@ -735,6 +736,7 @@
   <script defer src="/client-downloads.js"></script>
   <script defer src="/edge-resistance.js"></script>
   <script defer src="/frame.js"></script>
+  <script defer src="/liquid-glass-dock.js"></script>
 </body>
 </html>
 
