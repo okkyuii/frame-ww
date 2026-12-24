@@ -2616,8 +2616,17 @@ html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:h
 #marquee-section .marquee-copy{min-width:100vw;flex:none;justify-content:space-around;gap:clamp(18px,3vw,42px);padding-inline:clamp(9px,1.5vw,21px)}
 @keyframes yui-ticker-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 #marquee-section.ticker-offscreen #marquee-row-1,#marquee-section.motion-offscreen #marquee-row-1{animation-play-state:paused}
-@media(hover:hover) and (pointer:fine){#marquee-section:hover #marquee-row-1{animation-play-state:paused}}
+/* The ticker keeps moving on pointer hover; use the existing Appearance motion preference to pause. */
 .marquee-paused #marquee-section #marquee-row-1,.calm-motion #marquee-section #marquee-row-1{animation:none!important;transform:none!important;will-change:auto}
 .marquee-paused #marquee-section .marquee-copy[aria-hidden="true"],.calm-motion #marquee-section .marquee-copy[aria-hidden="true"]{display:none}
 .marquee-paused #marquee-section .marquee-window,.calm-motion #marquee-section .marquee-window{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){#marquee-section #marquee-row-1{animation:none!important;transform:none!important;will-change:auto}#marquee-section .marquee-copy[aria-hidden="true"]{display:none}#marquee-section .marquee-window{overflow-x:auto}}
+
+/* Public photo surfaces: deter native Save Image and drag gestures on
+   desktop/mobile; retain all click-to-view actions on their actual controls. */
+:is(#hero-stage-frame,.stage-photo,#gallery-grid .gallery-card,#lightbox-modal #lb-img,#lightbox-modal #lb-canvas,#next-shoot-card .next-card-media,#ba-final-img,#ba-raw-img,#t-portrait-img){
+ -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+}
+:is(#hero-img,#bc-img,#gallery-grid .gallery-card img,#lb-img,#next-shoot-img,#ba-final-img,#ba-raw-img,#t-portrait-img){
+ -webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;
+}

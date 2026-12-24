@@ -182,7 +182,19 @@ const DEFAULT_SHOOTS = [];
       }
       next();
     }
+    // Public preview protection is deliberately scoped to photograph surfaces.
+    // Clients' unlocked galleries, normal links, text selection and download
+    // buttons are unaffected. This deters native Save Image, not screenshots
+    // or downloading publicly accessible source URLs.
+    const PUBLIC_PHOTO_SURFACE='#hero-stage-frame,.stage-photo,#gallery-grid .gallery-card,#lightbox-modal #lb-img,#lightbox-modal #lb-canvas,#next-shoot-card .next-card-media,#ba-final-img,#ba-raw-img,#t-portrait-img';
+    function guardPublicPhoto(event){
+      if(event.target instanceof Element && event.target.closest(PUBLIC_PHOTO_SURFACE))event.preventDefault();
+    }
+    document.addEventListener('contextmenu',guardPublicPhoto,{capture:true});
+    document.addEventListener('dragstart',guardPublicPhoto,{capture:true});
+
     function applyPhotoWithFallback(imgEl, canvasEl, src, opts) {
+      if(imgEl)imgEl.draggable=false;
       if (!imgEl) return;
       const o = opts || {};
       imgEl.classList.toggle('ba-simulated-raw', !!o.simulatedRaw);
