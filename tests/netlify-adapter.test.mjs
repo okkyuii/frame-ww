@@ -41,3 +41,9 @@ res=await gReq('/auth/github/callback?state='+gState+'&code=test',{headers:{cook
 const gSession=res.headers.getSetCookie()[0].split(';')[0];res=await gReq('/api/admin',{headers:{cookie:gSession}});assert.equal(res.status,200);
 res=await gReq('/api/admin',{headers:{'oai-authenticated-user-id':'github:123456','oai-authenticated-user-email':'@owner'}});assert.equal(res.status,403);
 console.log('PASS: GitHub OAuth with PKCE, exact account ID restriction, forged identity rejection, and authorized owner access.');
+// Synthetic inquiry: local in-memory store only, never sends an email.
+res=await request('/api/inquiry',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({name:'QA sample',email:'qa@example.invalid',message:'Character: Sample\nDate: 2027-01-15'})});assert.equal(res.status,200);
+res=await request('/api/admin',{headers:{cookie:session}});assert.equal((await res.json()).inquiries[0].email,'qa@example.invalid');
+res=await request('/api/portfolio');assert.equal('inquiries' in (await res.json()),false);
+res=await request('/api/inquiry',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({name:'QA sample',email:'not-an-email',message:'invalid'})});assert.equal(res.status,400);
+console.log('PASS: inquiry received privately, invalid email rejected, and public portfolio excludes inquiries.');

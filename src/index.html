@@ -69,10 +69,10 @@
 
       <div class="col-span-7 md:col-span-5 lg:col-span-4 flex items-center justify-end gap-2.5 sm:gap-3.5 mono-ui">
         <button id="btn-open-menu" class="md:hidden hover:opacity-65 cursor-pointer whitespace-nowrap shrink-0">MENU =</button>
-        <button id="btn-open-book-top" data-magnetic class="tactile-button hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full von-restorff-pill hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
+        <button id="btn-open-book-top" aria-controls="book-drawer" aria-expanded="false" data-magnetic class="tactile-button hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full von-restorff-pill hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
           <span>←</span><span>BOOK NOW</span>
         </button>
-        <button id="btn-open-customize" data-magnetic class="inline-flex items-center gap-1 font-medium hover:opacity-65 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
+        <button id="btn-open-customize" aria-controls="customize-drawer" aria-expanded="false" data-magnetic class="inline-flex items-center gap-1 font-medium hover:opacity-65 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
           <span>←</span><span>APPEARANCE</span>
         </button>
       </div>
@@ -108,7 +108,7 @@
         <div class="grid grid-cols-12 items-end gap-y-5 w-full">
           <div class="col-span-12 md:col-span-7">
             <h1 id="hero-title" class="display-font font-medium flowing-hero-title" style="font-size: clamp(3.2rem, 7.2vw, 6.8rem);" data-split="true">
-              Crimson &amp; Silver
+              Mortenax Blade
             </h1>
             <p id="hero-subtitle" class="hero-meta-stagger mono-ui text-white/82 mt-2" style="transition-delay: 170ms;">BACK-TO-BACK CANOPY EDITORIAL</p>
           </div>
@@ -149,6 +149,7 @@
 
     <!-- SECTION 2: BLACK DRAG CAROUSEL -->
     <section id="black-stage-section" style="order: 3;" class="w-full px-5 sm:px-8 pt-14 sm:pt-20 pb-8">
+      <div id="stage-fullscreen-backdrop" aria-hidden="true"></div>
       <div id="bc-card"
            class="reveal-solid relative isolate w-full h-[76svh] min-h-[500px] max-h-[780px] rounded-[24px] bg-[#000000] text-[#f3f4ef] overflow-hidden flex flex-col justify-between shadow-tint-strong select-none touch-pan-y"
            data-cursor-icon="↕" data-cursor-label="CLICK &amp; DRAG">
@@ -156,23 +157,24 @@
 
 
 
-        <div class="relative z-30 flex items-center justify-between px-6 sm:px-10 pt-6 sm:pt-8">
+        <div id="bc-stage-header" class="relative z-30 flex items-center justify-between px-6 sm:px-10 pt-6 sm:pt-8">
           <div class="flex items-center gap-4">
             <span class="font-bold tracking-tight text-lg sm:text-xl">// CS</span>
           </div>
+          <div class="stage-header-actions"><button id="bc-exit-fullscreen" type="button" hidden aria-label="Exit fullscreen" class="stage-exit-fullscreen mono-ui">EXIT FULLSCREEN <span aria-hidden="true">↙</span></button>
           <button id="bc-menu-btn" class="inline-flex items-center gap-2 mono-ui text-white/90 hover:opacity-70 cursor-pointer whitespace-nowrap">
             <span>MENU</span>
             <span class="flex flex-col gap-[3px]">
               <span class="w-4 h-[1.5px] bg-white block"></span>
               <span class="w-4 h-[1.5px] bg-white block"></span>
             </span>
-          </button>
+          </button></div>
         </div>
 
         <div id="bc-drag-zone" class="relative z-20 flex-1 flex items-center pl-5 pr-12 sm:pl-[8.5%] sm:pr-16 overflow-hidden cursor-grab active:cursor-grabbing">
           <div class="stage-copy"><div class="stage-kicker mono-ui"><span id="stage-counter">01 / 07</span><span class="stage-line"></span><span>SHOOT</span></div><div id="bc-title-stack" class="min-w-0 max-w-full flex flex-col items-start justify-center gap-0.5 sm:gap-1 will-change-transform">
             <button id="bc-prev" class="ww-condensed max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">ROVER</button>
-            <button id="bc-active" class="ww-condensed max-w-full truncate text-left text-white cursor-pointer origin-left" style="font-size: clamp(2.65rem, 9.2vw, 8rem);">CRIMSON &amp; SILVER</button>
+            <button id="bc-active" class="ww-condensed max-w-full truncate text-left text-white cursor-pointer origin-left" style="font-size: clamp(2.65rem, 9.2vw, 8rem);">MORTENAX BLADE</button>
             <button id="bc-next" class="ww-condensed max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">SHINOBU KOCHO</button>
           </div><p id="stage-category" class="mono-ui stage-category"></p></div>
         <div class="stage-photo">
@@ -203,11 +205,12 @@
           </button>
         </div>
       </div>
+      <div id="stage-fullscreen-spacer" hidden aria-hidden="true"></div>
 
       <div class="reveal-up flex flex-wrap items-center justify-between gap-3 pt-4">
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-load-into-case" data-magnetic class="choice-btn active px-3.5 py-2 rounded-full cursor-pointer">VIEW PHOTOGRAPHS</button>
-          <button id="btn-expand-bc" data-magnetic class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">EXPAND FULLSCREEN ↗</button>
+          <button id="btn-expand-bc" aria-controls="bc-card" aria-expanded="false" data-magnetic class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">EXPAND FULLSCREEN ↗</button>
           <button id="btn-pin-top" data-magnetic class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">PIN TO TOP</button>
         </div>
         <label class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">
@@ -553,7 +556,7 @@
       <span class="dock-goo-bridge" aria-hidden="true"></span>
 
       <!-- Accent BOOK Circle -->
-      <button id="dock-book" type="button" class="dock-book von-restorff-pill mono-ui">BOOK</button>
+      <button id="dock-book" aria-controls="book-drawer" aria-expanded="false" type="button" class="dock-book von-restorff-pill mono-ui">BOOK</button>
     </div>
   </nav>
 
@@ -592,7 +595,7 @@
 
   <!-- Booking Drawer -->
   <div id="book-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
-  <aside id="book-drawer" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[430px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
+  <aside id="book-drawer" role="dialog" aria-modal="true" aria-label="Request a shoot" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[430px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
         <div>
@@ -632,11 +635,11 @@
             <span>→</span>
           </button>
         </div>
-        <input id="bk-name" aria-label="Your name" type="text" required placeholder="Your Name / Handle" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <input id="bk-contact" type="email" required aria-label="Your email" placeholder="Your email" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <input id="bk-char" aria-label="Character" type="text" required placeholder="Character (e.g. Shinobu Kocho)" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <input id="bk-date" aria-label="Preferred date" type="date" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <textarea id="bk-notes" aria-label="Shoot notes" rows="3" placeholder="Lighting mood, props, location ideas..." class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui resize-none"></textarea>
+        <label class="book-field" for="bk-name"><span>Your name / handle</span><input id="bk-name" aria-label="Your name" type="text" autocomplete="name" required placeholder="Your Name / Handle" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field" for="bk-contact"><span>Email address</span><input id="bk-contact" type="email" autocomplete="email" inputmode="email" required aria-label="Your email" placeholder="Your email" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field" for="bk-char"><span>Character</span><input id="bk-char" aria-label="Character" type="text" required placeholder="Character (e.g. Shinobu Kocho)" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field book-date-field" for="bk-date"><span>Preferred date <small>· optional</small></span><input id="bk-date" aria-label="Preferred date" type="date" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field" for="bk-notes"><span>Shoot notes <small>· optional</small></span><textarea id="bk-notes" aria-label="Shoot notes" rows="3" placeholder="Lighting mood, props, location ideas..." class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui resize-none"></textarea></label>
         <label class="check-toggle mono-ui pt-1">
           <input id="bk-consent" type="checkbox" checked />
           <span class="check-box" aria-hidden="true">
@@ -671,7 +674,7 @@
 
   <!-- Customize Drawer -->
   <div id="customize-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
-  <aside id="customize-drawer" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
+  <aside id="customize-drawer" role="dialog" aria-label="Customize appearance" aria-modal="true" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
         <div>
@@ -753,11 +756,13 @@
 
   <div id="curtain-transition" class="fixed inset-0 z-[80] bg-[#0b0c0b] opacity-0 pointer-events-none"></div>
   <div id="peak-burst-layer" class="fixed inset-0 pointer-events-none z-[95] overflow-hidden"></div>
-  <dialog id="client-dialog"><button type="button" id="client-close" aria-label="Close image">✕</button><img id="client-image" alt=""></dialog><div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 scale-95 opacity-0 pointer-events-none z-[100] px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg-canvas)] mono-ui shadow-xl transition-all duration-300 flex items-center gap-2">
+  <dialog id="client-dialog"><div class="client-dialog-actions"><a id="client-lightbox-download" class="client-download-link" hidden>↓ Download photo</a><button type="button" id="client-close" aria-label="Close image">✕</button></div><img id="client-image" alt=""></dialog><div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 scale-95 opacity-0 pointer-events-none z-[100] px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg-canvas)] mono-ui shadow-xl transition-all duration-300 flex items-center gap-2">
     <span id="toast-icon" class="icon-swap-wrap">✓</span>
     <span id="toast-text">OK</span>
   </div>
 
+  <script defer src="/client-downloads.js"></script>
+  <script defer src="/edge-resistance.js"></script>
   <script defer src="/frame.js"></script>
 </body>
 </html>
