@@ -36,13 +36,13 @@
 'yui-3244':['cipher','Cipher','#d6b66a'],
 'yui-3166':['marine','Houshou Marine','#e64b72'],
 'yui-3353':['golden','Golden Hour','#dda55e'],
-'yui-3271':['detail','Framed in Detail','#51aeb2']
+'yui-3271':['detail','Dan Heng','#51aeb2','HONKAI: STAR RAIL']
 };
 function makeShoots(photos){
  const groups=new Map();
  for(const p of photos){
- const [id,title,accent]=SHOT_META[p.id]||[p.id,p.title,'#c4b77c'];
- if(!groups.has(id))groups.set(id,{id,title,subtitle:p.category,series:p.category.toUpperCase(),year:'',cosplayer:DEFAULT_HANDLE,role:'COSPLAY PHOTOGRAPHY',location:'',photo:p.src,photoPos:'center',accent,accentRGB:[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16)),bgDark:'#111410',bgGlow:'#303a2b',lore:p.title+' — original cosplay photography by Yamada Yui.',iso:'',shutter:'',aperture:'',focal:'',lights:'',frames:[],props:[],palette:[],testimonials:[]});
+ const [id,title,accent,series]=SHOT_META[p.id]||[p.id,p.title,'#c4b77c'];
+ if(!groups.has(id))groups.set(id,{id,title,subtitle:p.category,series:series || p.category.toUpperCase(),year:'',cosplayer:DEFAULT_HANDLE,role:'COSPLAY PHOTOGRAPHY',location:'',photo:p.src,photoPos:'center',accent,accentRGB:[1,3,5].map(i=>parseInt(accent.slice(i,i+2),16)),bgDark:'#111410',bgGlow:'#303a2b',lore:p.title+' — original cosplay photography by Yamada Yui.',iso:'',shutter:'',aperture:'',focal:'',lights:'',frames:[],props:[],palette:[],testimonials:[]});
  groups.get(id).frames.push({cat:p.category==='Cinematic'?'ACTION':'PORTRAIT',label:p.title,exif:'ORIGINAL PHOTO',span:p.orientation==='landscape'?'photo-landscape':'photo-portrait',photo:p.src,photoPos:'center'});
  }
  return [...groups.values()];
@@ -1124,12 +1124,17 @@ const DEFAULT_SHOOTS = [];
     let dockActiveKey = '';
     let dockScrollAnchor = window.scrollY || 0;
     let dockMorphTimer = null;
+    let dockShimmerAnimation = null;
 
     function triggerDockShimmer() {
       if (!dockShimmer || state.calmMotion) return;
-      dockShimmer.classList.remove('is-sweeping');
-      void dockShimmer.offsetWidth;
-      dockShimmer.classList.add('is-sweeping');
+      dockShimmerAnimation?.cancel();
+      dockShimmerAnimation = dockShimmer.animate([
+        {transform:'translate3d(-135%,0,0)',opacity:0},
+        {transform:'translate3d(-70%,0,0)',opacity:1,offset:.22},
+        {transform:'translate3d(135%,0,0)',opacity:0}
+      ],{duration:680,easing:'cubic-bezier(.22,.72,.25,1)'});
+
     }
 
     function syncDockIndicator() {
@@ -1156,6 +1161,7 @@ const DEFAULT_SHOOTS = [];
     function setDockCollapsed(collapsed) {
       if (!dockEl || dockCollapsed === collapsed) return;
       dockCollapsed = collapsed;
+      if (dockPill) dockPill.style.transform = '';
       dockEl.classList.toggle('is-collapsed', collapsed);
       dockEl.classList.add('is-morphing');
       clearTimeout(dockMorphTimer);
@@ -1186,17 +1192,17 @@ const DEFAULT_SHOOTS = [];
       }
 
       // Scroll-direction hysteresis so the dock never chatters
-      if (rawY < 96) {
+      if (rawY < 72) {
         dockManualOpen = false;
         dockScrollAnchor = rawY;
         setDockCollapsed(false);
       } else {
         const delta = rawY - dockScrollAnchor;
-        if (delta > 28) {
+        if (rawY >= 120 && delta > 40) {
           dockManualOpen = false;
           dockScrollAnchor = rawY;
           setDockCollapsed(true);
-        } else if (delta < -22) {
+        } else if (delta < -36) {
           dockScrollAnchor = rawY;
           setDockCollapsed(false);
         } else if (!dockManualOpen && Math.abs(delta) > 4) {
@@ -1259,7 +1265,7 @@ const DEFAULT_SHOOTS = [];
     // Subtle 3D magnetic pointer tilt on the smoked glass dock pill
     if (dockPill && hasFinePointer) {
       dockPill.addEventListener('pointermove', (e) => {
-        if (state.calmMotion) return;
+        if (state.calmMotion || dockCollapsed || dockEl.classList.contains('is-morphing')) return;
         const r = dockPill.getBoundingClientRect();
         const nx = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
         const ny = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
@@ -1272,7 +1278,7 @@ const DEFAULT_SHOOTS = [];
 
     if (dockItemsWrap) {
       dockItemsWrap.addEventListener('transitionend', (e) => {
-        if (e.propertyName === 'max-width' && !dockCollapsed) syncDockIndicator();
+        if (e.propertyName === 'transform' && !dockCollapsed) syncDockIndicator();
       });
     }
 
