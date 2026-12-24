@@ -47,3 +47,29 @@ res=await request('/api/admin',{headers:{cookie:session}});assert.equal((await r
 res=await request('/api/portfolio');assert.equal('inquiries' in (await res.json()),false);
 res=await request('/api/inquiry',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({name:'QA sample',email:'not-an-email',message:'invalid'})});assert.equal(res.status,400);
 console.log('PASS: inquiry received privately, invalid email rejected, and public portfolio excludes inquiries.');
+// Bulk queue sends each file sequentially with a stable retry ID.
+const sampleBulkBytes=new Uint8Array([255,216,255,0,4,5,6,7,8,9,10,11,12,13]);
+const bulkId=crypto.randomUUID();
+function bulkForm(id,title='Bulk sample',galleryId=g.id){const f=new FormData();f.set('title',title);f.set('category','Portrait');f.set('gallery',galleryId);f.set('upload_id',id);f.set('file',new File([sampleBulkBytes],'sample.jpg',{type:'image/jpeg'}));return f}
+for (let i=0;i<2;i++){res=await request('/api/admin/photo',{method:'POST',headers:{cookie:session,origin},body:bulkForm(bulkId)});assert.equal(res.status,200);assert.equal((await res.json()).id,bulkId)}
+res=await request('/api/client?code='+g.code);let bulkGallery=await res.json();assert.equal(bulkGallery.photos.filter(x=>x.id===bulkId).length,1);
+res=await request('/media/'+bulkId+'?code='+g.code);assert.deepEqual(new Uint8Array(await res.arrayBuffer()),sampleBulkBytes);
+res=await request('/api/admin/photo',{method:'POST',headers:{cookie:session,origin},body:bulkForm(bulkId,'Different title')});assert.equal(res.status,409);
+res=await request('/api/admin/photo',{method:'POST',headers:{origin},body:bulkForm(crypto.randomUUID())});assert.equal(res.status,403);
+res=await request('/api/portfolio');assert.equal((await res.json()).photos.some(x=>x.id===bulkId),false);
+console.log('PASS: bulk retry is idempotent, original bytes match, conflicting retry rejected, private media is not public.');
+res=await request('/api/admin/photo/'+bulkId,{method:'PUT',headers:{cookie:session,origin,'Content-Type':'application/json'},body:JSON.stringify({title:'Renamed frame',category:'Cinematic',gallery:''})});assert.equal(res.status,200);
+res=await request('/api/client?code='+g.code);let revised=(await res.json()).photos.find(x=>x.id===bulkId);assert.equal(revised.title,'Renamed frame');assert.equal(revised.category,'Cinematic');assert.equal(revised.gallery,g.id);
+res=await request('/media/'+bulkId+'?code='+g.code);assert.deepEqual(new Uint8Array(await res.arrayBuffer()),sampleBulkBytes);
+res=await request('/api/admin/photo/'+bulkId,{method:'PUT',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({title:'Unauthorized',category:'Cinematic'})});assert.equal(res.status,403);
+console.log('PASS: title and category editing retains gallery, bytes, and owner restriction.');
+// Private delivery order must not depend on upload chronology, even beyond frame 09.
+for(const title of ['Abang 01','Abang 10','Abang 02','Abang 09']){
+ const id=crypto.randomUUID();res=await request('/api/admin/photo',{method:'POST',headers:{cookie:session,origin},body:bulkForm(id,title)});assert.equal(res.status,200);
+}
+res=await request('/api/client?code='+g.code);const sorted=(await res.json()).photos.filter(p=>p.title.startsWith('Abang ')).map(p=>p.title);assert.deepEqual(sorted,['Abang 01','Abang 02','Abang 09','Abang 10']);
+console.log('PASS: private gallery numeric title order independent of upload sequence.');
+res=await request('/api/admin/gallery/'+g.id,{method:'PUT',headers:{cookie:session,origin,'Content-Type':'application/json'},body:JSON.stringify({title:'Renamed private gallery'})});assert.equal(res.status,200);
+res=await request('/api/client?code='+g.code);const renamed=await res.json();assert.equal(renamed.title,'Renamed private gallery');assert.deepEqual(renamed.photos.filter(p=>p.title.startsWith('Abang ')).map(p=>p.title),sorted);
+res=await request('/api/admin/gallery/'+g.id,{method:'PUT',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({title:'Unauthorized'})});assert.equal(res.status,403);
+console.log('PASS: gallery rename retains share code, sorted photos, and owner restriction.');
