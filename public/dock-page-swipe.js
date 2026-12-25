@@ -3,7 +3,8 @@
 'use strict';
 const dock=document.getElementById('floating-dock'),pill=document.getElementById('dock-pill'),items=document.getElementById('dock-items');
 if(!dock||!pill||!items)return;
-const links=[...items.querySelectorAll('[data-dock-page]')];
+const order=['cosplay','concerts','studio'];
+const links=order.map(page=>items.querySelector('[data-dock-page="'+page+'"]')).filter(Boolean);
 let gesture=null,swipeUntil=0,navigating=false;
 const find=(list,id)=>Array.from(list).find(t=>t.identifier===id);
 const inside=(x,y,target)=>{if(!target||dock.querySelector('#dock-book')?.contains(target))return false; if(pill.contains(target))return true;return false};
@@ -22,8 +23,11 @@ function finish(id,x,y,e,kind){if(!gesture||gesture.kind!==kind||gesture.id!==id
  swipeUntil=performance.now()+650;suppress(e);
  const current=links.findIndex(link=>link.dataset.dockPage===dock.dataset.currentPage);
  if(current<0||links.length<2)return;
- // Wrap at the ends so either direction always moves to another page.
- const target=links[(current+(dx<0?1:-1)+links.length)%links.length];
+ // Keep the three destinations in their displayed order. Stop at either
+ // end rather than jumping straight from Cosplay to Studio or vice versa.
+ const next=current+(dx<0?1:-1);
+ if(next<0||next>=links.length)return;
+ const target=links[next];
  navigating=true;
  if(typeof window.yuiNavigatePage==='function')window.yuiNavigatePage(target.href);else location.assign(target.href);
 }

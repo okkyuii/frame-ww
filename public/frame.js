@@ -1409,11 +1409,10 @@ const DEFAULT_SHOOTS = [];
     function triggerDockShimmer() {
       if (!dockShimmer || state.calmMotion || matchMedia('(max-width:600px)').matches || (desktopDockMorph.matches&&dockEl.classList.contains('is-morphing'))) return;
       dockShimmerAnimation?.cancel();
+      // A restrained intensity-only glint; never travel across the glass.
       dockShimmerAnimation = dockShimmer.animate([
-        {transform:'translate3d(-135%,0,0)',opacity:0},
-        {transform:'translate3d(-70%,0,0)',opacity:1,offset:.22},
-        {transform:'translate3d(135%,0,0)',opacity:0}
-      ],{duration:680,easing:'cubic-bezier(.22,.72,.25,1)'});
+        {opacity:.12},{opacity:.28,offset:.5},{opacity:.12}
+      ],{duration:900,easing:'ease-in-out'});
 
     }
 
@@ -1449,7 +1448,7 @@ const DEFAULT_SHOOTS = [];
       const target=dockCollapsed?dockOrb:dockPill,r=target.getBoundingClientRect();
       if(!r.width||!r.height)return;
       const x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(1,Math.min(innerHeight-1,r.top+r.height/2));
-      const under=document.elementsFromPoint(x,y).find(el=>!dockEl.contains(el)&&!el.closest('#custom-cursor,#toast,#preloader'));
+      const under=document.elementsFromPoint(x,y).find(el=>!dockEl.contains(el)&&!el.closest('#custom-cursor,#toast,#preloader,#book-backdrop,#book-drawer'));
       const onDarkSurface=under?.closest('#hero-stage-shell,#bc-card,#client-terminal,#next-shoot-card,.gallery-card,.client-photo-card');
       const tone=document.body.dataset.theme==='dark'||onDarkSurface?'dark':'light';
       if(dockEl.dataset.dockTone!==tone)dockEl.dataset.dockTone=tone;
@@ -1479,7 +1478,7 @@ const DEFAULT_SHOOTS = [];
 
     function updateDock(rawY, forceIndicator) {
       if (!dockEl || !dockLinks.length) return;
-      if(window.yuiDockSwitching){dockScrollAnchor=rawY||0;return;}
+      if(window.yuiDockSwitching||document.documentElement.classList.contains('book-open')){dockScrollAnchor=rawY||0;return;}
       if(performance.now()<(window.yuiDockArrivalUntil||0))dockNavigationUntil=Math.max(dockNavigationUntil,window.yuiDockArrivalUntil);
 
       // Update live scroll-progress rim ring around collapsed orb
@@ -1984,7 +1983,7 @@ const DEFAULT_SHOOTS = [];
         e.preventDefault();buttons[0].focus();
       }
     });
-    document.getElementById('dock-picker').addEventListener('click', openMenu);
+    document.getElementById('dock-picker')?.addEventListener('click', openMenu);
     document.getElementById('btn-close-menu').addEventListener('click', closeMenu);
 
     const lbModal = document.getElementById('lightbox-modal');
@@ -2098,21 +2097,38 @@ const DEFAULT_SHOOTS = [];
 
     const bookBack = document.getElementById('book-backdrop');
     const bookDraw = document.getElementById('book-drawer');
-    let bookOpener=null;
+    let bookOpener=null, bookCloseTimer=0, bookClosing=false;
     const bookButtons=[document.getElementById('dock-book'),document.getElementById('footer-book')];
     const openBook = (e) => {
-      if(!bookDraw.inert)return;bookOpener=e?.currentTarget||document.activeElement;document.documentElement.classList.add('book-open');bookButtons.forEach(b=>b?.setAttribute('aria-expanded','true'));
-      if (e && e.clientX) spawnPeakBurst(e.clientX, e.clientY, '#ff8c3a');
-      bookBack.classList.remove('opacity-0', 'invisible');
+      if(!bookDraw.inert||bookClosing)return;
+      clearTimeout(bookCloseTimer);
+      bookOpener=e?.currentTarget||document.activeElement;
+      document.documentElement.classList.add('book-open');
+      bookButtons.forEach(b=>b?.setAttribute('aria-expanded','true'));
+      bookBack.classList.remove('opacity-0','invisible');
       bookDraw.classList.remove('translate-x-full');
-      bookDraw.inert = false;document.getElementById('btn-close-book').focus({preventScroll:true});
+      bookDraw.inert=false;
+      document.getElementById('btn-close-book').focus({preventScroll:true});
+      if(dockEl)dockEl.inert=true;
     };
     const closeBook = () => {
-      if(bookDraw.inert)return;document.documentElement.classList.remove('book-open');bookButtons.forEach(b=>b?.setAttribute('aria-expanded','false'));
-      if(bookOpener?.isConnected && bookOpener.tabIndex!==-1)bookOpener.focus({preventScroll:true});
-      bookBack.classList.add('opacity-0', 'invisible');
-      bookDraw.inert = true;
+      if(bookDraw.inert||bookClosing)return;
+      bookClosing=true;
+      document.documentElement.classList.add('book-closing');
+      bookButtons.forEach(b=>b?.setAttribute('aria-expanded','false'));
+      bookDraw.inert=true;
+      bookBack.classList.add('opacity-0','invisible');
       bookDraw.classList.add('translate-x-full');
+      const finish=()=>{
+        bookClosing=false;
+        document.documentElement.classList.remove('book-open','book-closing');
+        if(dockEl)dockEl.inert=false;
+        dockScrollAnchor=window.scrollY;
+        syncDockTone(true);
+        if(bookOpener?.isConnected&&bookOpener.tabIndex!==-1)bookOpener.focus({preventScroll:true});
+      };
+      const reduced=state.calmMotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(reduced)finish();else bookCloseTimer=setTimeout(finish,340);
     };
     document.getElementById('dock-book').addEventListener('click', openBook);
     document.getElementById('footer-book')?.addEventListener('click', openBook);

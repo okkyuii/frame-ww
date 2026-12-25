@@ -331,3 +331,10 @@ body.studio-shell{
  }
  .studio-shell:has(dialog[open]) #site-header>.studio-nav.is-pinned-mobile,.studio-shell:has(#customize-drawer:not([inert])) #site-header>.studio-nav.is-pinned-mobile{visibility:hidden;pointer-events:none}
 }
+
+/* V136: Studio's bottom glass follows the actual local backdrop for each tab.
+   Leave the independent accent-colored Book action untouched. */
+.studio-shell #floating-dock :is(.dock-item,#dock-orb)[data-glass-tone="dark"]{color:#fff!important;filter:drop-shadow(0 1px 1px #000b) drop-shadow(0 0 1px #0007)}
+.studio-shell #floating-dock :is(.dock-item,#dock-orb)[data-glass-tone="light"]{color:#252b28!important;filter:drop-shadow(0 1px 0 #ffffff8c)}
+.studio-shell #floating-dock[data-glass-tone="dark"] #dock-indicator{background:linear-gradient(160deg,#ffffff52,#ffffff18);box-shadow:inset 0 1px 0 #ffffffad,inset 0 -1px 0 #ffffff37}
+.studio-shell #floating-dock[data-glass-tone="light"] #dock-indicator{background:linear-gradient(155deg,#1b211a1f,#1b211a0c);box-shadow:inset 0 1px 0 #ffffff9c,inset 0 -1px 0 #272c241c}

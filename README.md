@@ -9,7 +9,7 @@
 <em>Good light spotted. Camera ready. Let's go.</em> 📷
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V130-c9ab74?style=flat-square)
+![Release](https://img.shields.io/badge/release-V139-c9ab74?style=flat-square)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
@@ -31,7 +31,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 
 | ✦ | ✦ | ✦ |
 | :---: | :---: | :---: |
-| **8** character collections | **24** concert frames | **130** design revisions |
+| **8** character collections | **24** concert frames | **139** design revisions |
 | Chasing the light | Feeling the rhythm | Finally made it! |
 
 </div>
@@ -106,8 +106,9 @@ The local visual preview runs at `http://localhost:3000`. It does not access liv
 | **V111** | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
 | **V129** | Three-page Liquid Glass dock with touch navigation, one-time intro, smooth tab transitions, adaptive Studio glass and text contrast, matching footers and native mobile spring-back. |
 | **V130** | Smoother desktop dock opening and closing, with all mobile behavior preserved. |
+| **V139** | Streamlined collection caption; adjacent-page dock swipes; smoother booking drawer and dock fade; adaptive Studio bottom-dock contrast; consistent, crisp light/dark controls and inset-only glass highlights. |
 
-One hundred and thirty revisions later, the light finally hit just right. ✨
+One hundred and thirty-nine revisions later, the light finally hit just right. ✨
 
 The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
 

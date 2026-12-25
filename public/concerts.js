@@ -86,11 +86,10 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
     function triggerDockShimmer() {
       if (!dockShimmer || state.calmMotion || matchMedia('(max-width:600px)').matches || (desktopDockMorph.matches&&dockEl.classList.contains('is-morphing'))) return;
       dockShimmerAnimation?.cancel();
+      // A restrained intensity-only glint; never travel across the glass.
       dockShimmerAnimation = dockShimmer.animate([
-        {transform:'translate3d(-135%,0,0)',opacity:0},
-        {transform:'translate3d(-70%,0,0)',opacity:1,offset:.22},
-        {transform:'translate3d(135%,0,0)',opacity:0}
-      ],{duration:680,easing:'cubic-bezier(.22,.72,.25,1)'});
+        {opacity:.12},{opacity:.28,offset:.5},{opacity:.12}
+      ],{duration:900,easing:'ease-in-out'});
 
     }
 

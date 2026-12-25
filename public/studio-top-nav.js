@@ -1,7 +1,7 @@
 /* One continuous clear lens. Keep mobile tabs pinned until the page itself ends. */
 (()=>{
 'use strict';
-const nav=document.querySelector('.studio-nav'),header=document.getElementById('site-header'),dashboard=document.getElementById('dashboard');
+const nav=document.querySelector('.studio-nav'),header=document.getElementById('site-header'),dashboard=document.getElementById('dashboard'),dock=document.getElementById('floating-dock');
 if(!nav||!header||!dashboard)return;
 const marker=document.createElement('div');marker.className='studio-nav-marker';marker.setAttribute('aria-hidden','true');nav.before(marker);
 const mobile=matchMedia('(max-width:650px)');
@@ -48,19 +48,32 @@ function backgroundLuma(x,y){
  }
  return fallback;
 }
+function contrastTone(control,box){
+ if(!box.width||!box.height)return;
+ const y=Math.max(1,Math.min(innerHeight-1,box.top+box.height/2));
+ const values=[.15,.5,.85].map(f=>backgroundLuma(Math.max(1,Math.min(innerWidth-1,box.left+box.width*f)),y));
+ const level=values.sort((a,b)=>a-b)[1];
+ const threshold=control.dataset.glassTone==='dark'?.23:.19;
+ const next=level<threshold?'dark':'light';
+ if(control.dataset.glassTone!==next)control.dataset.glassTone=next;
+}
+function syncBottomTone(){
+ if(!dock||dock.classList.contains('is-morphing')||window.yuiDockSwitching)return;
+ const collapsed=dock.classList.contains('is-collapsed');
+ const controls=collapsed?[dock.querySelector('#dock-orb')]:[...dock.querySelectorAll('[data-dock-page]')];
+ for(const control of controls){
+  if(!control)continue;
+  const label=control.querySelector('.dock-page-label')||control;
+  contrastTone(control,label.getBoundingClientRect());
+ }
+ const active=controls.find(control=>control?.getAttribute('aria-current')==='true')||controls[0];
+ if(active?.dataset.glassTone&&dock.dataset.glassTone!==active.dataset.glassTone)dock.dataset.glassTone=active.dataset.glassTone;
+}
 function syncTone(force=false){
  const now=performance.now();if(!force&&now-lastTone<115)return;lastTone=now;
+ syncBottomTone();
  const r=nav.getBoundingClientRect();if(!r.width||!r.height)return;
- for(const a of nav.querySelectorAll('a')){
-  const box=(a.querySelector('span')||a).getBoundingClientRect();if(!box.width||!box.height)continue;
-  const y=Math.max(1,Math.min(innerHeight-1,box.top+box.height/2));
-  const values=[.15,.5,.85].map(f=>backgroundLuma(Math.max(1,Math.min(innerWidth-1,box.left+box.width*f)),y));
-  const level=values.sort((a,b)=>a-b)[1];
-  // A narrow hysteresis band avoids rapid black/white toggles at an edge.
-  const threshold=a.dataset.glassTone==='dark'?.23:.19;
-  const next=level<threshold?'dark':'light';
-  if(a.dataset.glassTone!==next)a.dataset.glassTone=next;
- }
+ for(const a of nav.querySelectorAll('a'))contrastTone(a,(a.querySelector('span')||a).getBoundingClientRect());
 }
 function measure(){
  frame=0;const headerEdge=mobile.matches?header.offsetHeight:header.getBoundingClientRect().bottom;
@@ -68,7 +81,7 @@ function measure(){
  nav.style.setProperty('--studio-nav-top',top+'px');
  if(dashboard.hidden){
   if(pinned){marker.after(nav);nav.classList.remove('is-pinned-mobile');marker.style.height='0px';pinned=false}
-  return;
+  syncTone();return;
  }
  const markerRect=marker.getBoundingClientRect();
  // Safari reports negative and over-max scroll during rubber-band. Never
@@ -99,6 +112,7 @@ measure();window.addEventListener('scroll',scroll,{passive:true});window.addEven
 window.visualViewport?.addEventListener('resize',scheduleMeasure,{passive:true});
 if('ResizeObserver' in window){const ro=new ResizeObserver(scheduleMeasure);ro.observe(header);ro.observe(dashboard)}
 new MutationObserver(scheduleMeasure).observe(dashboard,{attributes:true,attributeFilter:['hidden']});
+if(dock)new MutationObserver(()=>{if(!dock.classList.contains('is-morphing'))syncTone(true)}).observe(dock,{attributes:true,attributeFilter:['class']});
 new MutationObserver(()=>syncTone(true)).observe(document.body,{attributes:true,attributeFilter:['data-theme']});
 document.addEventListener('load',e=>{if(e.target?.tagName==='IMG')syncTone(true)},true);
 window.addEventListener('pageshow',()=>{clearTimeout(timer);settled();scheduleMeasure()});

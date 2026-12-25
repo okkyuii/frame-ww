@@ -1,10 +1,10 @@
 {
   "/admin.css": {
-    "hash": "af5f50a0889273cdf97020b4fa915808",
-    "size": 47356
+    "hash": "adfdf009dc5556c03b06c2dbaafd927f",
+    "size": 48180
   },
   "/admin.html": {
-    "hash": "e1cc98d1e986c0a8f91251e8f5f0b0d4",
+    "hash": "362aafb92d3722f7a5872d4c9c9bcc92",
     "size": 26754
   },
   "/admin.js": {
@@ -28,12 +28,12 @@
     "size": 27905
   },
   "/concerts.html": {
-    "hash": "41b03c2966bc5c70b30eae27007bcdf6",
+    "hash": "f649949203df416f1c81a0416b823775",
     "size": 42254
   },
   "/concerts.js": {
-    "hash": "ef53de6ba97989fcfac27fe1e6098c6d",
-    "size": 32629
+    "hash": "040574ddb45e7447d4c28053deeb7674",
+    "size": 32572
   },
   "/edge-resistance.js": {
     "hash": "516325ae51fbaafc57cb7d70e6625d8a",
@@ -56,12 +56,12 @@
     "size": 26427
   },
   "/frame.css": {
-    "hash": "f87ca4134fa69ffe7c38dafbf4b9e9ec",
-    "size": 215155
+    "hash": "9d4a6ef54718bcf59e171eea76064010",
+    "size": 219584
   },
   "/frame.js": {
-    "hash": "27bf44f6d9e49ebf0bcbc88bd7b5d28a",
-    "size": 157802
+    "hash": "59452f14d45d4a3914978baea7ec9509",
+    "size": 158362
   },
   "/icon-192.png": {
     "hash": "a07d9363978b771fee16b25c70fcbf1b",
@@ -72,16 +72,16 @@
     "size": 11244
   },
   "/index.html": {
-    "hash": "22ef36c25c3f6876ee5258cbbf430067",
-    "size": 61645
+    "hash": "1ab0de19f7707ca0893b2b13dbfe44fc",
+    "size": 61066
   },
   "/liquid-glass-dock.js": {
     "hash": "22b331e078ed92a5af901da22f0d8f0e",
     "size": 345449
   },
   "/opening.css": {
-    "hash": "f4683b536752991b9899e5909808311d",
-    "size": 37614
+    "hash": "3cfe74b902b8c8dc537648f8414c5a7e",
+    "size": 38394
   },
   "/opening.js": {
     "hash": "1268cbb082fa35398a76d91f1339a1c5",
@@ -360,16 +360,16 @@
     "size": 4051
   },
   "/studio-top-nav.js": {
-    "hash": "a3a1561b50492f973bb4c9efeafde4ed",
-    "size": 6383
+    "hash": "4fb3603c68469fb9511d82961c59110a",
+    "size": 7274
   },
   "/intro-session.js": {
     "hash": "640bbac9ed2d44ad93a3b165cbb38b96",
     "size": 372
   },
   "/dock-page-swipe.js": {
-    "hash": "7fa02d033a644a5a5a05b04fca4fe124",
-    "size": 3456
+    "hash": "52da560bfc32bff8c70b67c5b3cd1128",
+    "size": 3643
   },
   "/studio-page-dock.js": {
     "hash": "7cf74fd5d97ec33a29680ac788fb146e",

@@ -3903,3 +3903,84 @@ html.yui-page-calm #floating-dock,html.yui-page-calm #dock-indicator{transition:
 }
 @media(min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){#floating-dock[data-current-page],#floating-dock[data-current-page] #dock-pill{transition:none!important}}
 @media(min-width:851px) and (hover:hover) and (pointer:fine){.calm-motion #floating-dock[data-current-page],.calm-motion #floating-dock[data-current-page] #dock-pill{transition:none!important}}
+
+/* V133: booking overlay fades without frosting or dimming the optical dock. */
+html:has(#book-drawer){scrollbar-gutter:stable}
+#book-backdrop{
+ z-index:69;background:linear-gradient(90deg,transparent 0%,transparent 61%,rgba(6,9,12,.18) 100%);
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ opacity:1;visibility:visible;transition:opacity 300ms cubic-bezier(.22,.72,.25,1),visibility 0s;
+}
+#book-backdrop.opacity-0{opacity:0;visibility:hidden;transition:opacity 320ms cubic-bezier(.4,0,.2,1),visibility 0s 320ms}
+html.book-open #floating-dock{z-index:45}
+html.book-open:not(.book-closing) #floating-dock{opacity:0!important}
+html.book-open #floating-dock,html.book-open #floating-dock *{pointer-events:none!important}
+#book-drawer{
+ z-index:71;transform:translate3d(0,0,0);translate:none;
+ transition:transform 420ms cubic-bezier(.22,.75,.23,1),visibility 0s;
+}
+#book-drawer.translate-x-full{
+ transform:translate3d(100%,0,0);translate:none;
+ transition:transform 320ms cubic-bezier(.4,0,.24,1),visibility 0s 320ms;
+}
+@media(prefers-reduced-motion:reduce){#book-backdrop,#book-drawer{transition:none!important}}
+.calm-motion #book-backdrop,.calm-motion #book-drawer{transition:none!important}
+
+/* V137: full, gentle background blur, with the dock fading underneath
+   rather than creating an exposed bright optical layer atop the modal. */
+#book-backdrop{background:transparent}
+#book-backdrop::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:rgba(6,9,12,.19);
+ -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)
+}
+#floating-dock #dock-book,#floating-dock #dock-book:active{scale:1!important}
+
+/* V139: inset-only glass highlights; no external tinted or diffuse halo. */
+#floating-dock{
+ --dock-lens-shadow:inset 0 1px 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(255,255,255,.55),inset 1px 0 0 rgba(255,255,255,.28),inset -1px 0 0 rgba(255,255,255,.28)
+}
+#floating-dock.is-collapsed .dock-pill{box-shadow:none}
+#floating-dock #dock-book,#floating-dock.is-collapsed #dock-book{
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.25)
+}
+#floating-dock .dock-shimmer{
+ transform:none;opacity:.12;
+ background:radial-gradient(ellipse at center,rgba(255,255,255,.32) 0%,rgba(255,255,255,.12) 35%,transparent 75%);
+}
+#floating-dock .dock-shimmer.is-sweeping{animation:none}
+@media(prefers-reduced-motion:reduce){#floating-dock .dock-shimmer{animation:none!important}}
+
+/* V138: the foreground is a crisp, fixed-size layer. Tone changes only
+   recolor it; the liquid-glass halo belongs to the lens, not the text. */
+#floating-dock[data-current-page] :is(.dock-item,#dock-orb),
+#floating-dock[data-current-page] :is(.dock-item,#dock-orb) :is(.dock-page-label,.dock-icon-swap,svg){
+ filter:none!important;text-shadow:none!important;
+}
+#floating-dock[data-current-page] .dock-item{
+ box-sizing:border-box;gap:3px;align-items:center;justify-content:center;
+ width:var(--dock-tab-width);flex:0 0 var(--dock-tab-width);
+}
+#floating-dock[data-current-page] .dock-icon-swap{flex:0 0 20px;width:20px;height:20px}
+#floating-dock[data-current-page] .dock-page-label{
+ display:block;line-height:1.05;text-align:center;color:inherit;
+}
+#floating-dock[data-current-page] #dock-indicator{
+ box-sizing:border-box;inset-block:0;width:var(--dock-tab-width)!important;
+ border-radius:9999px;--dock-selection-fill:rgba(255,255,255,.18);--dock-selection-edge:rgba(255,255,255,.22);
+ background:var(--dock-selection-fill)!important;border:1px solid var(--dock-selection-edge);
+ box-shadow:none!important
+}
+#floating-dock[data-current-page][data-dock-tone="light"] #dock-indicator,
+#floating-dock[data-current-page="studio"][data-glass-tone="light"] #dock-indicator{
+ --dock-selection-fill:rgba(29,35,32,.10);--dock-selection-edge:rgba(29,35,32,.12)
+}
+#floating-dock[data-current-page="studio"][data-glass-tone="dark"] #dock-indicator{
+ --dock-selection-fill:rgba(255,255,255,.18);--dock-selection-edge:rgba(255,255,255,.22)
+}
+
+/* V139: the dock and Book have crisp inset highlights only. Never cast a
+   colored shadow onto the page, including during the glass morph. */
+#floating-dock[data-current-page]{filter:none;box-shadow:none}
+#floating-dock[data-current-page] #dock-shell{filter:none;box-shadow:none}
+#floating-dock[data-current-page] #dock-book{filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.25)!important}
