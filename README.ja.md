@@ -4,7 +4,7 @@
 
 # yui.hhh
 
-[English](README.md) · **日本語**
+**日本語** · [English](README.en.md)
 
 **夢山田（ユイ）の写真作品 · コスプレとライブ**
 
