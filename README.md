@@ -1,29 +1,35 @@
 <div align="center">
 
-<img src="branding/app-icon-rounded.png" width="112" alt="yui.hhh full app icon">
+<img src="branding/app-icon-rounded.png" width="112" alt="yui.hhh app icon">
 
 # yui.hhh
-### Chasing the light.
 
-Photography by Yamada Yui · Cosplay &amp; concerts
+**Photography by Yamada Yui · Cosplay &amp; concerts**
 
-[![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=for-the-badge)](https://yui-portfolio.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V79-252523?style=for-the-badge)
-![Hosting](https://img.shields.io/badge/cloudflare-workers-F38020?style=for-the-badge)
+[![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
+![Release](https://img.shields.io/badge/release-V79-c9ab74?style=flat-square)
+![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
-<img src="public/social-card.png" width="780" alt="yui.hhh — Chasing the light">
+<a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="public/social-card.png" width="780" alt="Chasing the light — view the cosplay portfolio"></a>
+
+<a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="public/social-concerts.png" width="385" alt="Sound, captured — explore concert photography"></a>
+<a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="public/social-studio.png" width="385" alt="Your studio — private owner workspace"></a>
+
+[Explore Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [Explore Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
 
 </div>
 
-## The portfolio
+## Behind the lens
 
 Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸
 
-| Explore | |
-|---|---|
-| [Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) | Interactive collection browser and public gallery |
-| [Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, responsive gallery and fullscreen viewer |
-| [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin) | Owner-only archive, bulk uploads, client collections and inquiries |
+Three experiences, one identity: warm ivory, crimson, soft gold and restrained motion.
+
+| Experience | What to expect |
+| :--- | :--- |
+| **Cosplay** | Interactive character collections and public photographs |
+| **Concerts** | 24 live music photographs, responsive gallery and fullscreen viewer |
+| **Studio** | Private owner workspace for managing the archive, client collections and inquiries |
 
 V79 brings a cohesive editorial interface, responsive image sizes, restrained motion, Liquid Glass navigation, and consistent full-screen photo controls. Client galleries are protected by access codes; Studio requires the authorized GitHub owner account.
 
@@ -48,6 +54,6 @@ The local visual preview runs at `http://localhost:3000`. It does not access liv
 
 ## Release
 
-V79, with the approved branded social-preview card, is published on Cloudflare Workers. The public site uses the stable Workers address above; this repository is the code and public-asset archive.
+V79 is the published portfolio experience on Cloudflare Workers, with a matching light-mode brand identity across all three social previews and the app icon. The public site uses the stable Workers address above; this repository is the code and public-asset archive.
 
-All photographs are by Yamada Yui. This repository does not grant permission to reuse or redistribute photographs. 
+All photographs are by Yamada Yui. This repository does not grant permission to reuse or redistribute photographs.

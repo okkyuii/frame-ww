@@ -4,8 +4,8 @@
     "size": 32906
   },
   "/admin.html": {
-    "hash": "a8bda585d716517aa1e958a4bc080bf6",
-    "size": 20190
+    "hash": "728020f14526703f95bd5c2a1065db3e",
+    "size": 21413
   },
   "/admin.js": {
     "hash": "f186957668d5de2251d0756de0fe29bd",
@@ -16,8 +16,8 @@
     "size": 13115
   },
   "/apple-touch-icon.png": {
-    "hash": "1b4b981257324220e1340b5757abe42b",
-    "size": 5853
+    "hash": "71b67697b711b69fa041874cf0fcaad7",
+    "size": 6266
   },
   "/client-downloads.js": {
     "hash": "6188b456ae36d3f9153d5129452de333",
@@ -28,8 +28,8 @@
     "size": 25461
   },
   "/concerts.html": {
-    "hash": "06f51af19d4c78f2813a4ce2b77b36a9",
-    "size": 41909
+    "hash": "2e63cd82420f5afc0e6af24090ef284c",
+    "size": 42132
   },
   "/concerts.js": {
     "hash": "9956625796eef9137f4b192d18132dda",
@@ -40,12 +40,12 @@
     "size": 2247
   },
   "/favicon.ico": {
-    "hash": "fb638bfb664a68c794c96c21df2f9538",
-    "size": 5629
+    "hash": "fd6b1cfede0cf5ed05a905ebf804c70b",
+    "size": 6495
   },
   "/favicon.png": {
-    "hash": "adec6d56d5f46c3c45d6f534ca237302",
-    "size": 2049
+    "hash": "13b47fecb65dc9fd6c238e509f61d12c",
+    "size": 2214
   },
   "/footer-links.css": {
     "hash": "6d1b9e4ef48cf699acff43e3a00abe26",
@@ -64,16 +64,16 @@
     "size": 155902
   },
   "/icon-192.png": {
-    "hash": "25763204c07d4e5c26515529d3bd3576",
-    "size": 5843
+    "hash": "a07d9363978b771fee16b25c70fcbf1b",
+    "size": 6390
   },
   "/icon-512.png": {
-    "hash": "617ae381edf033b124a4a7efbc179447",
-    "size": 12819
+    "hash": "957628f82bb360a51f9843abf1b65141",
+    "size": 11244
   },
   "/index.html": {
-    "hash": "e9a141cca6eb2ccbc7bcdf7a0803e6c8",
-    "size": 61964
+    "hash": "82049d1bf0a9dd15f3c0219579c8dadd",
+    "size": 62006
   },
   "/liquid-glass-dock.js": {
     "hash": "29d6cc4f95331322e3a44deb1185cb31",
@@ -320,12 +320,20 @@
     "size": 344801
   },
   "/site.webmanifest": {
-    "hash": "188afa8502026a8ecf240402a1a6560a",
-    "size": 567
+    "hash": "d63616188f1644adecc40b4bfb85a6ad",
+    "size": 583
   },
   "/social-card.png": {
-    "size": 154354,
-    "hash": "e0ddd5b4fa0cea8584fdcd6826263577"
+    "hash": "0ae3c27b9a20b749019c1cdf49b04797",
+    "size": 169255
+  },
+  "/social-concerts.png": {
+    "hash": "3de7116d7bc3b2d480537c6d9bdcfe0a",
+    "size": 293080
+  },
+  "/social-studio.png": {
+    "hash": "65d0a6af1a310bfdbebebc8901d02bcd",
+    "size": 179886
   },
   "/studio-hero-rotation.js": {
     "hash": "7b4352d4e8ca127bcde026abff077008",
