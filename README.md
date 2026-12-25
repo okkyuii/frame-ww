@@ -6,7 +6,7 @@
 
 **Photography by Yamada Yui · Cosplay &amp; concerts**
 
-<em>Good light spotted. Camera ready. Let's go.</em> 📷
+<em>Good light spotted. Camera ready. Let's go.</em>
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://yui-portfolio.yui-hhh.workers.dev/)
 ![Release](https://img.shields.io/badge/release-V141-c9ab74?style=flat)
@@ -30,13 +30,13 @@
 
 > Chasing the light, one frame at a time.
 
-Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸
+Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light.
 
 **yui.hhh** is Yamada Yui's photography portfolio and private delivery workspace. The public galleries celebrate the characters, performers, and fleeting moments that make a photograph worth keeping. Studio brings the other side of that process into one place.
 
 <div align="center">
 
-| ✦ | ✦ | ✦ |
+| Cosplay | Concerts | Iterations |
 | :---: | :---: | :---: |
 | **8** character collections | **24** concert frames | **141** design revisions |
 | Chasing the light | Feeling the rhythm | Finally made it! |
@@ -146,7 +146,7 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 </details>
 
-One hundred and forty-one revisions later, the light finally hit just right. ✨
+One hundred and forty-one revisions later, the light finally hit just right.
 
 The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
 
