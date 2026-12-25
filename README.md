@@ -44,6 +44,8 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 | [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, staged reveals on mobile and immersive fullscreen viewing. |
 | [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | A private owner workspace for organizing the archive, client collections, uploads and inquiries. |
 
+<div align="center"><img src="branding/little-lion-energy.gif" width="780" alt="Little lion energy — playful crimson and gold pawprints chase a light in the viewfinder"></div>
+
 ### A photographer's tiny field guide
 
 | 01 · Spot it | 02 · Catch it | 03 · Keep it |
