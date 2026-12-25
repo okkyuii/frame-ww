@@ -72,8 +72,8 @@
     "size": 12819
   },
   "/index.html": {
-    "hash": "839fb51d8e1edfe91a11f10ec26a4481",
-    "size": 61966
+    "hash": "e9a141cca6eb2ccbc7bcdf7a0803e6c8",
+    "size": 61964
   },
   "/liquid-glass-dock.js": {
     "hash": "29d6cc4f95331322e3a44deb1185cb31",
@@ -322,6 +322,10 @@
   "/site.webmanifest": {
     "hash": "188afa8502026a8ecf240402a1a6560a",
     "size": 567
+  },
+  "/social-card.png": {
+    "size": 154354,
+    "hash": "e0ddd5b4fa0cea8584fdcd6826263577"
   },
   "/studio-hero-rotation.js": {
     "hash": "7b4352d4e8ca127bcde026abff077008",

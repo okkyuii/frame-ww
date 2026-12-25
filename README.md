@@ -11,7 +11,7 @@ Photography by Yamada Yui · Cosplay &amp; concerts
 ![Release](https://img.shields.io/badge/release-V79-252523?style=for-the-badge)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-F38020?style=for-the-badge)
 
-<img src="public/photos/YUI_3377.webp" width="780" alt="Cosplay editorial photography by Yamada Yui">
+<img src="public/social-card.png" width="780" alt="yui.hhh — Chasing the light">
 
 </div>
 
@@ -48,6 +48,6 @@ The local visual preview runs at `http://localhost:3000`. It does not access liv
 
 ## Release
 
-V79 is published on Cloudflare Workers. The public site uses the stable Workers address above; this repository is the code and public-asset archive.
+V79, with the approved branded social-preview card, is published on Cloudflare Workers. The public site uses the stable Workers address above; this repository is the code and public-asset archive.
 
 All photographs are by Yamada Yui. This repository does not grant permission to reuse or redistribute photographs. 
