@@ -232,3 +232,4 @@ body.studio-shell{
 .studio-shell .studio-demo a.studio-demo-link{background:var(--ink);color:var(--bg-canvas)!important;border-color:var(--ink)}
 .studio-shell .studio-demo a.studio-demo-link .yui-accent-arrow{color:var(--accent)!important}
 @media(prefers-reduced-motion:reduce){.studio-shell .studio-demo{transition:none!important}}
+

@@ -334,3 +334,4 @@ html.lightbox-open,html.lightbox-open body{overflow:hidden;overscroll-behavior:n
 #lightbox-modal #lb-img{display:block;position:static;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;scale:1!important}
 #lightbox-modal #lb-img.hidden{display:none!important}
 #lightbox-modal{height:var(--lb-viewport-height,100dvh);max-height:var(--lb-viewport-height,100dvh)}
+

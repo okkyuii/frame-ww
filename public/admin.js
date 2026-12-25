@@ -244,3 +244,4 @@ uploadForm.addEventListener('submit',async e=>{
 });
 renderUpload();updateUploadDestination();
 init().catch(e=>{$('#auth').setAttribute('aria-busy','false');$('#auth').textContent=e.message;msg(e.message,'error',true)});
+

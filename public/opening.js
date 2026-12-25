@@ -58,3 +58,4 @@
  stage.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))stop()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hide()});
 })();
+

@@ -2793,3 +2793,4 @@ else hydrateAndBoot();
     window.addEventListener('pageshow',event=>{document.body.classList.remove('concert-departure');if(event.persisted)syncSavedAppearance();});
 
     window.addEventListener('storage',event=>{if([THEME_MODE_KEY,'yuihhh_accent_v1','yuihhh_calm_motion_v1',HAPTIC_KEY,'yuihhh_custom_cursor_v1'].includes(event.key))syncSavedAppearance();});
+

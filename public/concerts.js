@@ -460,3 +460,4 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
  window.addEventListener('storage',e=>{if([THEME,ACCENT,MOTION,HAPTIC,'yuihhh_auto_accent_v1','yuihhh_custom_cursor_v1'].includes(e.key))syncSavedAppearance();});
  document.body.classList.add('app-ready');
 })();
+

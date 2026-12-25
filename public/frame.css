@@ -3788,3 +3788,4 @@ body[data-theme="dark"] #sileo-toast-root,body[data-theme="dark"] #concert-toast
 
 .calm-motion #faq-section .faq-concert-item{transition:none!important;translate:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){#faq-section .faq-concert-item{transition:none!important;translate:none!important;animation:none!important}}
+
