@@ -97,11 +97,11 @@ The public repository contains the published frontend and public photography ass
 
 <br>
 
-- `public/` — deployed HTML, CSS, JavaScript, public photos and web-app assets.
-- `branding/` — README artwork and animated preview cards.
-- `scripts/` — static preview and release-integrity checks.
+- [`public/`](public/) — deployed HTML, CSS, JavaScript, public photos and web-app assets.
+- [`branding/`](branding/) — original README artwork, animated preview cards and performance chart.
+- [`scripts/`](scripts/) — static preview and release-integrity checks.
 - `vendor/sileo/` — source for the bundled toast UI, with notices in `public/sileo-notices.txt`.
-- `manifest.json` — release asset hashes and byte counts.
+- [`manifest.json`](manifest.json) — release asset hashes and byte counts.
 
 Node.js 22 or newer is recommended. No third-party packages are required for the integrity build or static preview.
 
@@ -117,17 +117,27 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 ## Release notes
 
+**V141 · Latest live release.** A better-balanced iPad dock across Cosplay, Concerts and Studio, with existing Mac and iPhone layouts unchanged.
+
+| Version | Recent milestone |
+| :--- | :--- |
+| **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
+| **V140** | Mobile Studio: the Private workspace label stays sharp near the fixed header, retaining its entrance reveal. Desktop unchanged. |
+| **V139** | Streamlined collection caption; adjacent-page dock swipes; smoother booking drawer and dock fade; adaptive Studio bottom-dock contrast; consistent, crisp light/dark controls and inset-only glass highlights. |
+
+<details>
+<summary><b>Earlier milestones &amp; the road to V141</b></summary>
+
 | Version | Milestone |
 | :--- | :--- |
-| **V79** | Final portfolio interface, mobile gallery refinements, smooth fullscreen controls and Studio polish. |
-| **V80** | Original branded link-preview artwork. |
-| **V81** | Unified light-mode social previews and a matching app icon. |
-| **V111** | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
-| **V129** | Three-page Liquid Glass dock with touch navigation, one-time intro, smooth tab transitions, adaptive Studio glass and text contrast, matching footers and native mobile spring-back. |
 | **V130** | Smoother desktop dock opening and closing, with all mobile behavior preserved. |
-| **V139** | Streamlined collection caption; adjacent-page dock swipes; smoother booking drawer and dock fade; adaptive Studio bottom-dock contrast; consistent, crisp light/dark controls and inset-only glass highlights. |
-| **V140** | Mobile Studio: the Private workspace label stays sharp near the fixed header, retaining its entrance reveal. Desktop unchanged. |
-| **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
+| **V129** | Three-page Liquid Glass dock with touch navigation, one-time intro, smooth tab transitions, adaptive Studio glass and text contrast, matching footers and native mobile spring-back. |
+| **V111** | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
+| **V81** | Unified light-mode social previews and a matching app icon. |
+| **V80** | Original branded link-preview artwork. |
+| **V79** | Final portfolio interface, mobile gallery refinements, smooth fullscreen controls and Studio polish. |
+
+</details>
 
 One hundred and forty-one revisions later, the light finally hit just right. ✨
 
