@@ -3,6 +3,8 @@
 (()=>{
 'use strict';
 const key='yuihhh_page_transition_v2',root=document.documentElement;
+// iPadOS Safari identifies as Mac when requesting the desktop site.
+if(/iPad/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform||'')&&navigator.maxTouchPoints>1))root.classList.add('yui-ipad');
 const calm=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches||localStorage.getItem('yuihhh_calm_motion_v1')==='true'}catch{return matchMedia('(prefers-reduced-motion: reduce)').matches}};
 let leaving=false;
 try{

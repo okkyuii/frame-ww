@@ -3984,3 +3984,15 @@ html.book-open #floating-dock,html.book-open #floating-dock *{pointer-events:non
 #floating-dock[data-current-page]{filter:none;box-shadow:none}
 #floating-dock[data-current-page] #dock-shell{filter:none;box-shadow:none}
 #floating-dock[data-current-page] #dock-book{filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(255,255,255,.25)!important}
+
+/* V141: iPad-only dock anchoring. Match the editorial page gutter in both
+   orientations, retain a safe bottom inset and preserve the centered open state. */
+@media(min-width:601px){
+ html.yui-ipad #floating-dock[data-current-page]{
+  --ipad-dock-inset:max(clamp(24px,4vw,48px),calc(env(safe-area-inset-left,0px) + 12px));
+  bottom:max(12px,env(safe-area-inset-bottom,0px));
+ }
+ html.yui-ipad #floating-dock[data-current-page].is-collapsed{
+  left:0;transform:translate3d(var(--ipad-dock-inset),0,0)
+ }
+}
