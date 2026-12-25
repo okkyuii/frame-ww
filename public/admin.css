@@ -233,3 +233,101 @@ body.studio-shell{
 .studio-shell .studio-demo a.studio-demo-link .yui-accent-arrow{color:var(--accent)!important}
 @media(prefers-reduced-motion:reduce){.studio-shell .studio-demo{transition:none!important}}
 
+/* V116: a distinct header gap; stable controls; an idle-only Liquid Glass surface. */
+.studio-shell .studio-nav{top:var(--studio-nav-top,calc(78px + env(safe-area-inset-top,0px)));isolation:isolate;overflow:hidden;background:var(--bg-surface);transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease}
+.studio-shell .studio-nav::before{z-index:-1}
+.studio-shell .studio-nav>a{position:relative;z-index:1;min-width:0}
+#studio-nav-glass{position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .22s ease}
+.studio-shell .studio-nav:not(.is-scrolling){background:linear-gradient(164deg,#ffffff26,#ffffff06 32%,#ffffff03 68%,#ffffff20),color-mix(in srgb,var(--bg-surface) 34%,transparent);-webkit-backdrop-filter:blur(5px) saturate(1.45) brightness(1.08);backdrop-filter:blur(5px) saturate(1.45) brightness(1.08);border-color:#ffffff80;box-shadow:inset 0 1px 0 #ffffffb0,inset 0 -1px 0 #ffffff36,0 8px 20px rgba(var(--shadow-rgb),.19)}
+.studio-shell .studio-nav:not(.is-scrolling) #studio-nav-glass[data-glass-ready]{visibility:visible;opacity:.56}
+.studio-shell .studio-nav.is-scrolling{background:linear-gradient(164deg,#ffffff26,#ffffff06 32%,#ffffff03 68%,#ffffff20),color-mix(in srgb,var(--bg-surface) 34%,transparent);-webkit-backdrop-filter:blur(4px) saturate(1.36) brightness(1.08);backdrop-filter:blur(4px) saturate(1.36) brightness(1.08);border-color:#ffffff80;box-shadow:inset 0 1px 0 #ffffffb0,inset 0 -1px 0 #ffffff36,0 8px 20px rgba(var(--shadow-rgb),.19)}
+.studio-shell[data-theme="dark"] .studio-nav.is-scrolling{background:linear-gradient(164deg,#ffffff20,#ffffff04 32%,#ffffff03 68%,#ffffff18),rgba(19,24,26,.45);border-color:#ffffff50;box-shadow:inset 0 1px 0 #ffffff85,inset 0 -1px 0 #ffffff25,0 6px 18px #0006}
+.studio-shell .studio-nav.is-scrolling a:not([aria-current]){text-shadow:0 1px 2px color-mix(in srgb,var(--bg-canvas) 85%,transparent)}
+.studio-shell .studio-nav.is-scrolling #studio-nav-glass{visibility:hidden;opacity:0}
+@media(max-width:650px){.studio-shell .studio-nav{top:var(--studio-nav-top,calc(69px + env(safe-area-inset-top,0px)))}}
+.calm-motion .studio-nav,.calm-motion #studio-nav-glass{transition:none!important}
+@media(prefers-reduced-motion:reduce){.studio-nav,#studio-nav-glass{transition:none!important}}
+
+/* Studio editorial typography: reveal once as each heading/description enters view. */
+.studio-copy-pending{opacity:.75;filter:blur(4px)}
+.studio-copy-revealed{animation:studio-copy-clear 560ms cubic-bezier(.22,.72,.25,1) both}
+@keyframes studio-copy-clear{from{opacity:.58;filter:blur(6px);transform:translateY(4px)}to{opacity:1;filter:blur(0);transform:none}}
+.calm-motion .studio-copy-pending,.calm-motion .studio-copy-revealed{filter:none!important;opacity:1!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.studio-copy-pending,.studio-copy-revealed{filter:none!important;opacity:1!important;animation:none!important}}
+
+.studio-shell .studio-nav::before{max-width:calc(100% - 10px)}
+
+
+/* Match the original Concerts optical character/word reveal, including edge defocus. */
+.studio-shell .studio-lens-text .studio-focus-word,.studio-shell .studio-lens-text .studio-focus-ink{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;color:inherit}
+.studio-shell .studio-char-reveal .studio-focus-char{display:inline-block;color:inherit}
+.studio-shell .studio-hero h1 .studio-focus-word,.studio-shell .studio-hero h1 .studio-focus-ink,.studio-shell .studio-hero h1 .studio-focus-char{color:inherit}
+.studio-shell .studio-hero h1 .studio-focus-accent{color:var(--accent)}
+.app-ready .studio-lens-text.studio-focus-active:not(.studio-char-reveal) .studio-focus-ink{animation:lens-focus-in 1080ms cubic-bezier(.23,.67,.23,1) backwards;animation-delay:var(--focus-delay,0ms)}
+.app-ready .studio-char-reveal.studio-focus-active .studio-focus-char{animation:yui-char-focus 690ms cubic-bezier(.19,.65,.26,1) backwards;animation-delay:var(--char-delay,0ms)}
+.studio-lens-text.studio-edge-defocus .studio-focus-word{filter:blur(calc(var(--edge-level,0) * min(var(--word-strength,6px),6px)))}
+.studio-lens-text:focus-within .studio-focus-word,.calm-motion .studio-lens-text .studio-focus-word,.calm-motion .studio-lens-text .studio-focus-ink,.calm-motion .studio-lens-text .studio-focus-char{filter:none!important;animation:none!important;opacity:1!important}
+@media(prefers-reduced-motion:reduce){.studio-lens-text .studio-focus-word,.studio-lens-text .studio-focus-ink,.studio-lens-text .studio-focus-char{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}}
+/* A visible resting lens even if WebGL is unavailable; solid surface during scroll. */
+.studio-shell .studio-nav:not(.is-scrolling) #studio-nav-glass{visibility:visible}
+.studio-shell[data-theme="dark"] .studio-nav:not(.is-scrolling){background:linear-gradient(164deg,#ffffff20,#ffffff04 32%,#ffffff03 68%,#ffffff18),rgba(19,24,26,.45);border-color:#ffffff50;box-shadow:inset 0 1px 0 #ffffff85,inset 0 -1px 0 #ffffff25,0 6px 18px #0006}
+.studio-shell .studio-nav:not(.is-scrolling) a:not([aria-current]){text-shadow:0 1px 2px color-mix(in srgb,var(--bg-canvas) 85%,transparent)}
+
+/* The original sticky parent ends before the footer. Pin the mobile section bar
+   to the measured header gap once its natural position reaches that gap. */
+.studio-nav-marker{height:0;width:100%;pointer-events:none}
+@media(max-width:650px){
+ .studio-shell .studio-nav.is-pinned-mobile{position:fixed;top:var(--studio-nav-top);left:var(--studio-nav-fixed-left);width:var(--studio-nav-fixed-width);max-width:none;margin:0;z-index:39}
+ .studio-shell:has(dialog[open]) .studio-nav.is-pinned-mobile,.studio-shell:has(#customize-drawer:not([inert])) .studio-nav.is-pinned-mobile{visibility:hidden;pointer-events:none}
+}
+
+
+/* V123: top and bottom share the same clear Liquid Glass lens continuously.
+   The normal scroll class controls scheduling only, never the material. */
+.studio-shell .studio-nav,.studio-shell .studio-nav.is-scrolling,.studio-shell .studio-nav:not(.is-scrolling),
+.studio-shell[data-theme="dark"] .studio-nav.is-scrolling,.studio-shell[data-theme="dark"] .studio-nav:not(.is-scrolling){
+ --studio-dock-lens:linear-gradient(164deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 32%,rgba(255,255,255,.01) 68%,rgba(255,255,255,.12)),rgba(19,24,26,.08);
+ --studio-dock-filter:blur(1.1px) saturate(1.28) brightness(1.06);
+ background:var(--studio-dock-lens);border:1px solid #ffffff7a;
+ box-shadow:inset 0 1.1px 0 rgba(255,255,255,.83),inset 0 -1px 0 rgba(255,255,255,.47),inset 1px 0 0 rgba(255,255,255,.32),inset -1px 0 0 rgba(255,255,255,.3),inset 0 3px 7px -5px rgba(255,255,255,.8),0 3px 10px -6px #0006;
+ -webkit-backdrop-filter:var(--studio-dock-filter);backdrop-filter:var(--studio-dock-filter)
+}
+.studio-shell .studio-nav #studio-nav-glass,.studio-shell .studio-nav.is-scrolling #studio-nav-glass{visibility:visible;opacity:0}
+.studio-shell .studio-nav #studio-nav-glass[data-glass-ready],.studio-shell .studio-nav.is-scrolling #studio-nav-glass[data-glass-ready],.studio-shell .studio-nav:not(.is-scrolling) #studio-nav-glass[data-glass-ready]{visibility:visible;opacity:.62}
+@media(max-width:600px){.studio-shell .studio-nav #studio-nav-glass[data-glass-ready],.studio-shell .studio-nav.is-scrolling #studio-nav-glass[data-glass-ready],.studio-shell .studio-nav:not(.is-scrolling) #studio-nav-glass[data-glass-ready]{opacity:.54}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.studio-shell .studio-nav{--studio-dock-lens:linear-gradient(164deg,#ffffff38,#ffffff10),rgba(28,35,37,.50)}}
+.studio-shell .studio-nav[data-dock-tone="dark"] a:not([aria-current]){color:#fff;text-shadow:0 1px 2px #0009}
+.studio-shell .studio-nav[data-dock-tone="light"] a:not([aria-current]){color:#252b28;text-shadow:0 1px 0 #ffffff8c}
+
+/* Body-level portal for iOS: keep the sticky navigation in the same
+   composited fixed layer tier as the header, above scrolling content. */
+@media(max-width:650px){
+ body.studio-shell > .studio-nav.is-pinned-mobile{position:fixed;top:var(--studio-nav-top);left:var(--studio-nav-fixed-left);width:var(--studio-nav-fixed-width);z-index:49;max-width:none;margin:0;transform:none;translate:none}
+}
+
+/* V126: pick readable foreground individually for the actual surface behind
+   each Studio tab. The selected pill keeps its own theme-aware foreground. */
+.studio-shell .studio-nav a[data-glass-tone="dark"]:not([aria-current]){color:#fff!important;text-shadow:0 1px 2px #000c,0 0 1px #0008}
+.studio-shell .studio-nav a[data-glass-tone="light"]:not([aria-current]){color:#252b28!important;text-shadow:0 1px 1px #fffc}
+.studio-shell .studio-nav a[aria-current="location"]{color:var(--bg-canvas)!important;text-shadow:none}
+.studio-shell .studio-nav a{transition:color 140ms ease,text-shadow 140ms ease,transform .22s var(--studio-spring)}
+@media(prefers-reduced-motion:reduce){.studio-shell .studio-nav a{transition:none!important}}
+
+/* V127: suppress only Studio's mobile root elasticity, keeping ordinary
+   scrolling and both navigation bars' glass materials intact. */
+@media(max-width:650px){
+ html:has(body.studio-shell),body.studio-shell{overscroll-behavior-y:auto}
+ body.studio-shell > .studio-nav.is-pinned-mobile{transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease;top:var(--studio-nav-top)}
+}
+
+
+/* V129: let iOS provide its native rubber-band spring. The same section
+   navigation node stays attached to the fixed header, not the scrolled content. */
+@media(max-width:650px){
+ .studio-shell #site-header{overflow:visible}
+ .studio-shell #site-header>.studio-nav.is-pinned-mobile{
+  position:absolute;top:calc(100% + 12px);left:var(--studio-nav-fixed-left);width:var(--studio-nav-fixed-width);
+  margin:0;max-width:none;z-index:2;pointer-events:auto;transform:none;translate:none
+ }
+ .studio-shell:has(dialog[open]) #site-header>.studio-nav.is-pinned-mobile,.studio-shell:has(#customize-drawer:not([inert])) #site-header>.studio-nav.is-pinned-mobile{visibility:hidden;pointer-events:none}
+}

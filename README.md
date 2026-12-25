@@ -9,7 +9,7 @@
 <em>Good light spotted. Camera ready. Let's go.</em> 📷
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V111-c9ab74?style=flat-square)
+![Release](https://img.shields.io/badge/release-V129-c9ab74?style=flat-square)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
@@ -31,7 +31,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 
 | ✦ | ✦ | ✦ |
 | :---: | :---: | :---: |
-| **8** character collections | **24** concert frames | **111** design revisions |
+| **8** character collections | **24** concert frames | **129** design revisions |
 | Chasing the light | Feeling the rhythm | Finally made it! |
 
 </div>
@@ -57,7 +57,7 @@ A little patience, a little courage, and a lot of *pounce-on-the-light* energy.
 ### Designed to feel like an app
 
 - **Editorial photography.** Large type, natural image proportions and room for every picture to breathe.
-- **Purposeful motion.** Soft transitions, a responsive gesture-driven character carousel, and Liquid Glass-inspired navigation.
+- **Purposeful motion.** Soft transitions, a responsive gesture-driven character carousel, and Liquid Glass navigation connecting Cosplay, Concerts, and Studio.
 - **One visual language.** Lingyang-inspired warm ivory, crimson and soft gold, reflected in the three share cards and app icon.
 - **Made for different screens.** Responsive layouts, mobile-friendly photo browsing and installable web-app artwork.
 
@@ -104,8 +104,9 @@ The local visual preview runs at `http://localhost:3000`. It does not access liv
 | **V80** | Original branded link-preview artwork. |
 | **V81** | Unified light-mode social previews and a matching app icon. |
 | **V111** | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
+| **V129** | Three-page Liquid Glass dock with touch navigation, one-time intro, smooth tab transitions, adaptive Studio glass and text contrast, matching footers and native mobile spring-back. |
 
-One hundred and eleven revisions later, the light finally hit just right. ✨
+One hundred and twenty-nine revisions later, the light finally hit just right. ✨
 
 The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
 

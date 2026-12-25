@@ -62,8 +62,10 @@ function positionNav(){
   if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-3)active=links.at(-1);
   links.forEach(link=>{if(link===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
   const r=active.getBoundingClientRect();
-  nav.style.setProperty('--nav-x',`${r.left-navRect.left}px`);
-  nav.style.setProperty('--nav-width',`${r.width}px`);
+  const inset=5,innerWidth=Math.max(0,navRect.width-2*inset);
+  const width=Math.min(r.width,innerWidth),x=Math.max(inset,Math.min(navRect.width-inset-width,r.left-navRect.left));
+  nav.style.setProperty('--nav-x',`${x}px`);
+  nav.style.setProperty('--nav-width',`${width}px`);
   nav.style.setProperty('--nav-ready','1');
  });
 }
@@ -244,4 +246,3 @@ uploadForm.addEventListener('submit',async e=>{
 });
 renderUpload();updateUploadDestination();
 init().catch(e=>{$('#auth').setAttribute('aria-busy','false');$('#auth').textContent=e.message;msg(e.message,'error',true)});
-

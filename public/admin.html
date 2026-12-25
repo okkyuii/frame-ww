@@ -1,8 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script src="/intro-session.js?v=129"></script>
+<script src="/page-transition.js?v=129"></script>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Studio — yui.hhh</title>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#d8dbd4"><link rel="stylesheet" href="/frame-utilities.css"><link rel="stylesheet" href="/frame.css?v=129"><link rel="stylesheet" href="/admin.css?v=129"><script defer src="/admin.js?v=129"></script><script defer src="/edge-resistance.js"></script>
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=ivory">
+<link rel="shortcut icon" href="/favicon.ico?v=ivory">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ivory">
+<meta name="application-name" content="yui.hhh">
+<meta name="apple-mobile-web-app-title" content="yui.hhh">
+<link rel="stylesheet" href="/footer-links.css?v=129">
     <meta name="description" content="Your studio. Private workspace for managing a photography archive and client collections. Owner sign-in required.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yui-portfolio.yui-hhh.workers.dev/admin">
@@ -17,13 +26,6 @@
   <meta name="twitter:title" content="Your studio — yui.hhh">
   <meta name="twitter:description" content="Curate, deliver, keep in touch. Private workspace; owner sign-in required.">
   <meta name="twitter:image" content="https://yui-portfolio.yui-hhh.workers.dev/social-studio.png?v=81">
-  <meta name="theme-color" content="#d8dbd4"><link rel="stylesheet" href="/frame-utilities.css"><link rel="stylesheet" href="/frame.css?v=111"><link rel="stylesheet" href="/admin.css?v=111"><script defer src="/admin.js?v=111"></script><script defer src="/edge-resistance.js"></script>
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=ivory">
-<link rel="shortcut icon" href="/favicon.ico?v=ivory">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ivory">
-<meta name="application-name" content="yui.hhh">
-<meta name="apple-mobile-web-app-title" content="yui.hhh">
-<link rel="stylesheet" href="/footer-links.css?v=111">
 </head>
 <body data-theme="sage" class="studio-shell">
 <a href="#studio-main" class="studio-skip">Skip to content</a>
@@ -37,7 +39,7 @@
   <section class="studio-hero" aria-labelledby="studio-title"><div><p class="studio-eyebrow"><span class="studio-dot"></span> Private workspace</p><h1 id="studio-title" class="display-font">Your studio<span>.</span></h1><p>Curate your archive, deliver private collections, and keep in touch.</p><div class="studio-hero-links"><a class="studio-pill studio-secondary" href="/index.html">Cosplay <span aria-hidden="true" class="yui-accent-arrow">↗</span></a><a class="studio-pill studio-secondary" href="/concerts.html">Concerts <span aria-hidden="true" class="yui-accent-arrow">↗</span></a></div></div><div class="studio-hero-media" aria-label="Portfolio preview" data-studio-slideshow><img src="/photos/YUI_3377.webp" alt="Cosplay portfolio photograph" style="object-position:center 50%"><div><span>Cosplay archive</span><button type="button" id="studio-cover-counter" aria-label="Pause archive slideshow" aria-pressed="false" title="Pause slideshow">01</button></div></div></section>
   <div id="auth" class="studio-auth studio-card" aria-live="polite" aria-busy="true">Checking your session…</div>
   <div id="dashboard" hidden>
-    <nav class="studio-nav" aria-label="Studio sections"><a href="#content"><span>Content</span></a><a href="#upload-panel"><span>Upload</span></a><a href="#gallery-panel"><span>Clients</span></a><a href="#photo-panel"><span>Archive</span></a><a href="#inquiry-panel"><span>Inbox</span></a></nav>
+    <nav class="studio-nav" aria-label="Studio sections" data-glass-skip><span id="studio-nav-glass" data-glass-host data-glass-skip aria-hidden="true"></span><a href="#content"><span>Content</span></a><a href="#upload-panel"><span>Upload</span></a><a href="#gallery-panel"><span>Clients</span></a><a href="#photo-panel"><span>Archive</span></a><a href="#inquiry-panel"><span>Inbox</span></a></nav>
     <div class="studio-overview"><div><p class="mono-ui">Public archive</p><strong id="public-count">—</strong><span>Photographs</span></div><div><p class="mono-ui">Client delivery</p><strong id="gallery-count">—</strong><span>Private collections</span></div><div><p class="mono-ui">Contact</p><strong id="inquiry-count">—</strong><span>Inquiries</span></div></div>
     <div class="studio-grid">
       <section id="content" class="studio-card studio-panel"><div class="studio-section-head"><span class="mono-ui">Editorial</span><h2 class="display-font">Site content.</h2><p>Update your introduction without changing code.</p></div><form id="settings"><label for="headline">Homepage headline</label><textarea name="headline" id="headline" required></textarea><label for="tagline">Subtitle (optional)</label><input name="tagline" id="tagline"><label for="about">About text</label><textarea name="about" id="about" required></textarea><button class="studio-pill studio-accent mono-ui" type="submit">Save content <span class="yui-accent-arrow">↗</span></button><p id="settings-dirty" class="studio-form-note" aria-live="polite"></p></form></section>
@@ -51,7 +53,7 @@
 <dialog id="gallery-editor" class="studio-editor studio-gallery-editor" aria-labelledby="edit-gallery-heading"><div class="studio-editor-head"><span class="mono-ui">Client delivery · Rename</span><h2 id="edit-gallery-heading" class="display-font">Rename the collection.</h2></div><form id="edit-gallery-form"><label for="edit-gallery-title">Collection name</label><input id="edit-gallery-title" name="title" required maxlength="100"><p class="studio-form-note">Your existing share link, access code and photographs stay unchanged.</p><div class="studio-editor-actions"><button class="studio-pill studio-outline mono-ui" type="button" id="edit-gallery-cancel">Cancel</button><button class="studio-pill studio-accent mono-ui" type="submit">Save name <span class="yui-accent-arrow" aria-hidden="true">↗</span></button></div></form></dialog>
 <dialog id="photo-editor" class="studio-editor" aria-labelledby="edit-photo-heading"><div class="studio-editor-head"><span class="mono-ui">Archive · Edit details</span><h2 id="edit-photo-heading" class="display-font">Refine the frame.</h2></div><div class="studio-editor-grid"><img id="edit-photo-preview" alt=""><form id="edit-photo-form"><label for="edit-photo-title">Photo title</label><input id="edit-photo-title" name="title" required maxlength="100"><label for="edit-photo-category">Series / anime / game</label><select id="edit-photo-category" name="category" required><option value="" disabled selected>Choose a series</option><option value="Honkai: Star Rail">Honkai: Star Rail</option><option value="Project SEKAI">Project SEKAI</option><option value="Uma Musume">Uma Musume</option><option value="Gachiakuta">Gachiakuta</option><option value="Demon Slayer: Kimetsu no Yaiba">Demon Slayer: Kimetsu no Yaiba</option><option value="Hololive">Hololive</option><option value="Original concept">Original concept</option><option value="Series not specified">Series not specified</option><option value="__new_series__">Add another series…</option></select><div id="edit-photo-custom-series-wrap" hidden><label for="edit-photo-custom-series">New series name</label><input id="edit-photo-custom-series" type="text" maxlength="50" placeholder="Enter series title" disabled></div><p id="edit-camera-current" class="studio-form-note"></p><label for="edit-camera-original">Import camera settings (optional)</label><input id="edit-camera-original" type="file" accept="image/jpeg,image/png,image/webp"><p class="studio-form-note">Choose the matching original to import ISO, shutter speed and aperture without replacing the displayed photo.</p><p id="edit-photo-notice" class="studio-form-note"></p><div class="studio-editor-actions"><button class="studio-pill studio-outline mono-ui" type="button" id="edit-photo-cancel">Cancel</button><button class="studio-pill studio-accent mono-ui" type="submit">Save details <span class="yui-accent-arrow" aria-hidden="true">↗</span></button></div></form></div></dialog>
 <p id="message" class="studio-toast" role="status" aria-live="polite"></p>
-<footer class="studio-footer yui-footer"><small>© 2026 okkyuii. All rights reserved.</small><div class="studio-footer-links yui-footer-links"><a href="/index.html">Cosplay</a><a href="/concerts.html">Concerts</a></div></footer>
+<footer class="studio-footer yui-footer"><small class="footer-copyright">© 2026 okkyuii. All rights reserved.</small><nav class="yui-footer-links" aria-label="Footer links"><a href="https://www.instagram.com/okkyuii/" target="_blank" rel="noopener noreferrer">Instagram</a></nav></footer>
   <div id="customize-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
   <aside id="customize-drawer" role="dialog" aria-label="Customize appearance" aria-modal="true" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong">
     <div class="space-y-6">
@@ -115,7 +117,7 @@
   </aside>
 
 
-<script defer src="/toast-sound.js?v=111"></script>
+<script defer src="/toast-sound.js?v=26"></script>
 <script defer src="/theme-swipe.js?v=40"></script>
 <dialog id="studio-photo-viewer" aria-label="Studio photo viewer">
  <div class="studio-viewer-top"><span id="studio-viewer-count" aria-live="polite"></span><button id="studio-viewer-close" type="button" class="yui-viewer-control" aria-label="Close photo" autofocus><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -123,5 +125,50 @@
  <div class="studio-viewer-bottom"><button id="studio-viewer-prev" type="button" class="yui-viewer-control" aria-label="Previous photo"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5.5 7.5 12l6.5 6.5"/></svg></button><div class="studio-viewer-caption" aria-live="polite"><h2 id="studio-viewer-title"></h2><p id="studio-viewer-description"></p></div><button id="studio-viewer-next" type="button" class="yui-viewer-control" aria-label="Next photo"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5 16.5 12 10 18.5"/></svg></button></div>
 </dialog>
 <script defer src="/studio-hero-rotation.js?v=79"></script>
-</body></html>
+<nav data-glass-skip id="floating-dock" aria-label="Page navigation" data-current-page="studio">
+    <div id="dock-tooltip" class="dock-tooltip mono-ui" role="status" aria-live="polite">
+      <span id="dock-tooltip-label" class="text-swap">Studio</span>
+      <span class="opacity-45">·</span>
+      <span id="dock-tooltip-count" class="tabular-nums">PAGES</span>
+      <span class="opacity-45">·</span>
+      <span class="opacity-70">TAP</span>
+    </div>
 
+    <div id="dock-shell" class="dock-shell">
+      <div id="dock-pill" class="dock-pill dock-glass">
+        <div id="dock-real-glass" data-glass-host data-glass-skip aria-hidden="true"></div>
+        <!-- Specular liquid glass shimmer overlay -->
+        <span id="dock-shimmer" class="dock-shimmer" aria-hidden="true"></span>
+
+        <!-- Scroll progress rim ring when collapsed -->
+        <svg id="dock-progress-svg" class="dock-progress-svg" viewBox="0 0 56 56" aria-hidden="true">
+          <circle class="dock-progress-track" cx="28" cy="28" r="26" />
+          <circle id="dock-progress-ring" class="dock-progress-ring" cx="28" cy="28" r="26" />
+        </svg>
+
+        <!-- Expanded 4-Tab Bar -->
+        <div id="dock-items" class="dock-items"><span id="dock-indicator" aria-hidden="true"></span><a id="dock-top" class="dock-item" href="/index.html" aria-label="Cosplay" aria-current="false" data-tab-name="Cosplay" data-tab-key="cosplay" data-dock-page="cosplay"><span class="dock-icon-swap" aria-hidden="true">
+              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17.5l4.8-4.8a1.5 1.5 0 0 1 2.1 0L14 16l2.4-2.4a1.5 1.5 0 0 1 2.1 0L21 16"/></svg>
+              <svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm2 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10.8 8.3l-3.4-3.4a1.4 1.4 0 0 0-2 0l-2.3 2.3-2-2a1.4 1.4 0 0 0-2 0L4.2 17a3.2 3.2 0 0 0 2.8 2h10a3.2 3.2 0 0 0 2.8-2.7z"/></svg>
+            </span><span class="dock-page-label" aria-hidden="true">Cosplay</span></a><a id="dock-gallery" class="dock-item" href="/concerts.html" aria-label="Concerts" aria-current="false" data-tab-name="Concerts" data-tab-key="concerts" data-dock-page="concerts"><span class="dock-icon-swap" aria-hidden="true"><svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11v2m4-5v8m4-12v16m4-12v8m4-5v2"/></svg><svg class="icon-solid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 11v2m4-5v8m4-12v16m4-12v8m4-5v2"/></svg></span><span class="dock-page-label" aria-hidden="true">Concerts</span></a><a id="dock-studio" class="dock-item" href="/admin.html" aria-label="Studio" aria-current="true" data-tab-name="Studio" data-tab-key="studio" data-dock-page="studio"><span class="dock-icon-swap" aria-hidden="true"><svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><span class="dock-page-label" aria-hidden="true">Studio</span></a></div>
+
+        <!-- Collapsed Circular Orb Showing Active Section Icon -->
+        <button id="dock-orb" type="button" class="dock-orb" aria-label="Expand navigation" aria-expanded="true" tabindex="-1">
+          <span id="dock-orb-icon" class="dock-orb-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Gooey Stretch Bridge -->
+      <span class="dock-goo-bridge" aria-hidden="true"></span>
+
+      <!-- Accent BOOK Circle -->
+      <a href="/index.html?book=general#footer-cta" id="dock-book" class="dock-book von-restorff-pill mono-ui" aria-label="Book a shoot">BOOK</a>
+      
+    </div>
+  </nav>
+<script defer src="/studio-page-dock.js?v=129"></script>
+<script defer src="/studio-top-nav.js?v=129"></script>
+<script defer src="/studio-copy-reveal.js?v=129"></script>
+<script defer src="/liquid-glass-dock.js?v=129"></script>
+<script defer src="/dock-page-swipe.js?v=129"></script>
+</body></html>

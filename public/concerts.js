@@ -41,7 +41,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
  const haptic=document.getElementById('opt-haptic-toggle');haptic.checked=read(HAPTIC)!==false;
  haptic.addEventListener('change',()=>write(HAPTIC,haptic.checked));
  document.getElementById('haptic-support').textContent=typeof navigator.vibrate==='function'?'A light pulse on supported touch controls.':'Your browser may only support native switch feedback.';
- document.addEventListener('click',e=>{if(!haptic.checked||typeof navigator.vibrate!=='function'||!e.isTrusted||e.detail===0)return;if(e.pointerType&&!['touch','pen'].includes(e.pointerType))return;if(!e.pointerType&&!matchMedia('(pointer:coarse)').matches)return;const control=e.target.closest?.('#floating-dock button,#btn-open-customize,#btn-close-customize,[data-concert-photo],#concert-viewer-close,#concert-viewer-prev,#concert-viewer-next,#concert-request');if(!control||control.disabled||control.getAttribute('aria-hidden')==='true')return;try{navigator.vibrate(12)}catch{}},{capture:true,passive:true});
+ document.addEventListener('click',e=>{if(!haptic.checked||typeof navigator.vibrate!=='function'||!e.isTrusted||e.detail===0)return;if(e.pointerType&&!['touch','pen'].includes(e.pointerType))return;if(!e.pointerType&&!matchMedia('(pointer:coarse)').matches)return;const control=e.target.closest?.('#floating-dock button,#floating-dock a,#btn-open-customize,#btn-close-customize,[data-concert-photo],#concert-viewer-close,#concert-viewer-prev,#concert-viewer-next,#concert-request');if(!control||control.disabled||control.getAttribute('aria-hidden')==='true')return;try{navigator.vibrate(12)}catch{}},{capture:true,passive:true});
  const opener=document.getElementById('btn-open-customize'),drawer=document.getElementById('customize-drawer'),backdrop=document.getElementById('customize-backdrop'),close=document.getElementById('btn-close-customize');
  function openDrawer(){
   document.documentElement.classList.add('customize-open');opener.setAttribute('aria-expanded','true');
@@ -63,7 +63,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
     const dockOrb = document.getElementById('dock-orb');
     const dockOrbIcon = document.getElementById('dock-orb-icon');
     const dockTooltipLabel = document.getElementById('dock-tooltip-label');
-    const dockLinks = dockEl ? [...dockEl.querySelectorAll('[data-section]')] : [];
+    const dockLinks = dockEl ? [...dockEl.querySelectorAll('[data-dock-page]')] : [];
 
     const DOCK_SOLID_ICONS = {
       home: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4a1 1 0 0 1 .64.23l8.6 7.1a1 1 0 0 1 .36.77V20a1.6 1.6 0 0 1-1.6 1.6h-5.1a.6.6 0 0 1-.6-.6v-5.6a2.3 2.3 0 0 0-4.6 0V21a.6.6 0 0 1-.6.6H4A1.6 1.6 0 0 1 2.4 20v-9.5a1 1 0 0 1 .36-.77l8.6-7.1A1 1 0 0 1 12 2.4z"/></svg>',
@@ -94,6 +94,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
     }
 
     function syncDockIndicator() {
+      if(window.yuiDockSwitching)return;
       if (!dockMark || !dockLinks.length || dockCollapsed) return;
       const active = dockLinks.find(b => b.getAttribute('aria-current') === 'true') || dockLinks[0];
       if (!active || active.offsetWidth <= 0) return;
@@ -124,8 +125,12 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
       const target=dockCollapsed?dockOrb:dockPill,r=target.getBoundingClientRect();
       if(!r.width||!r.height)return;
       const x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)),y=Math.max(1,Math.min(innerHeight-1,r.top+r.height/2));
-      const under=document.elementsFromPoint(x,y).find(el=>!dockEl.contains(el)&&!el.closest('#custom-cursor,#toast,#preloader'));
-      const onDarkSurface=under?.closest('.stage-placeholder,.photo-slot');
+      // Concert photographs use concert-photo/cover, not Cosplay's photo-slot classes.
+      // Sample both the middle and top of the glass to retain legibility at a photo edge.
+      const photoSurface='.concert-photo,.concert-cover,.stage-placeholder,.photo-slot';
+      const overPhoto=(px,py)=>document.elementsFromPoint(px,py).some(el=>!dockEl.contains(el)&&!el.closest('#custom-cursor,#toast,#preloader')&&el.closest(photoSurface));
+      const upperY=Math.max(1,Math.min(innerHeight-1,r.top+r.height*.22));
+      const onDarkSurface=overPhoto(x,y)||overPhoto(x,upperY);
       const tone=document.body.dataset.theme==='dark'||onDarkSurface?'dark':'light';
       if(dockEl.dataset.dockTone!==tone)dockEl.dataset.dockTone=tone;
     }
@@ -154,6 +159,8 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
 
     function updateDock(rawY, forceIndicator) {
       if (!dockEl || !dockLinks.length) return;
+      if(window.yuiDockSwitching){dockScrollAnchor=rawY||0;return;}
+      if(performance.now()<(window.yuiDockArrivalUntil||0))dockNavigationUntil=Math.max(dockNavigationUntil,window.yuiDockArrivalUntil);
 
       // Update live scroll-progress rim ring around collapsed orb
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -189,20 +196,9 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
         }
       }
 
-      // Determine active section based on viewport position
-      let active = dockLinks[0];
-      let bestTop = -Infinity;
-      const probeY = window.innerHeight * 0.42;
-      dockLinks.forEach(btn => {
-        const sec = document.querySelector(btn.dataset.section);
-        if (!sec) return;
-        const top = sec.getBoundingClientRect().top;
-        if (top <= probeY && top > bestTop) {
-          bestTop = top;
-          active = btn;
-        }
-      });
-
+      // Page selection is stable while browsing; Vault is a separate explicit destination.
+      const selectedKey = 'concerts';
+      const active = dockLinks.find(b=>b.dataset.dockPage===selectedKey)||dockLinks[0];
       const nextKey = active.dataset.tabKey || 'home';
       const tabChanged = nextKey !== dockActiveKey;
 
@@ -211,13 +207,13 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
       if (tabChanged) {
         dockActiveKey = nextKey;
         if (dockTooltipLabel) swapTextLabel(dockTooltipLabel, active.dataset.tabName || 'Home');
-        if (dockOrbIcon && DOCK_SOLID_ICONS[nextKey]) {
+        if (dockOrbIcon && active.querySelector(".icon-solid")) {
           if (state.calmMotion || !dockOrbIcon.innerHTML) {
-            dockOrbIcon.innerHTML = DOCK_SOLID_ICONS[nextKey];
+            dockOrbIcon.innerHTML = active.querySelector(".icon-solid").outerHTML.replace('class="icon-solid"','');
           } else {
             dockOrbIcon.classList.add('is-swapping');
             setTimeout(() => {
-              dockOrbIcon.innerHTML = DOCK_SOLID_ICONS[nextKey];
+              dockOrbIcon.innerHTML = active.querySelector(".icon-solid").outerHTML.replace('class="icon-solid"','');
               dockOrbIcon.classList.remove('is-swapping');
             }, 140);
           }
@@ -435,13 +431,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
  let scrollFrame=0;
  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateDock(scrollY,false);refreshConcertText();})},{passive:true});
  window.addEventListener('resize',()=>{updateDock(scrollY,true);refreshConcertText();},{passive:true});
- dockLinks.forEach(btn=>btn.addEventListener('click',()=>{
-   const target=document.querySelector(btn.dataset.section);if(!target)return;
-   dockManualOpen=true;dockNavigationUntil=performance.now()+1200;
-   target.scrollIntoView({behavior:state.calmMotion?'instant':'smooth',block:'start'});
- }));
- document.getElementById('dock-lab').addEventListener('click',()=>location.assign('/index.html#client-access'));
- document.getElementById('dock-picker').addEventListener('click',()=>location.assign('/index.html'));
+ 
  document.getElementById('dock-book').addEventListener('click',()=>location.assign(document.getElementById('concert-request').href));
  ['wheel','touchstart'].forEach(name=>window.addEventListener(name,e=>{if(dockEl.contains(e.target)||drawer.contains(e.target))return;dockManualOpen=false;dockNavigationUntil=0;},{passive:true}));
  setDockTabIndex(false);updateDock(scrollY,true);
@@ -458,6 +448,5 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
  }
  window.addEventListener('pageshow',event=>{if(event.persisted)syncSavedAppearance();});
  window.addEventListener('storage',e=>{if([THEME,ACCENT,MOTION,HAPTIC,'yuihhh_auto_accent_v1','yuihhh_custom_cursor_v1'].includes(e.key))syncSavedAppearance();});
- document.body.classList.add('app-ready');
+ document.body.classList.add('app-ready');window.yuiIntroSession?.mark();
 })();
-

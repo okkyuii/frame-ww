@@ -1222,16 +1222,13 @@ const DEFAULT_SHOOTS = [];
       applyPhotoWithFallback(bcImg, bcCanvas, state.customBC[cur.id] || cur.photo || '', { pos: cur.photoPos || '50% 26%' });
 
       const pickerEl = document.getElementById('dock-picker');
-      if (pickerEl) pickerEl.setAttribute('aria-label', `Shoots (${cur.title})`);
+      if (pickerEl) pickerEl.setAttribute('aria-label', `Shoot Archive (${cur.title})`);
       const avatarRing = document.getElementById('dock-avatar-ring');
       if (avatarRing) {
         avatarRing.style.background = `radial-gradient(circle at 30% 25%, ${cur.accent}, #161816 78%)`;
       }
       const tooltipCount = document.getElementById('dock-tooltip-count');
-      if (tooltipCount) {
-        tooltipCount.textContent = `${idxStr}/${totalStr}`;
-        triggerPopIn(tooltipCount);
-      }
+      if (tooltipCount) tooltipCount.textContent = 'PAGES';
 
       applyScrollScrubWords(document.getElementById('context-lore'), cur.lore);
       document.getElementById('exif-iso').textContent = cur.iso||'—';
@@ -1389,7 +1386,7 @@ const DEFAULT_SHOOTS = [];
     const dockOrb = document.getElementById('dock-orb');
     const dockOrbIcon = document.getElementById('dock-orb-icon');
     const dockTooltipLabel = document.getElementById('dock-tooltip-label');
-    const dockLinks = dockEl ? [...dockEl.querySelectorAll('[data-section]')] : [];
+    const dockLinks = dockEl ? [...dockEl.querySelectorAll('[data-dock-page]')] : [];
 
     const DOCK_SOLID_ICONS = {
       home: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4a1 1 0 0 1 .64.23l8.6 7.1a1 1 0 0 1 .36.77V20a1.6 1.6 0 0 1-1.6 1.6h-5.1a.6.6 0 0 1-.6-.6v-5.6a2.3 2.3 0 0 0-4.6 0V21a.6.6 0 0 1-.6.6H4A1.6 1.6 0 0 1 2.4 20v-9.5a1 1 0 0 1 .36-.77l8.6-7.1A1 1 0 0 1 12 2.4z"/></svg>',
@@ -1420,6 +1417,7 @@ const DEFAULT_SHOOTS = [];
     }
 
     function syncDockIndicator() {
+      if(window.yuiDockSwitching)return;
       if (!dockMark || !dockLinks.length || dockCollapsed) return;
       const active = dockLinks.find(b => b.getAttribute('aria-current') === 'true') || dockLinks[0];
       if (!active || active.offsetWidth <= 0) return;
@@ -1480,6 +1478,8 @@ const DEFAULT_SHOOTS = [];
 
     function updateDock(rawY, forceIndicator) {
       if (!dockEl || !dockLinks.length) return;
+      if(window.yuiDockSwitching){dockScrollAnchor=rawY||0;return;}
+      if(performance.now()<(window.yuiDockArrivalUntil||0))dockNavigationUntil=Math.max(dockNavigationUntil,window.yuiDockArrivalUntil);
 
       // Update live scroll-progress rim ring around collapsed orb
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -1515,20 +1515,9 @@ const DEFAULT_SHOOTS = [];
         }
       }
 
-      // Determine active section based on viewport position
-      let active = dockLinks[0];
-      let bestTop = -Infinity;
-      const probeY = window.innerHeight * 0.42;
-      dockLinks.forEach(btn => {
-        const sec = document.querySelector(btn.dataset.section);
-        if (!sec) return;
-        const top = sec.getBoundingClientRect().top;
-        if (top <= probeY && top > bestTop) {
-          bestTop = top;
-          active = btn;
-        }
-      });
-
+      // Page selection is stable while browsing; Vault is a separate explicit destination.
+      const selectedKey = 'cosplay';
+      const active = dockLinks.find(b=>b.dataset.dockPage===selectedKey)||dockLinks[0];
       const nextKey = active.dataset.tabKey || 'home';
       const tabChanged = nextKey !== dockActiveKey;
 
@@ -1537,13 +1526,13 @@ const DEFAULT_SHOOTS = [];
       if (tabChanged) {
         dockActiveKey = nextKey;
         if (dockTooltipLabel) swapTextLabel(dockTooltipLabel, active.dataset.tabName || 'Home');
-        if (dockOrbIcon && DOCK_SOLID_ICONS[nextKey]) {
+        if (dockOrbIcon && active.querySelector(".icon-solid")) {
           if (state.calmMotion || !dockOrbIcon.innerHTML) {
-            dockOrbIcon.innerHTML = DOCK_SOLID_ICONS[nextKey];
+            dockOrbIcon.innerHTML = active.querySelector(".icon-solid").outerHTML.replace('class="icon-solid"','');
           } else {
             dockOrbIcon.classList.add('is-swapping');
             setTimeout(() => {
-              dockOrbIcon.innerHTML = DOCK_SOLID_ICONS[nextKey];
+              dockOrbIcon.innerHTML = active.querySelector(".icon-solid").outerHTML.replace('class="icon-solid"','');
               dockOrbIcon.classList.remove('is-swapping');
             }, 140);
           }
@@ -1665,15 +1654,8 @@ const DEFAULT_SHOOTS = [];
       });
     });
 
-    dockLinks.forEach(btn=>btn.addEventListener('click',()=>{
-      const target=document.querySelector(btn.dataset.section);if(!target)return;
-      primeDesktopSection(target);
-      dockNavigationUntil=performance.now()+1200;dockManualOpen=true;dockScrollAnchor=window.scrollY||0;
-      const header=document.getElementById('site-header');
-      const top=btn.dataset.tabKey==='home'?0:Math.max(0,target.getBoundingClientRect().top+window.scrollY-(header?.getBoundingClientRect().height||72)-8);
-      const reduced=state.calmMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({top,behavior:reduced?'instant':'smooth'});
-    }));
+    
+    window.addEventListener('hashchange',()=>updateDock(window.scrollY,true));
     // Manual scroll supersedes any temporary protection during a button-driven jump.
     ['wheel','touchstart'].forEach(name=>window.addEventListener(name,e=>{if(dockEl?.contains(e.target)||menuEl?.contains(e.target))return;dockManualOpen=false;if(performance.now()<dockNavigationUntil)window.scrollTo({top:window.scrollY,behavior:'instant'});dockNavigationUntil=0;},{passive:true}));
     document.getElementById('btn-wordmark').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
@@ -1965,7 +1947,7 @@ const DEFAULT_SHOOTS = [];
     let menuOpener=null;
     const openMenu = (event) => {
       if(menuEl.classList.contains('is-open'))return;
-      if(event?.currentTarget?.id==='dock-picker'){dockManualOpen=true;dockNavigationUntil=performance.now()+500;}
+      if(event?.currentTarget?.id==='dock-picker'){dockNavigationUntil=performance.now()+500;}
       menuOpener=event?.currentTarget||document.activeElement;
       menuEl.inert=false;
       menuEl.setAttribute('aria-hidden','false');
@@ -2231,7 +2213,7 @@ const DEFAULT_SHOOTS = [];
       if(!hapticEnabled||!hapticSupported||!event.isTrusted||event.detail===0)return;
       if(event.pointerType && event.pointerType!=='touch' && event.pointerType!=='pen')return;
       if(!event.pointerType && !matchMedia('(pointer:coarse)').matches)return;
-      const control=event.target.closest?.('#floating-dock button,#bc-next,#bc-prev,#flip-like-btn,#lb-next,#lb-prev,#lb-close,#btn-open-customize,#btn-close-customize,#footer-book,#hero-title-language,#gallery-grid .gallery-card,.shoot-menu-row,#book-packages button,.faq-item summary,#faq-toggle-all,#bc-exit-fullscreen');
+      const control=event.target.closest?.('#floating-dock button,#floating-dock a,#bc-next,#bc-prev,#flip-like-btn,#lb-next,#lb-prev,#lb-close,#btn-open-customize,#btn-close-customize,#footer-book,#hero-title-language,#gallery-grid .gallery-card,.shoot-menu-row,#book-packages button,.faq-item summary,#faq-toggle-all,#bc-exit-fullscreen');
       if(!control||control.disabled||control.getAttribute('aria-hidden')==='true')return;
       try{navigator.vibrate(12)}catch{}
     },{capture:true,passive:true});
@@ -2544,6 +2526,7 @@ const DEFAULT_SHOOTS = [];
        Always dismisses the preloader even if a browser blocks storage or canvas
        ========================================================================= */
     const preloaderEl = document.getElementById('preloader');
+    const skipIntro=window.yuiIntroSession?.seen===true;
     // Match saved Appearance from the first loading frame, before portfolio hydration.
     const loadingMode=safeReadStorage(THEME_MODE_KEY);
     const initialThemeMode=['light','auto','dark','cream','sage'].includes(loadingMode)?loadingMode:'auto';document.body.dataset.theme=initialThemeMode==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'sage'):initialThemeMode==='light'?'paper':initialThemeMode;
@@ -2559,7 +2542,7 @@ const DEFAULT_SHOOTS = [];
     if(!Number.isInteger(last)||last< -1||last>=loaderLines.length)last=-1;
     const lineIndex=(last+1)%loaderLines.length;
     const loaderStatus=document.getElementById('preloader-status');if(loaderStatus)loaderStatus.textContent=loaderLines[lineIndex];
-    safeWriteStorage(loaderLineKey,lineIndex);
+    if(!skipIntro)safeWriteStorage(loaderLineKey,lineIndex);
     // One continuous frame-driven transform; no CSS-animation handoff or forced layout.
     const loaderProgress=preloaderEl?.querySelector('.preloader-track>span');
     let preloaderClosing=false,preloaderRequested=false,loaderFrame=0,loaderValue=.08;
@@ -2576,12 +2559,15 @@ const DEFAULT_SHOOTS = [];
       paintLoader(.08+.78*(1-Math.pow(1-t,2.4)));
       if(t<1)loaderFrame=requestAnimationFrame(initialLoaderTick);
     }
-    if(loaderProgress&&!loaderReduced())loaderFrame=requestAnimationFrame(initialLoaderTick);
+    if(loaderProgress&&!skipIntro&&!loaderReduced())loaderFrame=requestAnimationFrame(initialLoaderTick);
     function revealLoadedPage(){
       document.body.classList.add('app-ready');
       preloaderEl.classList.add('done');
+      window.yuiIntroSession?.mark();
       // An explicit same-site concert booking link opens the form, never submits it.
-      if(new URLSearchParams(location.search).get('book')==='concert'){
+      const bookingMode=new URLSearchParams(location.search).get('book');
+      if(bookingMode==='general')openBook({currentTarget:document.getElementById('footer-book')});
+      if(bookingMode==='concert'){
         document.querySelector('#book-packages [data-pkg="CONCERT COVERAGE"]')?.click();
         openBook({currentTarget:document.getElementById('footer-book')});
       }
@@ -2589,7 +2575,7 @@ const DEFAULT_SHOOTS = [];
     function finishPreloader() {
       if(!preloaderEl||preloaderRequested)return;
       preloaderRequested=true;
-      if(loaderReduced()||document.hidden){preloaderClosing=true;cancelAnimationFrame(loaderFrame);paintLoader(1);revealLoadedPage();return;}
+      if(skipIntro||loaderReduced()||document.hidden){preloaderClosing=true;cancelAnimationFrame(loaderFrame);paintLoader(1);revealLoadedPage();return;}
       // Continue the same rising value until the minimum dwell has elapsed.
       const dwell=Math.max(0,1450-performance.now());
       setTimeout(()=>{
@@ -2793,4 +2779,3 @@ else hydrateAndBoot();
     window.addEventListener('pageshow',event=>{document.body.classList.remove('concert-departure');if(event.persisted)syncSavedAppearance();});
 
     window.addEventListener('storage',event=>{if([THEME_MODE_KEY,'yuihhh_accent_v1','yuihhh_calm_motion_v1',HAPTIC_KEY,'yuihhh_custom_cursor_v1'].includes(event.key))syncSavedAppearance();});
-

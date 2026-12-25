@@ -2748,7 +2748,7 @@ html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:h
    Classic remains available through the existing URL comparison. */
 #floating-dock:not([data-glass-look="classic"]){
  --dock-lens:linear-gradient(164deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 32%,rgba(255,255,255,.01) 68%,rgba(255,255,255,.12)),rgba(19,24,26,.10);
- --dock-clear-filter:blur(2.25px) saturate(1.28) brightness(1.06);
+ --dock-clear-filter:blur(1.1px) saturate(1.28) brightness(1.06);
 }
 #floating-dock:not([data-glass-look="classic"]) .dock-glass,
 #floating-dock:not([data-glass-look="classic"]):is(.is-morphing,.is-collapsed,.is-scrolling) .dock-glass{
@@ -3789,3 +3789,103 @@ body[data-theme="dark"] #sileo-toast-root,body[data-theme="dark"] #concert-toast
 .calm-motion #faq-section .faq-concert-item{transition:none!important;translate:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){#faq-section .faq-concert-item{transition:none!important;translate:none!important;animation:none!important}}
 
+/* V112 page navigation */
+#floating-dock[data-current-page] .dock-item{flex-direction:column;gap:3px;text-decoration:none;line-height:1}
+#floating-dock[data-current-page] .dock-page-label{font:600 9px/1.05 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;white-space:nowrap;letter-spacing:-.025em}
+#floating-dock[data-current-page] .dock-icon-swap,#floating-dock[data-current-page] .dock-icon-swap svg{width:20px;height:20px}
+#floating-dock[data-current-page] .dock-item:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.shoot-archive-shortcut{color:var(--ink);background:var(--bg-surface);border:1px solid var(--ink-faint);font:600 11px/1.1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;padding:9px 13px;border-radius:999px;min-height:38px;white-space:nowrap;cursor:pointer;backdrop-filter:blur(8px)}
+.shoot-archive-shortcut:hover,.shoot-archive-shortcut:focus-visible{background:var(--bg-canvas);outline:1px solid var(--ink)}
+
+
+.studio-shell .studio-footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+.studio-shell .studio-toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.studio-shell:has(dialog[open]) #floating-dock,.studio-shell:has(#customize-drawer:not([inert])) #floating-dock{visibility:hidden;pointer-events:none}
+#floating-dock[data-current-page]{--dock-tab-width:68px;--dock-open-width:calc(3 * var(--dock-tab-width) + 2 * var(--dock-padding) + 2px)}
+#floating-dock[data-current-page] .dock-items{width:calc(3 * var(--dock-tab-width))}
+#floating-dock[data-current-page] #dock-book{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:600px){#floating-dock[data-current-page]{--dock-tab-width:clamp(58px,calc(24vw - 12px),64px)}}
+
+
+@media(max-width:600px){.shoot-archive-shortcut{min-height:32px;font-size:10px;padding:6px 10px}}
+/* Preserve vertical scroll; horizontal dock gestures switch page tabs only. */
+#floating-dock[data-current-page] .dock-items,#floating-dock[data-current-page] .dock-item{touch-action:pan-y}
+
+/* Display the decorative intro only once per browser-tab session; nothing blocks page navigation. */
+html.yui-intro-seen #preloader{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Direct iOS touch handling on the full navigation pill, including its collapsed orb. */
+#floating-dock[data-current-page] #dock-pill,#floating-dock[data-current-page] #dock-orb{touch-action:pan-y}
+
+/* V117: native same-origin page transitions, with a lightweight fallback on older browsers. */
+@view-transition{navigation:auto}
+#floating-dock[data-current-page]{view-transition-name:yui-page-dock}
+::view-transition-group(root),::view-transition-group(yui-page-dock){animation-duration:300ms;animation-timing-function:cubic-bezier(.22,.72,.25,1)}
+::view-transition-old(root){animation: yui-page-out 180ms ease both}
+::view-transition-new(root){animation: yui-page-in 300ms cubic-bezier(.22,.72,.25,1) both}
+::view-transition-old(yui-page-dock),::view-transition-new(yui-page-dock){animation-duration:220ms}
+@keyframes yui-page-out{to{opacity:0;transform:translateY(-3px)}}
+@keyframes yui-page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+html.yui-page-leaving body > main,html.yui-page-leaving body > #site-header{animation:yui-page-out 165ms ease both}
+html.yui-page-entering body > main,html.yui-page-entering body > #site-header{animation:yui-page-in 300ms cubic-bezier(.22,.72,.25,1) both}
+html.yui-page-calm::view-transition-group(*),html.yui-page-calm::view-transition-old(*),html.yui-page-calm::view-transition-new(*){animation-duration:.01ms!important}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.01ms!important}html.yui-page-leaving body > main,html.yui-page-entering body > main{animation:none!important}}
+
+/* V118: the selection stays inside the dock throughout the liquid-glass morph.
+   Clip the controls, never the refracting glass surface or its rim. */
+#floating-dock[data-current-page] #dock-items{border-radius:999px;overflow:hidden;clip-path:inset(0 round 999px)}
+#floating-dock[data-current-page="cosplay"] #dock-indicator{transform:translate3d(0,0,0)}
+#floating-dock[data-current-page="concerts"] #dock-indicator{transform:translate3d(var(--dock-tab-width),0,0)}
+#floating-dock[data-current-page="studio"] #dock-indicator{transform:translate3d(calc(2 * var(--dock-tab-width)),0,0)}
+#floating-dock[data-current-page]:is(.is-collapsed,.is-morphing) #dock-indicator{opacity:0!important;transition:opacity 100ms ease}
+#floating-dock[data-current-page] #dock-indicator{max-width:var(--dock-tab-width)}
+#floating-dock[data-current-page]:not(.is-morphing):not(.is-collapsed) #dock-indicator{transition:opacity 180ms ease,width 200ms ease,transform 250ms cubic-bezier(.22,.72,.25,1)}
+/* The new page's dock is aligned immediately; only its foreground crossfades. */
+::view-transition-group(yui-page-dock){animation-duration:200ms}
+::view-transition-old(yui-page-dock){animation: yui-dock-old 150ms ease both}
+::view-transition-new(yui-page-dock){animation: yui-dock-new 200ms ease both}
+@keyframes yui-dock-old{to{opacity:0}}
+@keyframes yui-dock-new{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#floating-dock #dock-indicator{transition:none!important}::view-transition-old(yui-page-dock),::view-transition-new(yui-page-dock){animation:none!important}}
+
+/* Keep a stable center anchor while the portrait dock expands/collapses. */
+@media(max-width:600px){
+ #floating-dock[data-current-page]{left:50%;transform:translate3d(calc(var(--dock-total-width) / -2),0,0)}
+ #floating-dock[data-current-page].is-collapsed{left:50%;transform:translate3d(calc(var(--dock-height) / -2),0,0)}
+ #floating-dock[data-current-page]:not(.is-collapsed) #dock-pill{pointer-events:auto;touch-action:pan-y}
+}
+
+/* V121: dock selection animates independently; the page fades without a shifting snapshot. */
+@view-transition{navigation:none}
+#floating-dock[data-current-page]{view-transition-name:none;left:50%;transform:translate3d(-50%,0,0)}
+#floating-dock[data-current-page].is-collapsed{left:0;transform:translate3d(max(16px,env(safe-area-inset-left,0px)),0,0)}
+#floating-dock[data-current-page],#floating-dock[data-current-page].is-collapsed{transition:left var(--dock-motion),transform var(--dock-motion),opacity 340ms ease,translate 340ms ease}
+#floating-dock[data-current-page]:not(.is-collapsed):not(.is-morphing) #dock-indicator{transition:transform 260ms cubic-bezier(.22,.72,.25,1),width 210ms ease,opacity 170ms ease}
+@media(max-width:600px){
+ #floating-dock[data-current-page].is-collapsed{left:50%;transform:translate3d(calc(var(--dock-height) / -2),0,0)}
+}
+@keyframes yui-content-out{to{opacity:0}}
+@keyframes yui-content-in{from{opacity:0}to{opacity:1}}
+html.yui-page-leaving body > main,html.yui-page-leaving body > #site-header,html.yui-page-leaving body > footer{animation:yui-content-out 230ms cubic-bezier(.35,0,.5,1) both}
+html.yui-page-entering body > main,html.yui-page-entering body > #site-header,html.yui-page-entering body > footer{animation:yui-content-in 340ms cubic-bezier(.22,.72,.25,1) both}
+html.yui-page-calm #floating-dock,html.yui-page-calm #dock-indicator{transition:none!important}
+@media(prefers-reduced-motion:reduce){#floating-dock,#dock-indicator{transition:none!important}html.yui-page-leaving body > main,html.yui-page-leaving body > #site-header,html.yui-page-leaving body > footer,html.yui-page-entering body > main,html.yui-page-entering body > #site-header,html.yui-page-entering body > footer{animation:none!important}}
+
+
+/* V124: one low-diffusion clear lens through expanded, scrolling and morphing
+   states. The WebGL overlay may pause for the morph, without a frosted fallback. */
+#floating-dock:not([data-glass-look="classic"]){
+ --dock-lens:linear-gradient(164deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 32%,rgba(255,255,255,.01) 68%,rgba(255,255,255,.12)),rgba(19,24,26,.08);
+ --dock-clear-filter:blur(1.1px) saturate(1.28) brightness(1.06)
+}
+#floating-dock:not([data-glass-look="classic"]) .dock-glass,
+#floating-dock:not([data-glass-look="classic"]):is(.is-morphing,.is-collapsed,.is-scrolling) .dock-glass{
+ background:var(--dock-lens);-webkit-backdrop-filter:var(--dock-clear-filter);backdrop-filter:var(--dock-clear-filter)
+}
+@media(max-width:600px){
+ #floating-dock:not([data-glass-look="classic"]) .dock-glass,
+ #floating-dock:not([data-glass-look="classic"]):is(.is-morphing,.is-collapsed,.is-scrolling) .dock-glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ #floating-dock:not([data-glass-look="classic"]) .dock-pill::before,
+ #floating-dock:not([data-glass-look="classic"]):is(.is-morphing,.is-collapsed,.is-scrolling) .dock-pill::before{
+  background:var(--dock-lens);-webkit-backdrop-filter:var(--dock-clear-filter);backdrop-filter:var(--dock-clear-filter)
+ }
+}

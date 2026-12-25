@@ -7,9 +7,8 @@
     'bc-active':['VIEW THE FRAMES','↗'],'bc-drag-badge':['NEXT SHOOT','↓'],
     'bc-book-edge':['BOOK HERE','↗'],'footer-book':['BOOK HERE','↗'],
     'dock-book':['BOOK HERE','↗'],'concert-request':['BOOK HERE','↗'],
-    'dock-top':['BACK TO TOP','↑'],'btn-wordmark':['BACK TO TOP','↑'],
-    'dock-gallery':['EXPLORE THE GALLERY','↗'],'dock-lab':['CLIENT VAULT','↗'],
-    'dock-picker':['BROWSE SHOOTS','↗'],'dock-orb':['OPEN THE DOCK','↗'],
+    'btn-wordmark':['BACK TO TOP','↑'],
+    'dock-top':['COSPLAY','↗'],'dock-gallery':['CONCERTS','↗'],'dock-studio':['STUDIO','↗'],'dock-picker':['SHOOT ARCHIVE','↗'],'dock-orb':['OPEN THE DOCK','↗'],
     'btn-open-customize':['MAKE IT YOURS','↗'],'btn-close-customize':['CLOSE APPEARANCE','↙'],
     'btn-close-menu':['BACK TO THE GALLERY','↙'],'btn-close-book':['CLOSE BOOKING','↙'],
     'hero-title-language':['SWITCH LANGUAGE','↔'],'flip-like-btn':['SHOW SOME LOVE','↗'],
@@ -109,4 +108,3 @@
     nudgeActive=true;refresh();hideTimer=setTimeout(hide,4000);
   },{passive:true});
 })();
-
