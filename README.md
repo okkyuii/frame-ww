@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/favicon.png" width="76" alt="yui.hhh icon">
+<img src="public/icon-512.png" width="112" alt="yui.hhh full app icon">
 
 # yui.hhh
 ### Chasing the light.
