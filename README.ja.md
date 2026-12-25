@@ -10,21 +10,21 @@
 
 <em>いい光を見つけた。カメラは準備万端。さあ、撮りに行こう。</em>
 
-[![ポートフォリオ](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://yui-portfolio.yui-hhh.workers.dev/)
+[![ポートフォリオ](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://light.yui-hhh.workers.dev/)
 ![Release](https://img.shields.io/badge/release-V141-c9ab74?style=flat)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
 <p align="center">
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-bilingual.gif" width="780" alt="光を追いかけて — コスプレ作品を見る"></a>
+  <a href="https://light.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-bilingual.gif" width="780" alt="光を追いかけて — コスプレ作品を見る"></a>
 </p>
 
 <p align="center">
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-bilingual.gif" width="376" alt="音を、写真に。 — ライブ写真を見る"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-bilingual.gif" width="376" alt="あなたのスタジオ — オーナー専用の作業スペース"></a>
+  <a href="https://light.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-bilingual.gif" width="376" alt="音を、写真に。 — ライブ写真を見る"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://light.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-bilingual.gif" width="376" alt="あなたのスタジオ — オーナー専用の作業スペース"></a>
 </p>
 
-[コスプレ作品](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [ライブ写真](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
+[コスプレ作品](https://light.yui-hhh.workers.dev/) &nbsp; · &nbsp; [ライブ写真](https://light.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://light.yui-hhh.workers.dev/admin)
 
 </div>
 
@@ -49,9 +49,9 @@
 
 | ページ | 内容 |
 | :--- | :--- |
-| [**Cosplay** ↗](https://yui-portfolio.yui-hhh.workers.dev/) | 操作できるキャラクターカルーセル、画面サイズに対応した作品集、全画面鑑賞、撮影情報。 |
-| [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24枚のライブ写真、モバイル向けの段階的な表示演出、没入感のある全画面鑑賞。 |
-| [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | アーカイブ、クライアントの作品集、アップロード、お問い合わせを管理するオーナー専用スペース。 |
+| [**Cosplay** ↗](https://light.yui-hhh.workers.dev/) | 操作できるキャラクターカルーセル、画面サイズに対応した作品集、全画面鑑賞、撮影情報。 |
+| [**Concerts** ↗](https://light.yui-hhh.workers.dev/concerts) | 24枚のライブ写真、モバイル向けの段階的な表示演出、没入感のある全画面鑑賞。 |
+| [**Studio** ↗](https://light.yui-hhh.workers.dev/admin) | アーカイブ、クライアントの作品集、アップロード、お問い合わせを管理するオーナー専用スペース。 |
 
 <div align="center"><img src="branding/little-lion-energy-bilingual.gif" width="780" alt="小さな獅子の元気 — 深紅と金色の足跡が光を追いかける"></div>
 
@@ -168,6 +168,6 @@ npm run dev
 
 写真を再利用・再配布する際は、事前に許可を得てください。サードパーティのコンポーネントには、それぞれの権利とライセンスが適用されます。
 
-[yui.hhh を見る](https://yui-portfolio.yui-hhh.workers.dev/) · [ページトップへ](#yuihhh)
+[yui.hhh を見る](https://light.yui-hhh.workers.dev/) · [ページトップへ](#yuihhh)
 
 </div>
