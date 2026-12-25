@@ -155,7 +155,7 @@ Third-party credits are retained in their respective notices, including the bund
 
 <img src="branding/app-icon-rounded.png" width="48" alt="yui.hhh">
 
-**© 2026 Yamada Yui. All photographs and original branding reserved.**
+**© 2026 okkyuii. All photographs and original branding reserved.**
 
 Please ask for permission before reusing or redistributing the photographs. Third-party components retain their respective rights and licenses.
 
