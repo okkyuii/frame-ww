@@ -81,9 +81,10 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
     let dockMorphTimer = null;
     let dockShimmerAnimation = null;
     let dockNavigationUntil=0;
+    const desktopDockMorph=matchMedia('(min-width: 851px) and (hover:hover) and (pointer:fine)');
 
     function triggerDockShimmer() {
-      if (!dockShimmer || state.calmMotion || matchMedia('(max-width:600px)').matches) return;
+      if (!dockShimmer || state.calmMotion || matchMedia('(max-width:600px)').matches || (desktopDockMorph.matches&&dockEl.classList.contains('is-morphing'))) return;
       dockShimmerAnimation?.cancel();
       dockShimmerAnimation = dockShimmer.animate([
         {transform:'translate3d(-135%,0,0)',opacity:0},
@@ -94,7 +95,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
     }
 
     function syncDockIndicator() {
-      if(window.yuiDockSwitching)return;
+      if(window.yuiDockSwitching||(desktopDockMorph.matches&&dockEl.classList.contains('is-morphing')))return;
       if (!dockMark || !dockLinks.length || dockCollapsed) return;
       const active = dockLinks.find(b => b.getAttribute('aria-current') === 'true') || dockLinks[0];
       if (!active || active.offsetWidth <= 0) return;
@@ -120,7 +121,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
     // re-running hit testing on every scroll animation frame.
     let dockToneAt=0,dockToneTimer=0;
     function syncDockTone(force=false){
-      if(!dockEl||!dockPill||typeof document.elementsFromPoint!=='function')return;
+      if(!dockEl||!dockPill||typeof document.elementsFromPoint!=='function'||(desktopDockMorph.matches&&dockEl.classList.contains('is-morphing')))return;
       const now=performance.now();if(!force&&now-dockToneAt<95){clearTimeout(dockToneTimer);dockToneTimer=setTimeout(()=>syncDockTone(true),100);return;}clearTimeout(dockToneTimer);dockToneTimer=0;dockToneAt=now;
       const target=dockCollapsed?dockOrb:dockPill,r=target.getBoundingClientRect();
       if(!r.width||!r.height)return;
@@ -143,7 +144,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
       dockEl.classList.toggle('is-collapsed', collapsed);
       dockEl.classList.add('is-morphing');
       clearTimeout(dockMorphTimer);
-      dockMorphTimer = setTimeout(() => {dockEl.classList.remove('is-morphing');syncDockTone(true);}, collapsed ? 790 : 500);
+      dockMorphTimer = setTimeout(() => {dockEl.classList.remove('is-morphing');syncDockTone(true);if(desktopDockMorph.matches&&!collapsed){syncDockIndicator();triggerDockShimmer()}},desktopDockMorph.matches?(collapsed?580:505):(collapsed?790:500));
 
       const focused=document.activeElement;
       setDockTabIndex(collapsed);

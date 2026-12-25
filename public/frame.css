@@ -3889,3 +3889,17 @@ html.yui-page-calm #floating-dock,html.yui-page-calm #dock-indicator{transition:
   background:var(--dock-lens);-webkit-backdrop-filter:var(--dock-clear-filter);backdrop-filter:var(--dock-clear-filter)
  }
 }
+
+/* V130: desktop-only morph. Animate one compositor position instead of left
+   and transform together. Defer backdrop reads and optical sampling until
+   the capsule is settled; the low-tint clear rim remains visible meanwhile. */
+@media(min-width:851px) and (hover:hover) and (pointer:fine){
+ #floating-dock[data-current-page]{--dock-motion:460ms cubic-bezier(.22,.72,.25,1);left:0;transform:translate3d(calc((100vw - var(--dock-total-width))/2),0,0);transition:transform var(--dock-motion),opacity 340ms ease,translate 340ms ease}
+ #floating-dock[data-current-page].is-collapsed{--dock-motion:540ms cubic-bezier(.25,.7,.25,1);left:0;transform:translate3d(max(16px,env(safe-area-inset-left,0px)),0,0)}
+ #floating-dock[data-current-page] #dock-pill{transition:width var(--dock-motion),transform .2s ease}
+ #floating-dock[data-current-page].is-morphing .dock-glass{background:var(--dock-lens);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--dock-lens-shadow)}
+ #floating-dock[data-current-page].is-morphing #dock-real-glass{visibility:hidden;opacity:0}
+ #floating-dock[data-current-page] #dock-items,#floating-dock[data-current-page] #dock-book,#floating-dock[data-current-page] #dock-orb{will-change:transform,opacity}
+}
+@media(min-width:851px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){#floating-dock[data-current-page],#floating-dock[data-current-page] #dock-pill{transition:none!important}}
+@media(min-width:851px) and (hover:hover) and (pointer:fine){.calm-motion #floating-dock[data-current-page],.calm-motion #floating-dock[data-current-page] #dock-pill{transition:none!important}}
