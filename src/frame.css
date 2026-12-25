@@ -2665,3 +2665,121 @@ html.lightbox-open #floating-dock,html.lightbox-open #custom-cursor{visibility:h
 /* Readable native-style adaptive foreground, without darkening the glass. */
 #floating-dock[data-dock-tone="light"] .dock-item:not(#dock-picker),#floating-dock[data-dock-tone="light"] #dock-orb{color:#252b28;filter:drop-shadow(0 1px 0 #ffffff8c)}
 #floating-dock[data-dock-tone="light"] #dock-indicator{background:linear-gradient(155deg,#1b211a1f,#1b211a0c);box-shadow:inset 0 1px 0 #ffffff9c,inset 0 -1px 0 #272c241c}
+/* Photo-sized viewer: independent image slot and in-flow controls. */
+#lightbox-modal{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:clamp(8px,2vh,18px);
+  top:0;bottom:auto;width:100%;height:100vh;height:100dvh;height:var(--lb-viewport-height,100dvh);
+  max-height:var(--lb-viewport-height,100dvh);min-height:0;box-sizing:border-box;
+  padding:clamp(12px,2.4vw,28px);
+  padding-top:max(12px,env(safe-area-inset-top,0px));
+  padding-bottom:max(12px,env(safe-area-inset-bottom,0px));
+  padding-left:max(clamp(12px,2.4vw,28px),env(safe-area-inset-left,0px));
+  padding-right:max(clamp(12px,2.4vw,28px),env(safe-area-inset-right,0px));
+  background:radial-gradient(ellipse at 50% 45%,#1b201d 0%,#111411 60%,#0a0c0a 100%);
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  transition:opacity .25s ease,visibility .25s ease;
+}
+#lightbox-modal .lb-header,#lightbox-modal .lb-footer{
+  width:min(100%,1120px);min-width:0;flex:0 0 auto;align-self:center;display:flex;align-items:center;
+}
+#lightbox-modal .lb-header{justify-content:space-between;gap:12px}
+#lightbox-modal #lb-counter{font-size:12px;font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+#lightbox-modal #lb-close,#lightbox-modal #lb-prev,#lightbox-modal #lb-next{
+  box-sizing:border-box;border:1px solid #ffffff30;border-radius:999px;
+  background:#ffffff0b;color:#f5f5f2;min-width:44px;min-height:44px;
+  display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;transition:background .18s ease,border-color .18s ease;
+}
+#lightbox-modal #lb-close{display:flex;gap:9px;align-items:center;padding:0 16px;font:600 11px/1.2 var(--font-mono);letter-spacing:.045em}
+#lightbox-modal #lb-prev,#lightbox-modal #lb-next{font:500 21px/1 system-ui,sans-serif;width:44px;height:44px;flex:0 0 44px;pointer-events:auto}
+#lightbox-modal :is(#lb-close,#lb-prev,#lb-next):hover{background:#ffffff19;border-color:#ffffff63}
+#lightbox-modal :is(#lb-close,#lb-prev,#lb-next):focus-visible{outline:2px solid #f5f5f2;outline-offset:4px}
+#lightbox-modal #lb-stage{
+  position:relative;width:min(100%,1320px);align-self:center;flex:1 1 0%;min-height:0;min-width:0;
+  display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box;
+}
+#lightbox-modal #lb-stage[data-multiple="true"]{padding-inline:clamp(52px,5vw,68px)}
+#lightbox-modal #lb-photo-slot{
+  position:relative;flex:1 1 0%;min-height:0;min-width:0;width:100%;overflow:hidden;
+}
+#lightbox-modal #lb-photo-frame{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:var(--lb-fit-width,0px);height:var(--lb-fit-height,0px);
+  max-width:100%;max-height:100%;min-width:0;min-height:0;
+  display:grid;place-items:center;background:transparent;border-radius:0;
+}
+#lightbox-modal #lb-photo-frame[data-photo-state="ready"]{box-shadow:0 12px 52px -14px #000b;outline:1px solid #ffffff12}
+#lightbox-modal #lb-img{
+  position:static;display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain!important;object-position:center!important;border-radius:0;
+  animation:none!important;transform:none!important;
+}
+#lightbox-modal #lb-img.hidden{display:none!important}
+#lightbox-modal #lb-photo-status{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#c6ccc7;font-size:12px}
+#lightbox-modal #lb-navigation{
+  position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;pointer-events:none;
+}
+#lightbox-modal .lb-footer{flex-direction:column;justify-content:center;text-align:center;gap:4px}
+#lightbox-modal #lb-title{max-width:100%;font-size:clamp(16px,2vw,20px);font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+#lightbox-modal #lb-meta{max-width:100%;font-size:clamp(10px,1.2vw,12px);color:#b9c1bb;line-height:1.4;overflow-wrap:anywhere;letter-spacing:.025em}
+@media(max-width:600px) and (min-height:480px){
+  /* Reserve the nav row before assigning all leftover height to the photo.
+     Absolute image frame cannot enlarge the slot or push the footer down. */
+  #lightbox-modal #lb-stage[data-multiple="true"]{padding-inline:0}
+  #lightbox-modal #lb-navigation{position:static;transform:none;flex:0 0 44px;justify-content:center;margin-top:8px;pointer-events:auto}
+}
+@media(max-height:479px){
+  #lightbox-modal{gap:8px;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+  #lightbox-modal .lb-footer{flex-direction:row;flex-wrap:wrap;gap:4px 12px}
+}
+@media(max-height:250px){
+  /* Accessible scroll fallback for extremely short or zoomed-in viewports. */
+  #lightbox-modal #lb-stage{flex:1 0 90px}
+}
+@media(prefers-reduced-motion:reduce){
+  #lightbox-modal,#lightbox-modal :is(#lb-close,#lb-prev,#lb-next){transition:none!important}
+}
+
+
+/* Clearer optical candidate: only when the real renderer is ready. Keep the
+   original CSS glass while loading, morphing, or on a no-WebGL device. */
+@supports selector(:has(*)){
+ #floating-dock[data-glass-look="clear"]:has(#dock-real-glass[data-glass-ready][data-glass-paused="false"]){
+  --dock-lens:linear-gradient(164deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 32%,rgba(255,255,255,.01) 68%,rgba(255,255,255,.12)),rgba(19,24,26,.10);
+ }
+ #floating-dock[data-glass-look="clear"]:not(.is-morphing):has(#dock-real-glass[data-glass-ready][data-glass-paused="false"]) .dock-glass{
+  -webkit-backdrop-filter:blur(2.25px) saturate(1.28) brightness(1.06);
+  backdrop-filter:blur(2.25px) saturate(1.28) brightness(1.06);
+ }
+ #floating-dock[data-glass-look="clear"]:not(.is-morphing) #dock-real-glass[data-glass-ready][data-glass-paused="false"]{opacity:.62}
+ @media(max-width:600px){
+  #floating-dock[data-glass-look="clear"]:not(.is-morphing):has(#dock-real-glass[data-glass-ready][data-glass-paused="false"]) .dock-glass{
+   -webkit-backdrop-filter:none;backdrop-filter:none
+  }
+  #floating-dock[data-glass-look="clear"]:not(.is-morphing):has(#dock-real-glass[data-glass-ready][data-glass-paused="false"]) .dock-pill::before{
+   -webkit-backdrop-filter:blur(2.25px) saturate(1.28) brightness(1.06);
+   backdrop-filter:blur(2.25px) saturate(1.28) brightness(1.06)
+  }
+  #floating-dock[data-glass-look="clear"]:not(.is-morphing) #dock-real-glass[data-glass-ready][data-glass-paused="false"]{opacity:.54}
+ }
+}
+
+
+/* Desktop macOS Chrome calibration. Retain Safari's current approved
+   clear look, layer opacity, adaptive contrast, tint, bezel and motion.
+   Do not weaken the shell while the engine starts or the dock morphs. */
+@media(min-width:601px) and (hover:hover) and (pointer:fine){
+ @supports selector(:has(*)){
+  #floating-dock[data-chrome-clarity="on"]:not(.is-morphing):has(#dock-real-glass[data-glass-ready][data-glass-paused="false"]) .dock-glass{
+   -webkit-backdrop-filter:blur(1.1px) saturate(1.28) brightness(1.06);
+   backdrop-filter:blur(1.1px) saturate(1.28) brightness(1.06);
+  }
+  /* If Chrome cannot run WebGL, approximate clarity without pretending
+     the CSS backdrop supplies the real bezel refraction. */
+  #floating-dock[data-chrome-clarity="on"]:not(.is-morphing):has(#dock-real-glass[data-glass-engine="css-fallback"]) .dock-glass{
+   -webkit-backdrop-filter:blur(2.25px) saturate(1.36) brightness(1.08);
+   backdrop-filter:blur(2.25px) saturate(1.36) brightness(1.08);
+  }
+ }
+}

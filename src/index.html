@@ -32,7 +32,7 @@
   <!-- Tailwind CSS v3 CDN -->
   <link rel="stylesheet" href="/frame-utilities.css">
 
-  <link rel="stylesheet" href="/frame.css">
+  <link rel="stylesheet" href="/frame.css?v=viewer-dock-chrome-20261225-4">
 </head>
 
 <body data-theme="sage">
@@ -546,22 +546,27 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" inert class="fixed inset-0 min-h-[100svh] z-[85] isolate bg-[#070906]/92 backdrop-blur-md flex flex-col justify-between p-5 sm:p-8 text-[#edf0eb] opacity-0 invisible transition-all duration-300">
-    <div class="flex items-center justify-between mono-ui">
-      <span id="lb-counter" class="text-white/78 tabular-nums">01 / 04</span>
-      <button id="lb-close" class="px-3.5 py-1.5 rounded-full border border-white/25 hover:bg-white/10 cursor-pointer whitespace-nowrap">CLOSE ✕</button>
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" inert class="fixed inset-0 min-h-[100svh] z-[85] isolate flex flex-col text-[#edf0eb] opacity-0 invisible transition-all duration-300">
+    <div class="lb-header mono-ui">
+      <span id="lb-counter" class="tabular-nums">01 / 04</span>
+      <button id="lb-close" type="button" aria-label="Close photo viewer">CLOSE <span aria-hidden="true">✕</span></button>
     </div>
-    <div class="relative flex-1 flex items-center justify-center my-4 min-h-0">
-      <button id="lb-prev" aria-label="Previous frame" class="absolute left-0 sm:left-4 z-10 w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 flex items-center justify-center cursor-pointer">←</button>
-      <div class="relative w-full max-w-4xl h-full max-h-[72svh] rounded-[18px] overflow-hidden bg-[#131612] shadow-tint-strong">
-        <canvas id="lb-canvas" class="absolute inset-0 w-full h-full block"></canvas>
-        <img id="lb-img" src="" alt="Expanded frame" class="hidden absolute inset-0 w-full h-full object-contain" />
+    <div id="lb-stage" data-multiple="false">
+      <div id="lb-photo-slot">
+        <div id="lb-photo-frame" data-photo-state="loading">
+          <canvas id="lb-canvas" hidden aria-hidden="true"></canvas>
+          <img id="lb-img" alt="Expanded frame" class="hidden" />
+        </div>
+        <span id="lb-photo-status" class="mono-ui" role="status" aria-live="polite">Loading photo…</span>
       </div>
-      <button id="lb-next" aria-label="Next frame" class="absolute right-0 sm:right-4 z-10 w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 flex items-center justify-center cursor-pointer">→</button>
+      <div id="lb-navigation" aria-label="Photo navigation" hidden>
+        <button id="lb-prev" type="button" aria-label="Previous frame">←</button>
+        <button id="lb-next" type="button" aria-label="Next frame">→</button>
+      </div>
     </div>
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <span id="lb-title" class="display-font text-xl font-medium">Frame Title</span>
-      <span id="lb-meta" class="mono-ui text-white/75">EXIF</span>
+    <div class="lb-footer">
+      <span id="lb-title" class="display-font">Frame Title</span>
+      <span id="lb-meta" class="mono-ui">EXIF</span>
     </div>
   </div>
 
@@ -739,8 +744,8 @@
 
   <script defer src="/client-downloads.js"></script>
   <script defer src="/edge-resistance.js"></script>
-  <script defer src="/frame.js"></script>
-  <script defer src="/liquid-glass-dock.js"></script>
+  <script defer src="/frame.js?v=viewer-20261225-2"></script>
+  <script defer src="/liquid-glass-dock.js?v=dock-safari-sampling-20261225-4"></script>
 </body>
 </html>
 

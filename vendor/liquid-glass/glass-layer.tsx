@@ -181,6 +181,12 @@ export type GlassLayerProps = {
   backdrop?: string
   /** Clear glass: repaint the backdrop every frame (for animated content behind the glass). */
   live?: boolean
+  /** yui.hhh opt-in: minimum interval for repeated stationary live snapshots.
+   * Default retains upstream 12ms behavior; changes in position/size or
+   * explicit stale invalidation still trigger an immediate snapshot. */
+  liveSampleIntervalMs?: number
+  /** Optional local QA instrumentation; reports CPU wall time for snapshot work. */
+  onBackdropCapture?: (durationMs: number, live: boolean) => void
   /**
    * Clear glass that travels or grows over a still page (an accordion's tiles): the picture of
    * the page is taken this many px wider on every side, and the glass keeps reading from it
@@ -553,6 +559,8 @@ export function GlassLayer({
   blur: ownBlur,
   backdrop,
   live = false,
+  liveSampleIntervalMs = 12,
+  onBackdropCapture,
   slack = 0,
   except,
   trigger,
@@ -1200,14 +1208,17 @@ export function GlassLayer({
                   // Without a scroll since, what is pinned is as still as the rest of the page: the
                   // picture is only short of a pinned element the glass has come to since (it holds
                   // those the glass touched when it was taken, and no other).
-                  const touching = page.pinned.filter((el) => {
+                  // In limited live mode rides/holds cannot be true. Avoid
+                  // reading pinned-element geometry that neither test consumes.
+                  const limitedLive = live && liveSampleIntervalMs > 12
+                  const touching = limitedLive ? [] : page.pinned.filter((el) => {
                     const b = el.getBoundingClientRect()
                     return b.width > 0 && b.height > 0 && b.right > region.left && b.left < region.right && b.bottom > region.top && b.top < region.bottom
                   })
-                  const still =
+                  const still = !limitedLive && (
                     scrollX === page.sx && scrollY === page.sy
                       ? touching.every((el) => page.painted.includes(el))
-                      : page.rigid && !touching.length && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom)
+                      : page.rigid && !touching.length && !page.pins.some((b) => b.right > dx - padX && b.left < dx + w + padX && b.bottom > dy - padTop && b.top < dy + h + padBottom))
                   const rides = !live && still && page.size === `${target.width}:${target.height}` && Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05
                   // A picture taken with room to spare (`slack`) still holds the page behind glass that
                   // has moved or grown since, as long as all the glass reads lies inside it: the same
@@ -1241,12 +1252,13 @@ export function GlassLayer({
                   // phone. It takes one once the scroll has ended instead, for what the scroll brought in.
                   // (Glass inside its picture takes the next one where it comes to rest, or at once
                   // when the colour of the page itself has changed: a theme.)
-                  const aged = now - page.at > (live ? 12 : 120)
+                  const aged = now - page.at > (live ? Math.max(12, liveSampleIntervalMs) : 120)
                   const carried = rides && byScroll
                   const again = !!page.ctx && (page.stale || (holds ? recoloured : (moved && !rides) || (aged && !carried)))
                   clearTimeout(page.timer)
                   page.timer = 0
                   if (page.ctx && again) {
+                    const captureStarted = onBackdropCapture ? performance.now() : 0
                     page.stale = false
                     page.key = key
                     page.at = now
@@ -1301,6 +1313,7 @@ export function GlassLayer({
                       page.painted.push(el)
                       page.pins.push({ left: b.left - lx, top: b.top - ly, right: b.right - lx, bottom: b.bottom - ly })
                     }
+                    onBackdropCapture?.(performance.now() - captureStarted, live)
                   }
                   back.save()
                   back.setTransform(1, 0, 0, 1, 0, 0)
@@ -1496,7 +1509,7 @@ export function GlassLayer({
       nodRef.current = null
       unlit()
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, flash, pull])
+  }, [material, backdrop, live, liveSampleIntervalMs, onBackdropCapture, roomX, roomY, fixedWidth, except, trigger, disabled, swell, flash, pull])
 
   return (
     <>

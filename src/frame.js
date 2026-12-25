@@ -204,15 +204,20 @@ const DEFAULT_SHOOTS = [];
       if(smallPhotoMode()){stablePhoto(imgEl,canvasEl,sources);return;}
       if(!canvasEl)return;
       const previousSrc=imgEl.getAttribute('src');
-      if(sources[0]===previousSrc && imgEl.complete && imgEl.naturalWidth>0 && !imgEl.classList.contains('hidden'))return;
+      if(sources[0]===previousSrc && imgEl.complete && imgEl.naturalWidth>0 && !imgEl.classList.contains('hidden')){
+        if(imgEl.id==='lb-img'){setLightboxPhotoState('ready');scheduleLightboxFit();}
+        return;
+      }
       const token = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
       imgEl.dataset.loadToken = token;
 
       // Default to animated canvas underneath until an image verifies as loaded
       imgEl.classList.add('hidden');
       canvasEl.classList.add('hidden');
+      if(imgEl.id==='lb-img') setLightboxPhotoState('loading');
 
       if (!sources.length) {
+        if(imgEl.id==='lb-img') setLightboxPhotoState('error');
         imgEl.onload = null;
         imgEl.onerror = null;
         return;
@@ -222,6 +227,7 @@ const DEFAULT_SHOOTS = [];
       const tryNext = () => {
         if (imgEl.dataset.loadToken !== token) return;
         if (attempt >= sources.length) {
+          if(imgEl.id==='lb-img') setLightboxPhotoState('error');
           imgEl.classList.add('hidden');
           canvasEl.classList.add('hidden');
           return;
@@ -232,7 +238,14 @@ const DEFAULT_SHOOTS = [];
           imgEl.classList.remove('hidden');
           canvasEl.classList.add('hidden');
           if(imgEl.naturalWidth && imgEl.naturalHeight) imgEl.parentElement.style.setProperty('--photo-ratio',imgEl.naturalWidth/imgEl.naturalHeight);
-          if(previousSrc!==candidate && !state.calmMotion && (imgEl.id==='hero-img'||imgEl.id==='bc-img'||imgEl.id==='lb-img')){
+          if(imgEl.id==='lb-img') {
+            setLightboxPhotoState('ready');
+            scheduleLightboxFit();
+            if(previousSrc!==candidate && !state.calmMotion && typeof imgEl.animate==='function'){
+              imgEl.getAnimations?.().forEach(a=>a.cancel());
+              imgEl.animate([{opacity:.15},{opacity:1}],{duration:260,easing:'ease-out'});
+            }
+          }else if(previousSrc!==candidate && !state.calmMotion && (imgEl.id==='hero-img'||imgEl.id==='bc-img')){
             imgEl.getAnimations().forEach(a=>a.cancel());
             imgEl.animate([{opacity:.15,transform:'translateY(5px) scale(.99)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:imgEl.id==='hero-img'?940:660,easing:'cubic-bezier(.22,1,.36,1)'});
           }
@@ -1753,11 +1766,68 @@ const DEFAULT_SHOOTS = [];
     document.getElementById('btn-close-menu').addEventListener('click', closeMenu);
 
     const lbModal = document.getElementById('lightbox-modal');
-    let lbOpener=null;
+    const lbStage = document.getElementById('lb-stage');
+    const lbSlot = document.getElementById('lb-photo-slot');
+    const lbNavigation = document.getElementById('lb-navigation');
+    const lbFrame = document.getElementById('lb-photo-frame');
+    const lbImage = document.getElementById('lb-img');
+    const lbStatus = document.getElementById('lb-photo-status');
+    let lbOpener=null, lbFitFrame=0;
+    // Contain the original pixels within the measured available area. The
+    // visible frame has the exact same aspect ratio as the photograph.
+    function fitPhotoBounds(iw,ih,availableWidth,availableHeight){
+      if(![iw,ih,availableWidth,availableHeight].every(v=>Number.isFinite(v)&&v>0))return null;
+      const scale=Math.min(1,availableWidth/iw,availableHeight/ih);
+      return {width:iw*scale,height:ih*scale};
+    }
+    function setLightboxPhotoState(value){
+      lbFrame.dataset.photoState=value;
+      lbStatus.textContent=value==='error'?'Photo unavailable.':value==='loading'?'Loading photo…':'';
+      lbStatus.hidden=value==='ready';
+      if(value!=='ready'){
+        lbFrame.style.removeProperty('--lb-fit-width');
+        lbFrame.style.removeProperty('--lb-fit-height');
+      }
+    }
+    function fitLightboxPhoto(){
+      if(lbModal.inert || lbImage.classList.contains('hidden') || !lbImage.complete)return;
+      const size=fitPhotoBounds(lbImage.naturalWidth,lbImage.naturalHeight,lbSlot.clientWidth,lbSlot.clientHeight);
+      if(!size)return;
+      lbFrame.style.setProperty('--lb-fit-width',size.width+'px');
+      lbFrame.style.setProperty('--lb-fit-height',size.height+'px');
+      if(lbFrame.dataset.photoState!=='ready')setLightboxPhotoState('ready');
+    }
+    function syncLightboxViewport(){
+      // Mobile browser chrome, orientation and zoom can make the visual
+      // viewport shorter than 100dvh. Explicitly bound the modal to it.
+      const heights=[window.innerHeight,document.documentElement.clientHeight,window.visualViewport?.height]
+        .filter(v=>Number.isFinite(v)&&v>0);
+      if(heights.length)lbModal.style.setProperty('--lb-viewport-height',Math.floor(Math.min(...heights))+'px');
+      scheduleLightboxFit();
+    }
+    function scheduleLightboxFit(){
+      if(!lbFitFrame)lbFitFrame=requestAnimationFrame(()=>{lbFitFrame=0;fitLightboxPhoto();});
+    }
+    if('ResizeObserver' in window){
+      const lbResizeObserver=new ResizeObserver(scheduleLightboxFit);
+      lbResizeObserver.observe(lbSlot);
+    }
+    window.addEventListener('resize',syncLightboxViewport,{passive:true});
+    window.visualViewport?.addEventListener('resize',syncLightboxViewport,{passive:true});
+    lbModal.addEventListener('keydown',event=>{
+      if(event.key!=='Tab')return;
+      const visible=[...lbModal.querySelectorAll('button:not([hidden]):not([disabled])')];
+      if(!visible.length)return;
+      if(event.shiftKey&&document.activeElement===visible[0]){event.preventDefault();visible.at(-1).focus();}
+      else if(!event.shiftKey&&document.activeElement===visible.at(-1)){event.preventDefault();visible[0].focus();}
+    });
     function openLightbox(idx) {
       lbOpener=document.activeElement;state.lbIdx = idx;
+      syncLightboxViewport();
+      lbModal.scrollTop=0;
       updateLightbox();
       lbModal.inert=false;lbModal.setAttribute('aria-hidden','false');lbModal.classList.remove('opacity-0', 'invisible');document.documentElement.classList.add('lightbox-open');document.getElementById('lb-close').focus({preventScroll:true});
+      scheduleLightboxFit();
     }
     function closeLightbox() { if(lbModal.classList.contains('invisible'))return;lbModal.classList.add('opacity-0', 'invisible');lbModal.inert=true;lbModal.setAttribute('aria-hidden','true');document.documentElement.classList.remove('lightbox-open');lbOpener?.focus({preventScroll:true}); }
     function updateLightbox() {
@@ -1767,11 +1837,15 @@ const DEFAULT_SHOOTS = [];
       const key = `${cur.id}_${state.lbIdx}`;
       const lbImg = document.getElementById('lb-img');
       const lbCanvas = document.getElementById('lb-canvas');
+      lbImg.alt=f.label||cur.title||'Expanded photograph';
+      lbStage.dataset.multiple=String(cur.frames.length>1);
+      lbNavigation.hidden=cur.frames.length<2;
       applyPhotoWithFallback(lbImg, lbCanvas, state.customGallery[key] || f.photo || cur.photo || '', { pos: '50% 50%' });
       document.getElementById('lb-counter').textContent = `${String(state.lbIdx + 1).padStart(2, '0')} / ${String(cur.frames.length).padStart(2, '0')}`;
       document.getElementById('lb-title').textContent = f.label;
       document.getElementById('lb-meta').textContent = [cur.title.toUpperCase(),f.cat,f.exif].filter(Boolean).join(' · ');
       for(const id of ['lb-prev','lb-next']){const b=document.getElementById(id);b.hidden=cur.frames.length<2;b.disabled=cur.frames.length<2;}
+      scheduleLightboxFit();
     }
     document.getElementById('lb-close').addEventListener('click', closeLightbox);
     document.getElementById('lb-prev').addEventListener('click', () => {
