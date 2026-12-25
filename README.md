@@ -10,10 +10,7 @@
 ![Release](https://img.shields.io/badge/release-V79-c9ab74?style=flat-square)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
-<a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="public/social-card.png" width="780" alt="Chasing the light — view the cosplay portfolio"></a>
-
-<a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="public/social-concerts.png" width="385" alt="Sound, captured — explore concert photography"></a>
-<a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="public/social-studio.png" width="385" alt="Your studio — private owner workspace"></a>
+<p align="center"><a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a><br><a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="public/social-concerts.png" width="390" alt="Sound, captured — explore concert photography"></a><a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="public/social-studio.png" width="390" alt="Your studio — private owner workspace"></a></p>
 
 [Explore Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [Explore Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
 
