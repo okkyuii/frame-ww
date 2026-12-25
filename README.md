@@ -86,6 +86,12 @@ A little patience, a little courage, and a lot of *pounce-on-the-light* energy.
 
 The public repository contains the published frontend and public photography assets. Live backend infrastructure, private client photographs, access codes, database records and credentials are intentionally excluded.
 
+### Performance field notes
+
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="branding/yui-v141-memory-field-notes.png"><img src="branding/yui-v141-memory-field-notes.gif" width="780" alt="V141 estimated decoded photo memory: iPhone 171 MiB; iPad and Mac 392 MiB. Cosplay 81 MiB, Concerts 69 or 290 MiB, Studio cover 21 MiB."></picture></p>
+
+<p align="center"><sub><a href="branding/yui-v141-memory-field-notes.png">View the still chart</a> · Estimated decoded photographs only, not measured total browser RAM. All three pages open; browser caches may reuse or unload images.</sub></p>
+
 <details>
 <summary><b>Project structure & local development</b></summary>
 
