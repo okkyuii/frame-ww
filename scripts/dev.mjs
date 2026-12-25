@@ -1,18 +1,16 @@
-import http from 'node:http';import fs from 'node:fs/promises';import path from 'node:path';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
-try{process.loadEnvFile('.env')}catch{}
-execFileSync(process.execPath,['scripts/build.mjs'],{stdio:'inherit'});
-const worker=(await import(pathToFileURL(path.resolve('dist/server/index.js')))).default;
-const root=path.resolve('.local/storage');await fs.mkdir(root,{recursive:true});
-const bucket={async get(key){try{const b=await fs.readFile(path.join(root,key));return{body:b,text:async()=>b.toString('utf8')}}catch(e){if(e.code==='ENOENT')return null;throw e}},async put(key,value){const f=path.join(root,key);await fs.mkdir(path.dirname(f),{recursive:true});const tmp=f+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(tmp,typeof value==='string'?value:Buffer.from(value));await fs.rename(tmp,f)},async delete(key){await fs.rm(path.join(root,key),{force:true})}};
-const env={BUCKET:bucket,ADMIN_EMAIL:process.env.ADMIN_EMAIL||'',LOCAL:true};
-const states=new Map(),sessions=new Map(),cookieName='dh_session';const base=process.env.APP_ORIGIN||'http://localhost:'+(process.env.PORT||3000);const callback=base+'/auth/google/callback';const cookie=(name,value,maxAge)=>name+'='+value+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+maxAge+(base.startsWith('https:')?'; Secure':'');const cookies=req=>Object.fromEntries((req.headers.cookie||'').split(';').map(v=>v.trim().split('=')).filter(x=>x.length===2));const redirect=(res,to,headers={})=>{res.writeHead(302,{Location:to,...headers});res.end()};const uid=()=>crypto.randomBytes(32).toString('base64url');const failure=(res,msg,code=400)=>{res.writeHead(code,{'Content-Type':'text/plain; charset=utf-8'});res.end(msg)};
-const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,base);const c=cookies(req);
-if(url.pathname==='/auth/google'){if(!process.env.GOOGLE_CLIENT_ID||!process.env.GOOGLE_CLIENT_SECRET||!env.ADMIN_EMAIL)return failure(res,'Configure GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and ADMIN_EMAIL in .env first.',503);const state=uid(),verifier=uid(),challenge=crypto.createHash('sha256').update(verifier).digest('base64url');states.set(state,{verifier,expires:Date.now()+600000});const u=new URL('https://accounts.google.com/o/oauth2/v2/auth');u.search=new URLSearchParams({client_id:process.env.GOOGLE_CLIENT_ID,redirect_uri:callback,response_type:'code',scope:'openid email profile',state,code_challenge:challenge,code_challenge_method:'S256',prompt:'select_account'});return redirect(res,u.toString(),{'Set-Cookie':cookie('dh_state',state,600)})}
-if(url.pathname==='/auth/google/callback'){const state=url.searchParams.get('state'),s=states.get(state);states.delete(state);if(!s||s.expires<Date.now()||state!==c.dh_state||!url.searchParams.get('code'))return failure(res,'Sign-in session expired or was cancelled.');const token=await fetch('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({client_id:process.env.GOOGLE_CLIENT_ID,client_secret:process.env.GOOGLE_CLIENT_SECRET,code:url.searchParams.get('code'),code_verifier:s.verifier,grant_type:'authorization_code',redirect_uri:callback})});if(!token.ok)return failure(res,'Google sign-in failed.',401);const t=await token.json();const user=await fetch('https://openidconnect.googleapis.com/v1/userinfo',{headers:{Authorization:'Bearer '+t.access_token}});if(!user.ok)return failure(res,'Google identity verification failed.',401);const u=await user.json();if(!u.email_verified||u.email?.toLowerCase()!==env.ADMIN_EMAIL.toLowerCase()||!u.sub)return failure(res,'This Google account is not authorized.',403);const sid=uid();sessions.set(sid,{id:u.sub,email:u.email,expires:Date.now()+86400000});return redirect(res,'/admin',{'Set-Cookie':[cookie(cookieName,sid,86400),cookie('dh_state','',0)]})}
-if(url.pathname==='/auth/logout'){sessions.delete(c[cookieName]);return redirect(res,'/',{'Set-Cookie':cookie(cookieName,'',0)})}
-const headers=new Headers();for(const [k,v] of Object.entries(req.headers))if(!k.startsWith('oai-authenticated-')&&v!==undefined)headers.set(k,Array.isArray(v)?v.join(', '):v);const s=sessions.get(c[cookieName]);if(s&&s.expires>Date.now()){headers.set('oai-authenticated-user-id',s.id);headers.set('oai-authenticated-user-email',s.email)}
-const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>16*1024*1024)return failure(res,'Payload too large',413);chunks.push(chunk)}
-const actualOrigin='http://'+req.headers.host;const target=new URL(req.url,actualOrigin);if(req.headers.origin&&new URL(req.headers.origin).host===req.headers.host)headers.set('origin',actualOrigin);
-const r=await worker.fetch(new Request(target,{method:req.method,headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})}),env);res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()))
-}catch(e){console.error(e);failure(res,'Server error',500)}});
-server.listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('Portfolio preview: '+base));
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const root=path.resolve('public');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.txt':'text/plain; charset=utf-8','.svg':'image/svg+xml'};
+const port=Number(process.env.PORT||3000);
+http.createServer(async(req,res)=>{
+ try{
+  let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  if(pathname.startsWith('/api/')||pathname.startsWith('/auth/')||pathname.startsWith('/media/')){res.writeHead(503,{'Content-Type':'application/json'});return res.end(JSON.stringify({error:'Static preview only; use a configured Cloudflare Worker for backend features.'}));}
+  if(pathname==='/')pathname='/index.html';else if(['/concerts','/admin'].includes(pathname))pathname+='.html';
+  const target=path.resolve(root,'.'+pathname);
+  if(!target.startsWith(root+path.sep)){res.writeHead(403);return res.end();}
+  const bytes=await fs.readFile(target);res.writeHead(200,{'Content-Type':types[path.extname(target)]||'application/octet-stream'});res.end(bytes);
+ }catch{res.writeHead(404);res.end('Not found');}
+}).listen(port,'127.0.0.1',()=>console.log('Static visual preview: http://localhost:'+port+' (backend features unavailable)'));

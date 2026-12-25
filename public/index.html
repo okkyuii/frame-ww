@@ -2,48 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>frame.ww — @okkyuii · Cosplay Photoshoot &amp; Editorial Archive</title>
+  <title>yui.hhh — Photography by Yamada Yui</title>
 
   <!-- SEO Meta Tags & Social Preview Image -->
-  <meta name="description" content="Original cosplay photography by Yamada Yui (@okkyuii). Explore the interactive editorial archive, private client galleries and shoot inquiries." />
+  <meta name="description" content="Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸" />
   <meta name="author" content="@okkyuii" />
   <meta name="theme-color" content="#d8dbd4" id="meta-theme-color" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="frame.ww · @okkyuii" />
-  <meta property="og:title" content="frame.ww — @okkyuii · Cosplay Photoshoot &amp; Editorial Archive" />
-  <meta property="og:description" content="Original cosplay photography by Yamada Yui (@okkyuii). Explore the interactive editorial archive, private client galleries and shoot inquiries." />
-  <meta property="og:image" content="https://danial-hakeem-photo.devotedcrane512.chatgpt.site/photos/YUI_3377.webp" />
+  <meta property="og:url" content="https://yui-portfolio.yui-hhh.workers.dev/" />
+  <link rel="canonical" href="https://yui-portfolio.yui-hhh.workers.dev/" />
+  <meta property="og:site_name" content="yui.hhh · Yamada Yui" />
+  <meta property="og:title" content="yui.hhh — Photography by Yamada Yui" />
+  <meta property="og:description" content="Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸" />
+  <meta property="og:image" content="https://yui-portfolio.yui-hhh.workers.dev/photos/YUI_3377.webp" />
   <meta property="og:image:width" content="2048" />
   <meta property="og:image:height" content="1362" />
-  <meta property="og:image:alt" content="frame.ww editorial cosplay portfolio by @okkyuii" />
+  <meta property="og:image:alt" content="yui.hhh editorial cosplay portfolio by @okkyuii" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="frame.ww — @okkyuii · Cosplay Photoshoot Archive" />
-  <meta name="twitter:description" content="Original cosplay photography by Yamada Yui (@okkyuii). Explore the interactive editorial archive, private client galleries and shoot inquiries." />
-  <meta name="twitter:image" content="https://danial-hakeem-photo.devotedcrane512.chatgpt.site/photos/YUI_3377.webp" />
+  <meta name="twitter:title" content="yui.hhh — Photography by Yamada Yui" />
+  <meta name="twitter:description" content="Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸" />
+  <meta name="twitter:image" content="https://yui-portfolio.yui-hhh.workers.dev/photos/YUI_3377.webp" />
 
   <!-- Fontshare: Satoshi -->
-  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet" />
   <!-- Google Fonts: Plus Jakarta Sans, DM Sans, IBM Plex Mono, JetBrains Mono, Oswald -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS v3 CDN -->
   <link rel="stylesheet" href="/frame-utilities.css">
 
-  <link rel="stylesheet" href="/frame.css">
+  <link rel="stylesheet" href="/frame.css?v=loader-48">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="application-name" content="yui.hhh">
+<meta name="apple-mobile-web-app-title" content="yui.hhh">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/opening.css?v=78">
+<link rel="stylesheet" href="/footer-links.css?v=67">
 </head>
 
 <body data-theme="sage">
   <!-- Preloader -->
-  <div id="preloader" class="flex flex-col items-center justify-center gap-6 px-6">
-    <div class="relative flex items-center justify-center w-20 h-20">
-      <span id="preloader-dot" class="w-4 h-4 rounded-full bg-[var(--accent)] transition-transform duration-500"></span>
-    </div>
-    <div class="text-center space-y-1.5">
-      <p id="preloader-count" class="display-font text-5xl font-medium">00</p>
-      <p id="preloader-status" class="mono-ui opacity-65 handle-case">LOADING @okkyuii · FRAME.WW</p>
+  <div id="preloader" role="status" aria-label="Chasing the light — preparing the photography archive">
+    <div class="preloader-brand" aria-hidden="true">
+      <span class="preloader-wordmark">yui<span id="preloader-dot">.</span>hhh</span>
+      <div class="preloader-track"><span></span></div>
+      <span id="preloader-status">Chasing the light…</span>
     </div>
   </div>
 
@@ -57,23 +62,12 @@
   <header id="site-header" class="fixed top-0 left-0 right-0 z-50 px-5 sm:px-8 pt-4 pb-8 pointer-events-none">
     <div class="grid grid-cols-12 items-center gap-3 pointer-events-auto">
       <div class="col-span-5 md:col-span-3 lg:col-span-4 flex items-center gap-3">
-        <button id="btn-wordmark" class="display-wordmark text-xl sm:text-2xl hover:opacity-70 cursor-pointer whitespace-nowrap" data-split="true">frame.ww</button>
+        <button id="btn-wordmark" class="display-wordmark text-xl sm:text-2xl hover:opacity-70 cursor-pointer whitespace-nowrap" data-split="true">yui<span class="wordmark-dot">.</span>hhh</button>
       </div>
 
-      <nav class="hidden md:flex md:col-span-4 lg:col-span-4 items-center justify-center gap-5 mono-ui">
-        <button data-scroll="#black-stage-section" class="hover:opacity-65 cursor-pointer whitespace-nowrap">STAGE</button>
-        <button data-scroll="#gallery-section" class="hover:opacity-65 cursor-pointer whitespace-nowrap">GALLERY</button>
-        <button data-scroll="#playground-section" class="hover:opacity-65 cursor-pointer whitespace-nowrap">CLIENTS</button>
-        <button id="btn-social-copy" class="hover:opacity-65 cursor-pointer handle-case font-medium whitespace-nowrap sync-handle">@okkyuii</button>
-      </nav>
-
-      <div class="col-span-7 md:col-span-5 lg:col-span-4 flex items-center justify-end gap-2.5 sm:gap-3.5 mono-ui">
-        <button id="btn-open-menu" class="md:hidden hover:opacity-65 cursor-pointer whitespace-nowrap shrink-0">MENU =</button>
-        <button id="btn-open-book-top" data-magnetic class="tactile-button hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full von-restorff-pill hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
-          <span>←</span><span>BOOK NOW</span>
-        </button>
-        <button id="btn-open-customize" data-magnetic class="inline-flex items-center gap-1 font-medium hover:opacity-65 transition-opacity cursor-pointer whitespace-nowrap shrink-0">
-          <span>←</span><span>APPEARANCE</span>
+      <div class="flex items-center justify-end gap-2.5 mono-ui">
+        <button id="btn-open-customize" aria-controls="customize-drawer" aria-expanded="false" class="inline-flex items-center gap-1 font-medium cursor-pointer whitespace-nowrap shrink-0">
+          <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg></span><span>Appearance</span>
         </button>
       </div>
     </div>
@@ -81,23 +75,36 @@
 
   <main id="page-flow" class="flex flex-col w-full">
     <!-- SECTION 1: HERO -->
-    <section id="hero-stage-shell" style="order: 1;" class="relative w-full min-h-[100svh] flex flex-col justify-end overflow-hidden pt-20">
-      <div id="hero-stage-frame"
-           class="absolute inset-0 w-full h-full overflow-hidden isolate bg-[#0d0f0c] origin-center will-change-transform"
-           data-cursor-icon="↓" data-cursor-label="SCROLL, SCROLL">
-        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
-        <img id="hero-img" src="" alt="Featured cosplay hero frame" class="hidden absolute inset-0 w-full h-full object-cover" />
-        <div id="hero-spotlight" class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-300"></div>
-        <div class="scrim-hero absolute inset-0 pointer-events-none"></div>
-      </div>
-
-      <div id="hero-caption" class="relative z-10 w-full flex flex-col justify-end px-5 sm:px-8 pb-28 text-[#f2f3ee]">
-        <div class="hero-meta-stagger flex flex-wrap items-center gap-3 mb-3 mono-ui text-white/80" style="transition-delay: 80ms;">
-          <span id="hero-counter" class="tabular-nums">01 / 07</span>
-          <div class="hero-nav-control" role="group" aria-label="Browse shoots">
-            <button id="hero-prev" type="button" aria-label="Previous shoot"><span class="hero-nav-chevron" aria-hidden="true"></span></button>
-            <button id="hero-next" type="button" aria-label="Next shoot"><span class="hero-nav-chevron" aria-hidden="true"></span></button>
+    <section id="hero-stage-shell" style="order: 1;" class="opening-editorial">
+      <div class="opening-grid">
+        <div class="opening-copy">
+          
+          <p class="opening-headline"><span class="opening-text-line">Chasing</span> <span class="opening-text-line">the light<span class="opening-dot">.</span></span></p>
           </div>
+        <div id="hero-stage-frame" class="opening-lens-stage" tabindex="0" role="region" aria-label="Featured shoot. Swipe horizontally or use left and right arrow keys to browse."><div class="opening-frames" data-opening-frame>
+  <div class="frame-gridmarks" aria-hidden="true"></div>
+  
+  <button type="button" class="frame-trigger" aria-label="Shift the floating viewfinder composition" data-cursor-label="SHIFT FRAME" data-cursor-icon="↗">
+    <span class="frame-shadow" aria-hidden="true"></span>
+    <span class="frame-object" aria-hidden="true">
+     <span class="frame-plate plate-back"><span class="frame-plate-axis"></span></span>
+     <span class="frame-plate plate-middle"><span class="frame-plate-axis"></span></span>
+     <span class="frame-plate plate-front">
+      <span class="frame-register frame-register-tl"></span><span class="frame-register frame-register-tr"></span><span class="frame-register frame-register-bl"></span><span class="frame-register frame-register-br"></span>
+      
+      <span class="frame-mark">yui<span>.</span>hhh</span>
+      <span class="frame-crosshair"><i></i><i></i></span>
+      
+      <span class="frame-specular"></span>
+     </span>
+    </span>
+  </button>
+  <span class="frame-hint"><span class="frame-mouse-hint">Move to explore</span><span class="frame-touch-hint">Swipe to explore</span><span aria-hidden="true">↗</span></span>
+</div></div>
+      </div>
+      <div id="hero-caption" class="opening-selection">
+        <div class="hero-meta-stagger hero-pagination flex items-center mb-3" style="transition-delay: 80ms;">
+          <span id="hero-counter" class="tabular-nums" aria-live="polite" aria-atomic="true">1 of 7</span>
 
           <label class="hidden sm:inline hover:text-white underline underline-offset-4 cursor-pointer whitespace-nowrap">
             UPLOAD HERO PHOTO
@@ -107,9 +114,10 @@
 
         <div class="grid grid-cols-12 items-end gap-y-5 w-full">
           <div class="col-span-12 md:col-span-7">
-            <h1 id="hero-title" class="display-font font-medium flowing-hero-title" style="font-size: clamp(3.2rem, 7.2vw, 6.8rem);" data-split="true">
-              Crimson &amp; Silver
-            </h1>
+            <span class="opening-selection-label">CURRENT COLLECTION</span>
+            <div id="hero-title-swap" class="hero-title-swap" data-language="en"><h1 id="hero-title" class="display-font font-medium flowing-hero-title" style="font-size: clamp(3.2rem, 7.2vw, 6.8rem);" data-split="true">
+              Mortenax Blade
+            </h1><span id="hero-title-jp" lang="ja" aria-hidden="true" hidden></span><button type="button" id="hero-title-language" aria-label="Japanese character name" aria-pressed="false" data-cursor-label="JP / EN" data-cursor-icon="↔" hidden></button></div>
             <p id="hero-subtitle" class="hero-meta-stagger mono-ui text-white/82 mt-2" style="transition-delay: 170ms;">BACK-TO-BACK CANOPY EDITORIAL</p>
           </div>
 
@@ -144,11 +152,12 @@
     <!-- MARQUEE -->
     <section id="marquee-section" style="order: 2;" aria-label="Photography collections">
       <div class="marquee-window"><div id="marquee-row-1" class="marquee-track ww-condensed" aria-hidden="true"></div></div>
-      <div class="marquee-meta"><p id="marquee-row-2" class="mono-ui"></p><button id="marquee-pause" type="button" aria-pressed="false" class="mono-ui">PAUSE</button></div>
+      
     </section>
 
     <!-- SECTION 2: BLACK DRAG CAROUSEL -->
     <section id="black-stage-section" style="order: 3;" class="w-full px-5 sm:px-8 pt-14 sm:pt-20 pb-8">
+      <div id="stage-fullscreen-backdrop" aria-hidden="true"></div>
       <div id="bc-card"
            class="reveal-solid relative isolate w-full h-[76svh] min-h-[500px] max-h-[780px] rounded-[24px] bg-[#000000] text-[#f3f4ef] overflow-hidden flex flex-col justify-between shadow-tint-strong select-none touch-pan-y"
            data-cursor-icon="↕" data-cursor-label="CLICK &amp; DRAG">
@@ -156,26 +165,20 @@
 
 
 
-        <div class="relative z-30 flex items-center justify-between px-6 sm:px-10 pt-6 sm:pt-8">
-          <div class="flex items-center gap-4">
-            <span class="font-bold tracking-tight text-lg sm:text-xl">// CS</span>
+        <div id="bc-stage-header" class="relative z-30 flex items-center justify-end px-6 sm:px-10 pt-6 sm:pt-8" hidden>
+          <div class="stage-header-actions">
+
+            <button id="bc-exit-fullscreen" type="button" hidden aria-label="Exit fullscreen" class="stage-exit-fullscreen mono-ui">EXIT FULLSCREEN <span aria-hidden="true">↙</span></button>
           </div>
-          <button id="bc-menu-btn" class="inline-flex items-center gap-2 mono-ui text-white/90 hover:opacity-70 cursor-pointer whitespace-nowrap">
-            <span>MENU</span>
-            <span class="flex flex-col gap-[3px]">
-              <span class="w-4 h-[1.5px] bg-white block"></span>
-              <span class="w-4 h-[1.5px] bg-white block"></span>
-            </span>
-          </button>
         </div>
 
         <div id="bc-drag-zone" class="relative z-20 flex-1 flex items-center pl-5 pr-12 sm:pl-[8.5%] sm:pr-16 overflow-hidden cursor-grab active:cursor-grabbing">
-          <div class="stage-copy"><div class="stage-kicker mono-ui"><span id="stage-counter">01 / 07</span><span class="stage-line"></span><span>SHOOT</span></div><div id="bc-title-stack" class="min-w-0 max-w-full flex flex-col items-start justify-center gap-0.5 sm:gap-1 will-change-transform">
-            <button id="bc-prev" class="ww-condensed max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">ROVER</button>
-            <button id="bc-active" class="ww-condensed max-w-full truncate text-left text-white cursor-pointer origin-left" style="font-size: clamp(2.65rem, 9.2vw, 8rem);">CRIMSON &amp; SILVER</button>
-            <button id="bc-next" class="ww-condensed max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">SHINOBU KOCHO</button>
+          <div class="stage-copy"><div class="stage-kicker mono-ui"><span id="stage-counter">01 / 07</span></div><div id="bc-title-stack" class="min-w-0 max-w-full flex flex-col items-start justify-center gap-0.5 sm:gap-1 will-change-transform">
+            <button id="bc-prev" class="display-font max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">ROVER</button>
+            <button id="bc-active" class="display-font max-w-full truncate text-left text-white cursor-pointer origin-left" style="font-size: clamp(2.65rem, 9.2vw, 8rem);">MORTENAX BLADE</button>
+            <button id="bc-next" class="display-font max-w-full truncate text-left text-white/30 hover:text-white/60 transition-colors cursor-pointer origin-left" style="font-size: clamp(2.1rem, 6.8vw, 6.2rem);">SHINOBU KOCHO</button>
           </div><p id="stage-category" class="mono-ui stage-category"></p></div>
-        <div class="stage-photo">
+        <div class="stage-photo-slot"><div class="stage-photo">
           <canvas id="bc-canvas" class="absolute inset-0 w-full h-full block"></canvas>
           <img id="bc-img" src="" alt="Editorial stage plate" draggable="false" class="hidden absolute inset-0 w-full h-full object-cover" />
           <svg id="bc-tacet-svg" viewBox="0 0 240 240" class="absolute right-[-4%] bottom-[-6%] w-[240px] sm:w-[320px] h-[240px] sm:h-[320px] opacity-25 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.4">
@@ -185,15 +188,16 @@
           </svg>
 
         </div>
+          </div>
           <button id="bc-book-edge" class="vertical-edge-btn absolute right-4 sm:right-6 top-1/2 mono-ui text-white/78 hover:text-white transition-colors cursor-pointer flex items-center gap-2 whitespace-nowrap">
             <span>Request a shoot</span>
             <svg class="w-3.5 h-3.5 rotate-90 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
           </button>
         </div>
 
-        <div class="relative z-30 flex items-center justify-between px-6 sm:px-10 pb-6 sm:pb-8">
-          <span id="bc-copyright" class="mono-ui text-white/68 handle-case">© 2026 @okkyuii · FRAME.WW</span>
-          <button id="bc-drag-badge" aria-label="Next shoot; swipe or drag vertically to browse" data-magnetic class="flex items-center gap-3 cursor-pointer group whitespace-nowrap shrink-0">
+        <div class="stage-action-row relative z-30 flex items-center justify-between px-6 sm:px-10 pb-6 sm:pb-8">
+          <span id="bc-copyright" class="mono-ui text-white/68 handle-case">© 2026 @okkyuii · YUI.HHH</span>
+          <button id="bc-drag-badge" aria-label="Next shoot; swipe or drag vertically to browse" class="flex items-center gap-3 cursor-pointer group whitespace-nowrap shrink-0">
             <span id="bc-drag-circle" class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 4v16" /><path d="M8 8l4-4 4 4" /><path d="M8 16l4 4 4-4" />
@@ -203,11 +207,12 @@
           </button>
         </div>
       </div>
+      <div id="stage-fullscreen-spacer" hidden aria-hidden="true"></div>
 
       <div class="reveal-up flex flex-wrap items-center justify-between gap-3 pt-4">
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btn-load-into-case" data-magnetic class="choice-btn active px-3.5 py-2 rounded-full cursor-pointer">VIEW PHOTOGRAPHS</button>
-          <button id="btn-expand-bc" data-magnetic class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">EXPAND FULLSCREEN ↗</button>
+
+          <button id="btn-expand-bc" aria-controls="bc-card" aria-expanded="false" class="choice-btn active px-3.5 py-2 rounded-full cursor-pointer">EXPAND FULLSCREEN ↗</button>
           <button id="btn-pin-top" data-magnetic class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">PIN TO TOP</button>
         </div>
         <label class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">
@@ -223,9 +228,9 @@
         ARCHIVE
       </div>
 
-      <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+      <div class="gallery-opening-copy relative z-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
         <div class="md:col-span-6 space-y-5 reveal-up">
-          <p class="mono-ui opacity-65 handle-case">YAMADA YUI · @okkyuii</p><h2 id="studio-headline" class="display-font" style="font-size:clamp(2rem,4vw,4rem);line-height:1.05">Characters, brought to life.</h2><p id="studio-tagline" class="mono-body"></p>
+          <p class="mono-ui opacity-65 handle-case">YAMADA YUI · @okkyuii</p><h2 id="studio-headline" class="display-font" style="font-size:clamp(2rem,4vw,4rem);line-height:1.05">Characters, brought to life.</h2><p id="studio-tagline" class="mono-body" hidden></p>
           <div class="flex flex-wrap items-center gap-3">
             <button id="btn-inline-edit-lore" class="choice-btn px-3 py-1.5 rounded-full cursor-pointer">
               <span class="text-swap">EDIT TEXT</span>
@@ -240,9 +245,9 @@
               <div class="flex flex-col gap-1">
                 <div class="flex items-center gap-1.5 mono-ui opacity-75">
                   <span id="flip-led" class="flip-led"></span>
-                  <span>YOUR LIKE</span>
+                  <span id="flip-likes-label">TOTAL LIKES</span>
                 </div>
-                <div id="flip-drums" class="flip-drums"></div>
+                <div id="flip-drums" class="flip-drums" aria-hidden="true"></div><span id="flip-likes-status" class="sr-only" role="status" aria-live="polite">Loading shared likes</span>
               </div>
             </div>
           </div>
@@ -250,26 +255,18 @@
 
         <div class="md:col-span-6 space-y-6">
           <p id="context-lore" data-scrub-text="true" class="mono-body hanging-quote-wrap opacity-90"></p>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mono-ui">
+          <div class="camera-settings-grid grid gap-2.5 mono-ui">
             <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 40ms;">
               <p class="opacity-55">ISO</p>
-              <p id="exif-iso" class="text-sm font-semibold mt-0.5 tabular-nums">400</p>
+              <p id="exif-iso" class="text-sm font-semibold mt-0.5 tabular-nums">—</p>
             </div>
             <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 90ms;">
               <p class="opacity-55">SHUTTER</p>
-              <p id="exif-shutter" class="text-sm font-semibold mt-0.5 tabular-nums">1/250S</p>
+              <p id="exif-shutter" class="text-sm font-semibold mt-0.5 tabular-nums">—</p>
             </div>
             <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 140ms;">
               <p class="opacity-55">APERTURE</p>
-              <p id="exif-aperture" class="text-sm font-semibold mt-0.5 tabular-nums">F/2.0</p>
-            </div>
-            <div class="exif-cell rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 190ms;">
-              <p class="opacity-55">LENS</p>
-              <p id="exif-focal" class="text-sm font-semibold mt-0.5 tabular-nums">50MM</p>
-            </div>
-            <div class="exif-cell col-span-2 sm:col-span-1 rounded-[12px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-3" style="transition-delay: 240ms;">
-              <p class="opacity-55">RIG</p>
-              <p id="exif-lights" class="text-xs font-semibold mt-0.5 truncate">NATURAL + HALATION</p>
+              <p id="exif-aperture" class="text-sm font-semibold mt-0.5 tabular-nums">—</p>
             </div>
           </div>
         </div>
@@ -396,7 +393,7 @@
  <div id="client-terminal" class="client-terminal" data-phase="ready">
   <div class="terminal-chrome">
     <span class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-    <span class="terminal-caption">frame.ww — client vault</span>
+    <span class="terminal-caption">yui.hhh — client vault</span>
     <span class="terminal-connection"><i aria-hidden="true"></i><span id="terminal-phase">READY</span></span>
   </div>
   <form id="client-form" class="client-form terminal-body">
@@ -444,46 +441,59 @@
       </div>
     </section>
 
-    <!-- SECTION 6: FOOTER & NEXT SHOOT -->
-    <section id="footer-cta" style="order: 7;" class="relative w-full px-5 sm:px-8 pt-16 pb-28 overflow-hidden">
+    <!-- Client questions: native disclosures, independently expandable -->
+    <section id="faq-section" style="order: 7;" aria-labelledby="faq-heading">
+      <div class="faq-wrap">
+        <div class="faq-header reveal-up">
+          <h2 id="faq-heading" class="display-font">Questions? Answers.</h2>
+          <button id="faq-toggle-all" type="button" aria-controls="faq-list" hidden>Expand all</button>
+        </div>
+        <div id="faq-list" class="faq-list">
+          <details class="faq-item reveal-up"><summary><span>How do I book a photoshoot?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Select Book a shoot and share your character, preferred date, location and ideas. I’ll discuss the details with you before confirming the session.</p></div></details>
+          <details class="faq-item reveal-up"><summary><span>How much does a shoot cost, and when will I receive my photos?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>The quote and delivery timeline depend on the scope of the shoot, location and editing needs. I’ll discuss both with you before confirming the booking.</p></div></details>
+          <details class="faq-item reveal-up"><summary><span class="faq-concert-question">Do you photograph concerts?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Absolutely. Same camera, significantly louder soundtrack. I cover concerts alongside cosplay and editorial shoots. Send me the event date, venue and the kind of coverage you have in mind.</p><p class="faq-concert-link"><a href="/concerts.html"><span class="faq-concert-label"><span>Explore the concert portfolio</span><span class="faq-concert-arrow" aria-hidden="true">↗</span></span></a></p></div></details>
+          <details class="faq-item reveal-up"><summary><span>How do I access my private gallery?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Once your collection is ready, use the access code I share with you in the Client Vault on this site. Your private gallery is separate from the public portfolio.</p></div></details>
+          <details class="faq-item reveal-up"><summary><span>Can I download my photos?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Private client galleries support individual photo downloads and a bulk download option. Public portfolio images are intended for viewing rather than downloading.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FOOTER & Next shoot -->
+    <section id="footer-cta" style="order: 8;" class="relative w-full px-5 sm:px-8 pt-16 pb-28 overflow-hidden">
       <div id="wm-handle" class="absolute -top-4 left-0 pointer-events-none select-none display-font font-black text-[clamp(5.2rem,17vw,15rem)] opacity-[0.06] leading-none whitespace-nowrap">
         @okkyuii
       </div>
 
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-end gap-8">
-        <div class="lg:col-span-6 space-y-6 pb-8">
-          <div class="reveal-up flex flex-wrap items-center gap-3 mono-ui">
-            <span class="w-2 h-2 rounded-full" style="background: var(--peak-orange);"></span>
-            <span class="opacity-85 font-semibold">COSPLAY PHOTOGRAPHY</span>
-            <span class="opacity-45">·</span>
-            <span id="footer-handle" class="handle-case font-medium opacity-90 sync-handle">@okkyuii</span>
-          </div>
-          <button id="btn-footer-book" data-magnetic class="reveal-up block w-fit max-w-full text-left display-font font-medium cursor-pointer leading-tight" style="font-size: clamp(2.5rem, 5vw, 4.4rem); transition-delay: 80ms;" data-split="true">Let’s make a frame ↗</button>
-          <p class="reveal-up mono-ui opacity-72 max-w-sm" style="transition-delay: 140ms;">
-            LET’S PLAN YOUR CHARACTER SHOOT — DM <span class="handle-case font-semibold opacity-100 sync-handle">@okkyuii</span> OR SEND AN INQUIRY.
+      <div class="footer-layout relative z-10">
+        <div class="footer-contact">
+          <h2 id="footer-heading" class="reveal-up block w-fit max-w-full text-left display-font font-medium leading-tight" style="font-size: clamp(2.5rem, 5vw, 4.4rem); transition-delay: 80ms;" data-split="true">Let’s make a frame.</h2>
+          <p class="footer-summary reveal-up" style="transition-delay: 140ms;">
+            Have a character in mind? Let’s plan your shoot.
           </p>
-          <div class="flex flex-wrap gap-5 mono-ui opacity-75 pt-2">
-            <button data-scroll="#hero-stage-shell" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 40ms;">TOP</button>
-            <button data-scroll="#black-stage-section" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 100ms;">BLACK STAGE</button>
-            <button data-scroll="#gallery-section" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 160ms;">GALLERY</button>
-            <a class="footer-link-stagger hover:opacity-100 whitespace-nowrap" href="/admin">STUDIO ADMIN ↗</a><a href="https://www.instagram.com/okkyuii/" target="_blank" rel="noopener noreferrer" class="footer-link-stagger hover:opacity-100 whitespace-nowrap">INSTAGRAM ↗</a><button id="btn-footer-menu" class="footer-link-stagger hover:opacity-100 cursor-pointer whitespace-nowrap" style="transition-delay: 220ms;">ALL SHOOTS</button>
+          <div class="footer-actions reveal-up">
+          <button id="footer-book" type="button" class="footer-book" aria-controls="book-drawer" aria-expanded="false">Book a shoot <span aria-hidden="true">↗</span></button>
+
           </div>
         </div>
 
-        <button id="next-shoot-card" data-tilt="soft" class="reveal-solid lg:col-span-6 w-full text-left text-[#f2f3ee] cursor-pointer shadow-tint-strong" data-cursor-icon="→" data-cursor-label="LOAD SHOOT">
+        <button id="next-shoot-card" type="button" class="reveal-solid w-full text-left cursor-pointer" data-cursor-icon="→" data-cursor-label="LOAD SHOOT">
           <div class="next-card-content">
-            <p id="next-shoot-kicker" class="mono-ui next-kicker">NEXT SHOOT</p>
+            <p id="next-shoot-kicker" class="mono-ui next-kicker">Next shoot</p>
             <div class="next-title-wrap"><h3 id="next-shoot-title" class="display-font font-medium">Rose Kingdom</h3><p id="next-shoot-sub" class="mono-ui next-sub">COSPLAY PORTRAITS</p></div>
-            <span class="next-card-action"><span class="mono-ui">VIEW SHOOT</span><span class="next-arrow" aria-hidden="true">→</span></span>
+            <span class="next-card-action"><span class="next-action-label">View shoot</span><span class="next-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg></span></span>
           </div>
           <div class="next-card-media"><img id="next-shoot-img" alt="" loading="lazy" decoding="async"><span class="next-card-index mono-ui" id="next-card-index"></span></div>
         </button>
+      </div>
+      <div class="footer-utility yui-footer">
+        <small class="footer-copyright">© 2026 okkyuii. All rights reserved.</small>
+        <nav class="yui-footer-links" aria-label="Footer links"><a href="https://www.instagram.com/okkyuii/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="/admin">Studio</a></nav>
       </div>
     </section>
   </main>
 
   <!-- Smoked Liquid-Glass Collapsing Floating Dock -->
-  <nav id="floating-dock" aria-label="Quick navigation">
+  <nav data-glass-skip id="floating-dock" aria-label="Quick navigation">
     <div id="dock-tooltip" class="dock-tooltip mono-ui" role="status" aria-live="polite">
       <span id="dock-tooltip-label" class="text-swap">Home</span>
       <span class="opacity-45">·</span>
@@ -494,6 +504,7 @@
 
     <div id="dock-shell" class="dock-shell">
       <div id="dock-pill" class="dock-pill dock-glass">
+        <div id="dock-real-glass" data-glass-host data-glass-skip aria-hidden="true"></div>
         <!-- Specular liquid glass shimmer overlay -->
         <span id="dock-shimmer" class="dock-shimmer" aria-hidden="true"></span>
 
@@ -503,7 +514,7 @@
           <circle id="dock-progress-ring" class="dock-progress-ring" cx="28" cy="28" r="26" />
         </svg>
 
-        <!-- Expanded 5-Tab Bar -->
+        <!-- Expanded 4-Tab Bar -->
         <div id="dock-items" class="dock-items">
           <span id="dock-indicator" aria-hidden="true"></span>
 
@@ -514,13 +525,6 @@
             </span>
           </button>
 
-          <button id="dock-stage" type="button" class="dock-item" aria-label="Stage" data-section="#black-stage-section" data-tab-name="Stage" data-tab-key="stage">
-            <span class="dock-icon-swap" aria-hidden="true">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M10 8.8l5.2 3.2L10 15.2z"/></svg>
-              <svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 2.5h7a6 6 0 0 1 6 6v7a6 6 0 0 1-6 6h-7a6 6 0 0 1-6-6v-7a6 6 0 0 1 6-6zm1.5 6.3a.8.8 0 0 0-1.2.69v5.02a.8.8 0 0 0 1.2.69l4.35-2.51a.8.8 0 0 0 0-1.38L10 8.8z"/></svg>
-            </span>
-          </button>
-
           <button id="dock-gallery" type="button" class="dock-item" aria-label="Gallery" data-section="#gallery-section" data-tab-name="Gallery" data-tab-key="gallery">
             <span class="dock-icon-swap" aria-hidden="true">
               <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="9.5" r="1.6"/><path d="M4 17.5l4.8-4.8a1.5 1.5 0 0 1 2.1 0L14 16l2.4-2.4a1.5 1.5 0 0 1 2.1 0L21 16"/></svg>
@@ -528,18 +532,12 @@
             </span>
           </button>
 
-          <button id="dock-lab" type="button" class="dock-item" aria-label="Client galleries" data-section="#client-access" data-tab-name="Clients" data-tab-key="lab">
-            <span class="dock-icon-swap" aria-hidden="true">
-              <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.8"/><path d="M20 20l-4.2-4.2"/></svg>
-              <svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path d="M11 3.2a7.8 7.8 0 1 0 4.82 13.92l3.44 3.44a1.1 1.1 0 0 0 1.56-1.56l-3.44-3.44A7.8 7.8 0 0 0 11 3.2zm0 2.8a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
-            </span>
+          <button id="dock-lab" type="button" class="dock-item" aria-label="Client Vault" data-section="#client-access" data-tab-name="Client Vault" data-tab-key="lab">
+            <span class="dock-icon-swap" aria-hidden="true"><svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="10" rx="2.5"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5M12 14.5v2"/></svg><svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 10V7a4.5 4.5 0 1 1 9 0v3h.5a3.5 3.5 0 0 1 3.5 3.5v5A3.5 3.5 0 0 1 17 22H7a3.5 3.5 0 0 1-3.5-3.5v-5A3.5 3.5 0 0 1 7 10h.5ZM9.5 10h5V7a2.5 2.5 0 0 0-5 0v3Zm3.5 5a1 1 0 1 0-2 0v2a1 1 0 1 0 2 0v-2Z"/></svg></span>
           </button>
 
-          <button id="dock-picker" type="button" class="dock-item" aria-label="Shoots" data-tab-name="Shoots">
-            <span class="dock-avatar-wrap" aria-hidden="true">
-              <span id="dock-avatar-ring" class="dock-avatar-ring"></span>
-              <span id="dock-avatar-dot" class="dock-avatar-dot"></span>
-            </span>
+          <button id="dock-picker" type="button" class="dock-item" aria-label="Browse shoots" aria-controls="menu-overlay" aria-haspopup="dialog" data-tab-name="Shoots">
+            <span class="dock-icon-swap" aria-hidden="true"><svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>
           </button>
         </div>
 
@@ -553,46 +551,48 @@
       <span class="dock-goo-bridge" aria-hidden="true"></span>
 
       <!-- Accent BOOK Circle -->
-      <button id="dock-book" type="button" class="dock-book von-restorff-pill mono-ui">BOOK</button>
+      <button id="dock-book" aria-controls="book-drawer" aria-expanded="false" type="button" class="dock-book von-restorff-pill mono-ui">BOOK</button>
     </div>
   </nav>
 
   <!-- Shoot navigation overlay -->
   <div id="menu-overlay" class="opacity-0 invisible" role="dialog" aria-modal="true" aria-label="Shoot archive" aria-hidden="true" inert>
-    <div class="shoot-menu-header mono-ui">
-      <span class="handle-case">// CS · <span class="sync-handle">@okkyuii</span> — SHOOT ARCHIVE</span>
-      <button id="btn-close-menu" type="button">CLOSE ✕</button>
+    <div class="shoot-menu-header">
+      <div class="archive-heading"><h2>Shoot archive.</h2><p>Explore the photography collections.</p></div>
+      <button id="btn-close-menu" type="button">Close <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
     </div>
     <div id="menu-shoot-list" aria-label="Photography collections"></div>
-    <div class="shoot-menu-footer mono-ui">
-      <span id="menu-count">7 SETS AVAILABLE</span>
-      <span>CLICK ANY SET TO LAUNCH</span>
-    </div>
+    <div class="shoot-menu-footer"><span id="menu-count">Collections</span><span>Select a shoot to explore</span></div>
   </div>
 
   <!-- Lightbox Modal -->
-  <div id="lightbox-modal" class="fixed inset-0 min-h-[100svh] z-[85] isolate bg-[#070906]/92 backdrop-blur-md flex flex-col justify-between p-5 sm:p-8 text-[#edf0eb] opacity-0 invisible transition-all duration-300">
-    <div class="flex items-center justify-between mono-ui">
-      <span id="lb-counter" class="text-white/78 tabular-nums">01 / 04</span>
-      <button id="lb-close" class="px-3.5 py-1.5 rounded-full border border-white/25 hover:bg-white/10 cursor-pointer whitespace-nowrap">CLOSE ✕</button>
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true" inert class="fixed inset-0 min-h-[100svh] z-[85] isolate flex flex-col text-[#edf0eb] opacity-0 invisible transition-all duration-300">
+    <div class="lb-header mono-ui">
+      <span id="lb-counter" class="tabular-nums" aria-live="polite">01 / 04</span>
+      <button id="lb-close" type="button" aria-label="Close photo viewer"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-    <div class="relative flex-1 flex items-center justify-center my-4 min-h-0">
-      <button id="lb-prev" aria-label="Previous frame" class="absolute left-0 sm:left-4 z-10 w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 flex items-center justify-center cursor-pointer">←</button>
-      <div class="relative w-full max-w-4xl h-full max-h-[72svh] rounded-[18px] overflow-hidden bg-[#131612] shadow-tint-strong">
-        <canvas id="lb-canvas" class="absolute inset-0 w-full h-full block"></canvas>
-        <img id="lb-img" src="" alt="Expanded frame" class="hidden absolute inset-0 w-full h-full object-contain" />
+    <div id="lb-stage" data-multiple="false">
+      <div id="lb-photo-slot">
+        <div id="lb-photo-frame" data-photo-state="loading">
+          <canvas id="lb-canvas" hidden aria-hidden="true"></canvas>
+          <img id="lb-img" alt="Expanded frame" class="hidden" />
+        </div>
+        <span id="lb-photo-status" class="mono-ui" role="status" aria-live="polite">Loading photo…</span>
       </div>
-      <button id="lb-next" aria-label="Next frame" class="absolute right-0 sm:right-4 z-10 w-10 h-10 rounded-full bg-white/12 hover:bg-white/22 flex items-center justify-center cursor-pointer">→</button>
     </div>
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <span id="lb-title" class="display-font text-xl font-medium">Frame Title</span>
-      <span id="lb-meta" class="mono-ui text-white/75">EXIF</span>
+    <div id="lb-navigation" class="lb-footer" data-multiple="false" aria-label="Photograph navigation">
+      <button id="lb-prev" type="button" aria-label="Previous frame"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5.5 7.5 12l6.5 6.5"/></svg></button>
+      <div class="lb-caption" aria-live="polite" aria-atomic="true">
+        <span id="lb-title" class="display-font">Frame Title</span>
+        <span id="lb-meta" class="mono-ui">EXIF</span>
+      </div>
+      <button id="lb-next" type="button" aria-label="Next frame"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.5 16.5 12 10 18.5"/></svg></button>
     </div>
   </div>
 
   <!-- Booking Drawer -->
   <div id="book-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
-  <aside id="book-drawer" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[430px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
+  <aside id="book-drawer" role="dialog" aria-modal="true" aria-label="Request a shoot" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[430px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
         <div>
@@ -604,13 +604,13 @@
 
       <div id="book-packages" class="grid grid-cols-1 gap-2">
         <button type="button" class="choice-btn active p-3 rounded-[10px] text-left cursor-pointer" data-pkg="MINI CON SET">
-          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">MINI CON SET</span><span class="whitespace-nowrap">CONVENTION</span></div>
-        </button>
-        <button type="button" class="choice-btn p-3 rounded-[10px] text-left cursor-pointer" data-pkg="STUDIO EDITORIAL">
-          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">STUDIO EDITORIAL</span><span class="whitespace-nowrap">PORTRAIT</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">Mini Con Set</span><span class="whitespace-nowrap">CONVENTION</span></div>
         </button>
         <button type="button" class="choice-btn p-3 rounded-[10px] text-left cursor-pointer" data-pkg="FULL CONCEPT">
-          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">FULL CONCEPT</span><span class="whitespace-nowrap">CREATIVE</span></div>
+          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">Full Concept</span><span class="whitespace-nowrap">CREATIVE</span></div>
+        </button>
+        <button type="button" class="choice-btn p-3 rounded-[10px] text-left cursor-pointer" data-pkg="CONCERT COVERAGE">
+          <div class="flex items-center justify-between gap-2"><span class="whitespace-nowrap">Concert Coverage</span><span class="whitespace-nowrap">LIVE MUSIC</span></div>
         </button>
       </div>
 
@@ -632,11 +632,11 @@
             <span>→</span>
           </button>
         </div>
-        <input id="bk-name" aria-label="Your name" type="text" required placeholder="Your Name / Handle" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <input id="bk-contact" type="email" required aria-label="Your email" placeholder="Your email" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <input id="bk-char" aria-label="Character" type="text" required placeholder="Character (e.g. Shinobu Kocho)" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <input id="bk-date" aria-label="Preferred date" type="date" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
-        <textarea id="bk-notes" aria-label="Shoot notes" rows="3" placeholder="Lighting mood, props, location ideas..." class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui resize-none"></textarea>
+        <label class="book-field" for="bk-name"><span>Your name / handle</span><input id="bk-name" aria-label="Your name" type="text" autocomplete="name" required placeholder="Your Name / Handle" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field" for="bk-contact"><span>Email address</span><input id="bk-contact" type="email" autocomplete="email" inputmode="email" required aria-label="Your email" placeholder="Your email" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field" for="bk-char"><span>Character</span><input id="bk-char" aria-label="Character" type="text" required placeholder="Character (e.g. Shinobu Kocho)" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field book-date-field" for="bk-date"><span>Preferred date <small>· optional</small></span><input id="bk-date" aria-label="Preferred date" type="date" class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" /></label>
+        <label class="book-field" for="bk-notes"><span>Shoot notes <small>· optional</small></span><textarea id="bk-notes" aria-label="Shoot notes" rows="3" placeholder="Lighting mood, props, location ideas..." class="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui resize-none"></textarea></label>
         <label class="check-toggle mono-ui pt-1">
           <input id="bk-consent" type="checkbox" checked />
           <span class="check-box" aria-hidden="true">
@@ -671,45 +671,44 @@
 
   <!-- Customize Drawer -->
   <div id="customize-backdrop" class="fixed inset-0 z-[70] bg-black/55 backdrop-blur-sm opacity-0 invisible transition-all duration-300"></div>
-  <aside id="customize-drawer" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong" style="transition-timing-function: var(--ease-slow-in-out);">
+  <aside id="customize-drawer" role="dialog" aria-label="Customize appearance" aria-modal="true" inert class="fixed top-0 right-0 bottom-0 min-h-[100svh] z-[71] w-full max-w-[400px] bg-[var(--bg-canvas)] text-[var(--ink)] border-l border-[var(--ink-faint)] p-6 flex flex-col justify-between overflow-y-auto translate-x-full transition-transform duration-500 shadow-tint-strong">
     <div class="space-y-6">
-      <div class="flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
+      <div class="settings-header flex items-center justify-between pb-4 border-b border-[var(--ink-faint)]">
         <div>
-          <p class="mono-ui opacity-50">SITE CONTROLS</p>
+          <p class="mono-ui opacity-50">Site controls</p>
           <h3 class="display-font text-2xl font-medium mt-0.5">Customize</h3>
         </div>
-        <button id="btn-close-customize" class="choice-btn px-3 py-1.5 rounded-full cursor-pointer">CLOSE ✕</button>
+        <button id="btn-close-customize" class="choice-btn px-3 py-1.5 rounded-full cursor-pointer" aria-label="Close appearance">×</button>
       </div>
 
-      <div class="space-y-2">
-        <p class="mono-ui opacity-50">CANVAS THEME</p>
+      <div class="space-y-2 settings-group">
+        <p class="mono-ui opacity-50">Appearance</p>
         <!-- 3-Way Theme Switch -->
         <div class="theme-detent-shell">
-          <div class="flex items-center justify-between mono-ui opacity-65 mb-1.5 px-1">
-            <span>LIGHT</span>
-            <span>AUTO</span>
-            <span>DARK</span>
-          </div>
-          <div id="theme-detent-track" class="theme-detent-track" role="group" aria-label="3-Way Theme Switch">
+          <div id="theme-detent-track" class="theme-detent-track" role="group" aria-label="Appearance mode">
             <div id="theme-detent-thumb" class="theme-detent-thumb"></div>
-            <button type="button" class="theme-detent-btn" data-mode="light" aria-pressed="false">PAPER</button>
-            <button type="button" class="theme-detent-btn" data-mode="auto" aria-pressed="true">SAGE</button>
-            <button type="button" class="theme-detent-btn" data-mode="dark" aria-pressed="false">DARK</button>
+            <button type="button" class="theme-detent-btn" data-mode="light" aria-pressed="false">Light</button>
+            <button type="button" class="theme-detent-btn" data-mode="auto" aria-pressed="true">Auto</button>
+            <button type="button" class="theme-detent-btn" data-mode="dark" aria-pressed="false">Dark</button>
           </div>
+          <p class="theme-choice-note">Auto follows your device. Tap or swipe to change.</p>
         </div>
-        <div id="theme-swatches" class="grid grid-cols-4 gap-2 pt-1">
-          <button class="choice-btn active py-2 rounded-[6px] cursor-pointer" data-theme-pick="sage">SAGE</button>
-          <button class="choice-btn py-2 rounded-[6px] cursor-pointer" data-theme-pick="paper">PAPER</button>
-          <button class="choice-btn py-2 rounded-[6px] cursor-pointer" data-theme-pick="dark">DARK</button>
-          <button class="choice-btn py-2 rounded-[6px] cursor-pointer" data-theme-pick="cream">CREAM</button>
+        <div id="theme-swatches" class="grid grid-cols-2 gap-2 pt-1" role="group" aria-label="Optional color palettes">
+          <button type="button" class="choice-btn py-2 rounded-[6px] cursor-pointer" data-theme-pick="sage" aria-pressed="false">Sage</button>
+          <button type="button" class="choice-btn py-2 rounded-[6px] cursor-pointer" data-theme-pick="cream" aria-pressed="false">Cream</button>
         </div>
       </div>
 
-      <div class="space-y-2">
-        <p class="mono-ui opacity-50">ACCENT COLOR</p>
-        <div id="accent-swatches" class="flex flex-wrap items-center gap-2">
-          <button class="choice-btn active px-3 py-1.5 rounded-full cursor-pointer" data-accent="AUTO">MATCH SHOOT</button>
-          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#ff5a2d" data-accent="#ff5a2d" aria-label="Vermilion"></button>
+      <div class="space-y-2 settings-group">
+        <p class="mono-ui opacity-50">Accent color</p>
+        <div id="accent-swatches" class="flex flex-wrap items-center gap-2" role="group" aria-label="Accent colors">
+          <button class="choice-btn active px-3 py-1.5 rounded-full cursor-pointer" data-accent="AUTO">Match shoot</button>
+          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#b92b39" data-accent="#b92b39" aria-label="Lingyang Crimson" title="Lingyang Crimson" aria-pressed="false"></button>
+          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#d94832" data-accent="#d94832" aria-label="Mortenax Blade · Coral" title="Mortenax Blade · Coral" aria-pressed="false"></button>
+          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#a89bd3" data-accent="#a89bd3" aria-label="Rose Kingdom · Lavender" title="Rose Kingdom · Lavender" aria-pressed="false"></button>
+          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#e64b72" data-accent="#e64b72" aria-label="Houshou Marine · Rose" title="Houshou Marine · Rose" aria-pressed="false"></button>
+          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#dda55e" data-accent="#dda55e" aria-label="Amo Empool · Amber" title="Amo Empool · Amber" aria-pressed="false"></button>
+          <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#51aeb2" data-accent="#51aeb2" aria-label="Dan Heng · Teal" title="Dan Heng · Teal" aria-pressed="false"></button>
           <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#d4b56a" data-accent="#d4b56a" aria-label="Gold"></button>
           <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#5ee6f5" data-accent="#5ee6f5" aria-label="Cyan"></button>
           <button class="w-7 h-7 rounded-full border border-white/40 cursor-pointer transition-transform hover:scale-110" style="background:#a65cf6" data-accent="#a65cf6" aria-label="Violet"></button>
@@ -717,26 +716,31 @@
         </div>
       </div>
 
-      <div class="space-y-2">
-        <p class="mono-ui opacity-50">MOTION CONTROLS</p>
+      <div class="space-y-2 settings-group">
+        <p class="mono-ui opacity-50">Motion & feedback</p>
         <div class="grid grid-cols-2 gap-2">
           <button id="opt-motion-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Full Flowing</button>
-          <button id="opt-marquee-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Marquee: ON</button>
+          <button id="opt-marquee-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Ticker motion: ON</button>
           <button id="opt-scrub-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Scroll Scrub: ON</button>
           <button id="opt-peak-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer">Peak-End FX: ON</button>
           <button id="opt-cursor-toggle" class="choice-btn active py-2 rounded-[6px] cursor-pointer col-span-2">Custom Cursor: ON</button>
+          <label class="haptic-setting col-span-2" for="opt-haptic-toggle">
+            <div><span>Tap feedback</span><small id="haptic-support">Subtle feedback on supported devices.</small></div>
+            <input id="opt-haptic-toggle" type="checkbox" switch checked role="switch" aria-describedby="haptic-support">
+          </label>
+          <label class="haptic-setting col-span-2" for="opt-toast-sound-toggle"><div><span>Toast sound</span><small id="toast-sound-support">Soft cue on the concert suggestion.</small></div><input id="opt-toast-sound-toggle" type="checkbox" switch checked role="switch" aria-describedby="toast-sound-support"></label>
         </div>
       </div>
 
       <div class="space-y-2 pt-3 border-t border-[var(--ink-faint)]">
-        <p class="mono-ui opacity-68">STUDIO / COSPLAYER PROFILE</p>
-        <input id="prof-wordmark" type="text" value="frame.ww" placeholder="Wordmark (e.g. frame.ww)" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
+        <p class="mono-ui opacity-68">Studio / cosplayer profile</p>
+        <input id="prof-wordmark" type="text" value="yui.hhh" placeholder="Wordmark (e.g. yui.hhh)" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
         <input id="prof-handle" type="text" value="@okkyuii" placeholder="Cosplayer Handle (e.g. @okkyuii)" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui handle-case" />
-        <input id="prof-copyright" type="text" value="© 2026 @okkyuii · FRAME.WW" placeholder="Copyright Line" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui handle-case" />
+        <input id="prof-copyright" type="text" value="© 2026 @okkyuii · YUI.HHH" placeholder="Copyright Line" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui handle-case" />
       </div>
 
       <div class="space-y-2 pt-3 border-t border-[var(--ink-faint)]">
-        <p class="mono-ui opacity-68">ADD NEW COSPLAY SHOOT</p>
+        <p class="mono-ui opacity-68">Add new cosplay shoot</p>
         <input id="new-shoot-title" type="text" placeholder="Character Title (e.g. Phoebe)" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
         <input id="new-shoot-sub" type="text" placeholder="Mood / Subtitle" class="w-full px-3 py-2 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] mono-ui" />
         <div class="flex items-center gap-2">
@@ -747,18 +751,34 @@
     </div>
 
     <div class="pt-5 border-t border-[var(--ink-faint)] mt-6">
-      <button id="btn-reset-defaults" class="choice-btn w-full py-2.5 rounded-full cursor-pointer">RESET SAVED DATA</button>
+      <button id="btn-reset-defaults" class="choice-btn w-full py-2.5 rounded-full cursor-pointer">Reset saved data</button>
     </div>
   </aside>
 
   <div id="curtain-transition" class="fixed inset-0 z-[80] bg-[#0b0c0b] opacity-0 pointer-events-none"></div>
   <div id="peak-burst-layer" class="fixed inset-0 pointer-events-none z-[95] overflow-hidden"></div>
-  <dialog id="client-dialog"><button type="button" id="client-close" aria-label="Close image">✕</button><img id="client-image" alt=""></dialog><div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 scale-95 opacity-0 pointer-events-none z-[100] px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg-canvas)] mono-ui shadow-xl transition-all duration-300 flex items-center gap-2">
-    <span id="toast-icon" class="icon-swap-wrap">✓</span>
-    <span id="toast-text">OK</span>
+  <dialog id="client-dialog"><div class="client-dialog-actions"><a id="client-lightbox-download" class="client-download-link" hidden>↓ Download photo</a><button type="button" id="client-close" aria-label="Close image"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><img id="client-image" alt=""></dialog><div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed top-20 left-1/2 -translate-x-1/2 -translate-y-4 scale-95 opacity-0 pointer-events-none z-[100] px-4 py-2 rounded-full bg-[var(--ink)] text-[var(--bg-canvas)] mono-ui shadow-xl transition-all duration-300 flex items-center gap-2">
+    <span id="toast-icon" aria-hidden="true" class="icon-swap-wrap">✓</span>
+    <span id="toast-text"></span>
   </div>
 
-  <script defer src="/frame.js"></script>
+  <aside id="concert-toast" class="concert-toast" aria-label="Concert portfolio suggestion" data-glass-skip hidden inert>
+    <div id="concert-toast-glass" data-glass-host data-glass-skip aria-hidden="true"></div>
+    <a id="concert-toast-link" class="concert-toast-link" href="/concerts.html"><img src="/photos/concerts/yui_2251.webp" width="56" height="56" alt="" loading="lazy"><span class="concert-toast-copy"><strong>Concert portfolio</strong><span>View live photography</span></span></a>
+    <button id="concert-toast-close" type="button" aria-label="Dismiss concert suggestion">✕</button>
+  </aside>
+  <div id="concert-toast-announcement" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script defer src="/client-downloads.js"></script>
+  <script defer src="/edge-resistance.js"></script>
+  
+  <div id="sileo-toast-root"></div>
+  <script defer src="/sileo-toast.js?v=0.1.6-36"></script>
+  <script defer src="/frame.js?v=78"></script>
+  <script defer src="/liquid-glass-dock.js?v=dock-toast-glass-20261225-5"></script>
+<script defer src="/toast-sound.js?v=26"></script>
+<script defer src="/theme-swipe.js?v=40"></script>
+<script defer src="/opening.js?v=74"></script>
 </body>
 </html>
 

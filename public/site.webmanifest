@@ -1,0 +1,24 @@
+{
+  "name": "yui.hhh — Yamada Yui",
+  "short_name": "yui.hhh",
+  "description": "Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#d8dbd4",
+  "background_color": "#d8dbd4",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

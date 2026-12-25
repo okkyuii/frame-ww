@@ -1,1 +1,9 @@
-import fs from 'node:fs/promises';import path from 'node:path';const root=new URL('../',import.meta.url);process.chdir(root.pathname);const assets={};for(const [folder,prefix] of [['src',''],['public/photos','/photos']]){for(const f of await fs.readdir(folder)){if(f==='worker.js'||!(/\.(html|css|js|jpg|png|webp)$/.test(f)))continue;const ext=path.extname(f),mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'}[ext];assets[prefix+'/'+f]=[mime,(await fs.readFile(folder+'/'+f)).toString('base64')]}}await fs.mkdir('dist/server',{recursive:true});await fs.mkdir('dist/.openai',{recursive:true});await fs.writeFile('dist/server/index.js','const ASSETS = '+JSON.stringify(assets)+';\n'+await fs.readFile('src/worker.js','utf8'));await fs.copyFile('.openai/hosting.json','dist/.openai/hosting.json');console.log('Worker built with '+Object.keys(assets).length+' assets');
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const manifest=JSON.parse(await fs.readFile('manifest.json','utf8'));
+for(const [name,{hash,size}] of Object.entries(manifest)){
+  const bytes=await fs.readFile('public'+name);
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex').slice(0,32)!==hash)throw Error('Asset integrity failed: '+name);
+}
+await fs.mkdir('dist',{recursive:true});await fs.cp('public','dist/assets',{recursive:true});
+console.log('Verified and built '+Object.keys(manifest).length+' public assets. No deployment performed.');

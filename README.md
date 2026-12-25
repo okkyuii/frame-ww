@@ -1,21 +1,53 @@
-# Yamada Yui — Photography
-An original responsive photography portfolio inspired by tactile camera controls and editorial studio websites. The site includes a public filterable gallery, a keyboard-operable lightbox, device-local favorites, a three-state theme, private client collections, inquiries, and the studio admin.
+<div align="center">
 
-## Local preview
-Node.js 22+ recommended. No third-party npm dependencies.
+<img src="public/favicon.png" width="76" alt="yui.hhh icon">
+
+# yui.hhh
+### Chasing the light.
+
+Photography by Yamada Yui · Cosplay &amp; concerts
+
+[![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=for-the-badge)](https://yui-portfolio.yui-hhh.workers.dev/)
+![Release](https://img.shields.io/badge/release-V79-252523?style=for-the-badge)
+![Hosting](https://img.shields.io/badge/cloudflare-workers-F38020?style=for-the-badge)
+
+<img src="public/photos/YUI_3377.webp" width="780" alt="Cosplay editorial photography by Yamada Yui">
+
+</div>
+
+## The portfolio
+
+Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸
+
+| Explore | |
+|---|---|
+| [Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) | Interactive collection browser and public gallery |
+| [Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, responsive gallery and fullscreen viewer |
+| [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin) | Owner-only archive, bulk uploads, client collections and inquiries |
+
+V79 brings a cohesive editorial interface, responsive image sizes, restrained motion, Liquid Glass navigation, and consistent full-screen photo controls. Client galleries are protected by access codes; Studio requires the authorized GitHub owner account.
+
+## Project structure
+
+- `public/` — the exact deployed HTML, CSS, JavaScript and public photo assets.
+- `scripts/` — static preview and release-integrity checks.
+- `vendor/sileo/` — source for the bundled toast UI, with notices in `public/sileo-notices.txt`.
+- `manifest.json` — integrity hashes and byte counts for the release.
+
+## Development
+
+Node.js 22 or newer is recommended. No third-party packages are required for the integrity build or static preview.
+
 ```sh
+npm test
+npm run build
 npm run dev
 ```
-Open http://localhost:3000. Restart after source changes. `npm run build` builds the deployable Worker.
 
-## Google SSO for the self-hosted Node preview
-Create an OAuth web application in Google Cloud, enable the email/profile/OpenID scopes, and register the exact redirect URI `http://localhost:3000/auth/google/callback`. Copy `.env.example` to `.env`, fill the authorized Google email, client ID and client secret, and restart. Use /admin. The Google secret must remain server-side. Set APP_ORIGIN and the redirect URI to your own HTTPS base URL if self-hosting. The local server stores images and metadata in .local/storage and sessions in memory.
- 
-## Hosted Sites
-The hosted version uses Sites-managed ChatGPT sign-in and checks the owner email on the server. If your ChatGPT login uses Google, you can use that account; direct Google OAuth is available only in the Node version. Hosting configuration requires ADMIN_EMAIL in the runtime environment and R2 BUCKET for photo storage. Client access codes are random bearer secrets; keep them private and delete a gallery to revoke its link. Do not use a public site URL for confidential material without checking access settings.
+The local visual preview runs at `http://localhost:3000`. It does not access live client records or enable backend features. The live site uses a separately maintained Cloudflare Worker for portfolio state, protected client delivery, and owner sign-in. To protect client privacy, backend implementation, private records, resource configuration, and credentials are intentionally not included in this public repository. Never commit client codes, private photographs, live data or OAuth secrets.
 
-## Sample photographs
-The hero is an AI-generated demo visual. Other placeholders are Unsplash photographs: [Slava Auchynnikau](https://unsplash.com/photos/VZEeuSFdK40), [mountain valley](https://unsplash.com/photos/wTNHub_B1co), [night street](https://unsplash.com/photos/IzXTR79nph0), [Farshad Sheikhzadeh](https://unsplash.com/photos/Z6we7HIAusA). The site marks these as preview imagery; replace with your own photography via the studio. Inquiries appear in the admin inbox, not email delivery.
+## Release
 
-### frame.ww visual integration
-The portfolio now uses the owner's original frame.ww HTML/CSS and animation system, with a compiled local utility stylesheet, real photo archive data, private client galleries and server-backed inquiries. Original image proportions are retained in the gallery and lightbox. Theme and motion preferences are client-local; the like control is a personal bookmark-like reaction, not a fabricated global count. External font styles require network access; system fallbacks are provided. The liquid-glass dock uses the original CSS rather than adding a React/WebGL dependency. Inspiration: [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass), [unslop](https://github.com/heydamir/unslop).
+V79 is published on Cloudflare Workers. The public site uses the stable Workers address above; this repository is the code and public-asset archive.
+
+All photographs are by Yamada Yui. This repository does not grant permission to reuse or redistribute photographs. 
