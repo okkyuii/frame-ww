@@ -8,12 +8,19 @@
 
 <em>Good light spotted. Camera ready. Let's go.</em> 📷
 
-[![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V141-c9ab74?style=flat-square)
-![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
-![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
+[![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://yui-portfolio.yui-hhh.workers.dev/)
+![Release](https://img.shields.io/badge/release-V141-c9ab74?style=flat)
+![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
+![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
-<p align="center"><a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-rounded.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a><br><a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-rounded.gif" width="390" alt="Sound, captured — explore concert photography"></a><a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-rounded.gif" width="390" alt="Your studio — private owner workspace"></a></p>
+<p align="center">
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-rounded.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a>
+</p>
+
+<p align="center">
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-rounded.gif" width="376" alt="Sound, captured — explore concert photography"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-rounded.gif" width="376" alt="Your studio — private owner workspace"></a>
+</p>
 
 [Explore Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [Explore Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
 
