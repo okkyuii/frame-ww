@@ -8,9 +8,10 @@
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
 ![Release](https://img.shields.io/badge/release-V79-c9ab74?style=flat-square)
+![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
-<p align="center"><a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a><br><a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="public/social-concerts.png" width="390" alt="Sound, captured — explore concert photography"></a><a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="public/social-studio.png" width="390" alt="Your studio — private owner workspace"></a></p>
+<p align="center"><a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a><br><a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion.gif" width="390" alt="Sound, captured — explore concert photography"></a><a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion.gif" width="390" alt="Your studio — private owner workspace"></a></p>
 
 [Explore Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [Explore Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
 
@@ -18,26 +19,49 @@
 
 ## Behind the lens
 
+> Chasing the light, one frame at a time.
+
 Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸
 
-Three experiences, one identity: warm ivory, crimson, soft gold and restrained motion.
+**yui.hhh** is Yamada Yui's photography portfolio and private delivery workspace. The public galleries celebrate the characters, performers, and fleeting moments that make a photograph worth keeping. Studio brings the other side of that process into one place.
 
-| Experience | What to expect |
+## Three experiences, one identity
+
+| Explore | Experience |
 | :--- | :--- |
-| **Cosplay** | Interactive character collections and public photographs |
-| **Concerts** | 24 live music photographs, responsive gallery and fullscreen viewer |
-| **Studio** | Private owner workspace for managing the archive, client collections and inquiries |
+| [**Cosplay** ↗](https://yui-portfolio.yui-hhh.workers.dev/) | An interactive character carousel, responsive collections, fullscreen photography and camera metadata. |
+| [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, staged reveals on mobile and immersive fullscreen viewing. |
+| [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | A private owner workspace for organizing the archive, client collections, uploads and inquiries. |
 
-V79 brings a cohesive editorial interface, responsive image sizes, restrained motion, Liquid Glass navigation, and consistent full-screen photo controls. Client galleries are protected by access codes; Studio requires the authorized GitHub owner account.
+### Designed to feel like an app
 
-## Project structure
+- **Editorial photography.** Large type, natural image proportions and room for every picture to breathe.
+- **Purposeful motion.** Soft transitions, a responsive gesture-driven character carousel, and Liquid Glass-inspired navigation.
+- **One visual language.** Lingyang-inspired warm ivory, crimson and soft gold, reflected in the three share cards and app icon.
+- **Made for different screens.** Responsive layouts, mobile-friendly photo browsing and installable web-app artwork.
 
-- `public/` — the exact deployed HTML, CSS, JavaScript and public photo assets.
+## Under the hood
+
+| Layer | Technology |
+| :--- | :--- |
+| Interface | HTML, CSS, JavaScript |
+| Photography | Public WebP assets, responsive layouts and fullscreen viewers |
+| Brand | Original artwork, matching social previews, web app manifest |
+| Hosting | Cloudflare Workers |
+| Delivery | Protected client collections and owner-only Studio access |
+
+The public repository contains the published frontend and public photography assets. Live backend infrastructure, private client photographs, access codes, database records and credentials are intentionally excluded.
+
+<details>
+<summary><b>Project structure & local development</b></summary>
+
+<br>
+
+- `public/` — deployed HTML, CSS, JavaScript, public photos and web-app assets.
+- `branding/` — README artwork and animated preview cards.
 - `scripts/` — static preview and release-integrity checks.
 - `vendor/sileo/` — source for the bundled toast UI, with notices in `public/sileo-notices.txt`.
-- `manifest.json` — integrity hashes and byte counts for the release.
-
-## Development
+- `manifest.json` — release asset hashes and byte counts.
 
 Node.js 22 or newer is recommended. No third-party packages are required for the integrity build or static preview.
 
@@ -47,10 +71,36 @@ npm run build
 npm run dev
 ```
 
-The local visual preview runs at `http://localhost:3000`. It does not access live client records or enable backend features. The live site uses a separately maintained Cloudflare Worker for portfolio state, protected client delivery, and owner sign-in. To protect client privacy, backend implementation, private records, resource configuration, and credentials are intentionally not included in this public repository. Never commit client codes, private photographs, live data or OAuth secrets.
+The local visual preview runs at `http://localhost:3000`. It does not access live client records or enable backend features. The live site uses a separately maintained Cloudflare Worker for portfolio state, protected client delivery, and owner sign-in.
 
-## Release
+</details>
 
-V79 is the published portfolio experience on Cloudflare Workers, with a matching light-mode brand identity across all three social previews and the app icon. The public site uses the stable Workers address above; this repository is the code and public-asset archive.
+## Release notes
 
-All photographs are by Yamada Yui. This repository does not grant permission to reuse or redistribute photographs.
+| Version | Milestone |
+| :--- | :--- |
+| **V79** | Final portfolio interface, mobile gallery refinements, smooth fullscreen controls and Studio polish. |
+| **V80** | Original branded link-preview artwork. |
+| **V81** | Unified light-mode social previews and a matching app icon. |
+
+The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
+
+## Special thanks
+
+To the cosplayers, performers, and everyone who has trusted me to capture their moments. And to the people who have encouraged this little photography project along the way.
+
+Third-party credits are retained in their respective notices, including the bundled Sileo toast component.
+
+---
+
+<div align="center">
+
+<img src="branding/app-icon-rounded.png" width="48" alt="yui.hhh">
+
+**© 2026 Yamada Yui. All photographs and original branding reserved.**
+
+Please ask for permission before reusing or redistributing the photographs. Third-party components retain their respective rights and licenses.
+
+[Visit yui.hhh](https://yui-portfolio.yui-hhh.workers.dev/) · [Back to top](#yuihhh)
+
+</div>
