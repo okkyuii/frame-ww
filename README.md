@@ -61,6 +61,19 @@ A little patience, a little courage, and a lot of *pounce-on-the-light* energy.
 - **One visual language.** Lingyang-inspired warm ivory, crimson and soft gold, reflected in the three share cards and app icon.
 - **Made for different screens.** Responsive layouts, mobile-friendly photo browsing and installable web-app artwork.
 
+<details>
+<summary><b>How to use the portfolio</b></summary>
+
+<br>
+
+- **Browse:** choose Cosplay, Concerts or Studio from the bottom dock. On touch devices, swipe left or right across the dock to move one page at a time. Tap the collapsed circle to expand it again.
+- **View photographs:** scroll through the Cosplay collection or Concerts gallery and open a frame for fullscreen viewing. Use the viewer controls to move between images or close it.
+- **Book:** select Book to open the inquiry drawer, choose a shoot type and enter your details. Close the drawer to return to the portfolio.
+- **Appearance:** use the appearance controls to choose light, dark or automatic appearance and adjust the accent and motion preferences.
+- **Private delivery:** use your supplied client-gallery link and access code; Studio is reserved for the signed-in owner.
+
+</details>
+
 ## Under the hood
 
 | Layer | Technology |
@@ -92,7 +105,7 @@ npm run build
 npm run dev
 ```
 
-The local visual preview runs at `http://localhost:3000`. It does not access live client records or enable backend features. The live site uses a separately maintained Cloudflare Worker for portfolio state, protected client delivery, and owner sign-in.
+The local visual preview runs at `http://localhost:3000`. If that port is already in use, try `PORT=3001 npm run dev`. The Node preview binds to the local computer only. It does not access live client records or enable backend features. The live site uses a separately maintained Cloudflare Worker for portfolio state, protected client delivery, and owner sign-in.
 
 </details>
 
