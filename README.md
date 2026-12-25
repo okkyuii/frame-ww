@@ -6,6 +6,8 @@
 
 **Photography by Yamada Yui · Cosplay &amp; concerts**
 
+<em>Good light spotted. Camera ready. Let's go.</em> 📷
+
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
 ![Release](https://img.shields.io/badge/release-V79-c9ab74?style=flat-square)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
@@ -25,6 +27,15 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 
 **yui.hhh** is Yamada Yui's photography portfolio and private delivery workspace. The public galleries celebrate the characters, performers, and fleeting moments that make a photograph worth keeping. Studio brings the other side of that process into one place.
 
+<div align="center">
+
+| ✦ | ✦ | ✦ |
+| :---: | :---: | :---: |
+| **8** character collections | **24** concert frames | **79** design revisions |
+| Chasing the light | Feeling the rhythm | Finally made it! |
+
+</div>
+
 ## Three experiences, one identity
 
 | Explore | Experience |
@@ -32,6 +43,14 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 | [**Cosplay** ↗](https://yui-portfolio.yui-hhh.workers.dev/) | An interactive character carousel, responsive collections, fullscreen photography and camera metadata. |
 | [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, staged reveals on mobile and immersive fullscreen viewing. |
 | [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | A private owner workspace for organizing the archive, client collections, uploads and inquiries. |
+
+### A photographer's tiny field guide
+
+| 01 · Spot it | 02 · Catch it | 03 · Keep it |
+| :--- | :--- | :--- |
+| Find the good light. | Wait for the right moment. | Give the frame a home. |
+
+A little patience, a little courage, and a lot of *pounce-on-the-light* energy.
 
 ### Designed to feel like an app
 
@@ -83,11 +102,13 @@ The local visual preview runs at `http://localhost:3000`. It does not access liv
 | **V80** | Original branded link-preview artwork. |
 | **V81** | Unified light-mode social previews and a matching app icon. |
 
+Seventy-nine revisions later, the light finally hit just right. ✨
+
 The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
 
 ## Special thanks
 
-To the cosplayers, performers, and everyone who has trusted me to capture their moments. And to the people who have encouraged this little photography project along the way.
+To the cosplayers, performers, and everyone who has trusted me to capture their moments. And to the people who have encouraged this little photography project along the way. Special thanks to Rei for the design and technical help throughout the long journey.
 
 Third-party credits are retained in their respective notices, including the bundled Sileo toast component.
 
