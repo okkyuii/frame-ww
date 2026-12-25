@@ -9,7 +9,7 @@
 <em>Good light spotted. Camera ready. Let's go.</em> 📷
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat-square)](https://yui-portfolio.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V79-c9ab74?style=flat-square)
+![Release](https://img.shields.io/badge/release-V111-c9ab74?style=flat-square)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
@@ -31,7 +31,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 
 | ✦ | ✦ | ✦ |
 | :---: | :---: | :---: |
-| **8** character collections | **24** concert frames | **79** design revisions |
+| **8** character collections | **24** concert frames | **111** design revisions |
 | Chasing the light | Feeling the rhythm | Finally made it! |
 
 </div>
@@ -103,8 +103,9 @@ The local visual preview runs at `http://localhost:3000`. It does not access liv
 | **V79** | Final portfolio interface, mobile gallery refinements, smooth fullscreen controls and Studio polish. |
 | **V80** | Original branded link-preview artwork. |
 | **V81** | Unified light-mode social previews and a matching app icon. |
+| **V111** | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
 
-Seventy-nine revisions later, the light finally hit just right. ✨
+One hundred and eleven revisions later, the light finally hit just right. ✨
 
 The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
 

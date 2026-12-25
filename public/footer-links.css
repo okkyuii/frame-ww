@@ -7,3 +7,4 @@
 .yui-footer .yui-footer-links a:hover{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 .yui-footer .yui-footer-links a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:600px){.yui-footer .yui-footer-links{justify-content:flex-start;gap:0 18px}.yui-footer small,#footer-cta .yui-footer .footer-copyright{flex-basis:100%}.yui-footer .yui-footer-links a{font-size:13px}#footer-cta .footer-utility.yui-footer{gap:4px}}
+.yui-footer-preview-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink-soft);font:500 13px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}

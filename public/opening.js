@@ -49,7 +49,7 @@
  if(!badge||!stage||!card)return;
  let shown=false,timer=0;
  function hide(){clearTimeout(timer);timer=0;delete badge.dataset.hintVisible;badge.tabIndex=-1;badge.setAttribute('aria-hidden','true');}
- function teach(){if(shown||document.hidden||card.classList.contains('is-expanded'))return;shown=true;badge.dataset.hintVisible='true';badge.tabIndex=0;badge.removeAttribute('aria-hidden');timer=setTimeout(()=>{if(document.activeElement!==badge)hide();else badge.addEventListener('blur',hide,{once:true})},6000);}
+ function teach(){if(matchMedia('(hover:hover) and (pointer:fine)').matches||shown||document.hidden||card.classList.contains('is-expanded'))return;shown=true;badge.dataset.hintVisible='true';badge.tabIndex=0;badge.removeAttribute('aria-hidden');timer=setTimeout(()=>{if(document.activeElement!==badge)hide();else badge.addEventListener('blur',hide,{once:true})},6000);}
  hide();
  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting)teach();else hide()},{threshold:.26});observer.observe(card);}
  else teach();

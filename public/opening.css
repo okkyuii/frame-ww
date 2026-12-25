@@ -257,7 +257,7 @@ body.calm-motion #page-flow #gallery-grid .gallery-card{transition:none!importan
 }
 
 /* V75: a reversible fullscreen transition; retain the modal until the exit completes. */
-#black-stage-section #bc-card.is-expanded{opacity:0!important;scale:.97;translate:0 8px;transform-origin:50% 50%;transition:opacity 300ms cubic-bezier(.22,.75,.25,1),scale 320ms cubic-bezier(.22,.75,.25,1),translate 320ms cubic-bezier(.22,.75,.25,1)!important}
+#black-stage-section #bc-card.is-expanded{opacity:0!important;scale:.97;translate:0 8px;transform-origin:50% 50%;transition:opacity 480ms cubic-bezier(.25,.75,.25,1),scale 480ms cubic-bezier(.25,.75,.25,1),translate 480ms cubic-bezier(.25,.75,.25,1)!important}
 #black-stage-section #bc-card.is-expanded.stage-presented{opacity:1!important;scale:1;translate:0 0}
 #black-stage-section #bc-card.is-expanded.stage-closing{pointer-events:none}
 .calm-motion #black-stage-section #bc-card.is-expanded{transition:none!important}
@@ -309,3 +309,28 @@ body.calm-motion #page-flow #gallery-grid .gallery-card{transition:none!importan
 html.lightbox-open,html.lightbox-open body{overflow:hidden;overscroll-behavior:none}
 .calm-motion #lightbox-modal{transition:none!important}
 @media(prefers-reduced-motion:reduce){#lightbox-modal{transition:none!important}}
+
+/* V82: the desktop cursor already teaches click-and-drag. Keep only the touch gesture cue. */
+@media (hover:hover) and (pointer:fine){
+ #black-stage-section #bc-card .stage-action-row #bc-drag-badge{display:none!important}
+}
+
+/* V83: mount the expanded card at the start pose, then animate once the browser has painted. */
+#black-stage-section #bc-card.is-expanded.stage-opening{transition:none!important;opacity:0!important;scale:.97;translate:0 8px}
+
+/* V84: synchronized, soft fullscreen motion across Cosplay, Concerts and Studio. */
+#stage-fullscreen-backdrop{transition:opacity 480ms cubic-bezier(.25,.75,.25,1),visibility 0s 480ms}
+#stage-fullscreen-backdrop.is-visible{transition:opacity 480ms cubic-bezier(.25,.75,.25,1),visibility 0s}
+.calm-motion #stage-fullscreen-backdrop{transition:none!important}
+@media(prefers-reduced-motion:reduce){#stage-fullscreen-backdrop{transition:none!important}}
+
+/* V93: constrain the actual decoded photograph to the measured viewer slot.
+   A percentage-sized grid item can expand to its intrinsic width in WebKit.
+   Use the explicit, aspect-ratio-preserving pixel bounds instead. */
+#lightbox-modal #lb-photo-slot{position:relative;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;overflow:hidden;min-width:0;min-height:0}
+#lightbox-modal #lb-photo-frame,#lightbox-modal #lb-photo-frame[data-photo-state="ready"]{
+ position:relative;inset:auto;place-self:center;display:block;width:var(--lb-fit-width,0px)!important;height:var(--lb-fit-height,0px)!important;max-width:100%;max-height:100%;min-width:0;min-height:0;overflow:hidden;transform:none!important;translate:none!important;
+}
+#lightbox-modal #lb-img{display:block;position:static;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;scale:1!important}
+#lightbox-modal #lb-img.hidden{display:none!important}
+#lightbox-modal{height:var(--lb-viewport-height,100dvh);max-height:var(--lb-viewport-height,100dvh)}

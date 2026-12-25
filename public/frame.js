@@ -173,9 +173,9 @@ const DEFAULT_SHOOTS = [];
       if(imgEl.dataset.pendingPhoto===sources[0]&&sources.length)return;
       const token=String(Date.now())+'-'+Math.random().toString(36).slice(2);imgEl.dataset.loadToken=token;imgEl.dataset.pendingPhoto=sources[0]||'';
       imgEl.onload=null;imgEl.onerror=null;imgEl.getAnimations?.().forEach(a=>a.cancel());canvasEl?.classList.add('hidden');
-      if(!ready){imgEl.classList.remove('hidden');imgEl.classList.add('photo-awaiting');}
+      if(!ready){imgEl.classList.remove('hidden');imgEl.classList.add('photo-awaiting');if(imgEl.id==='lb-img')setLightboxPhotoState('loading');}
       let attempt=0;
-      const fail=()=>{if(imgEl.dataset.loadToken!==token)return;delete imgEl.dataset.pendingPhoto;imgEl.classList.add('photo-awaiting');imgEl.removeAttribute('src');};
+      const fail=()=>{if(imgEl.dataset.loadToken!==token)return;delete imgEl.dataset.pendingPhoto;imgEl.classList.add('photo-awaiting');imgEl.removeAttribute('src');if(imgEl.id==='lb-img')setLightboxPhotoState('error');};
       function next(){
         if(imgEl.dataset.loadToken!==token)return;
         if(attempt>=sources.length){fail();return;}
@@ -186,6 +186,7 @@ const DEFAULT_SHOOTS = [];
           if(!preload.naturalWidth||!preload.naturalHeight){next();return;}
           setPhotoRatio(imgEl,preload.naturalWidth/preload.naturalHeight);
           imgEl.src=candidate;imgEl.classList.remove('hidden','photo-awaiting');delete imgEl.dataset.pendingPhoto;
+          if(imgEl.id==='lb-img'){setLightboxPhotoState('ready');scheduleLightboxFit();}
           if(imgEl.id==='bc-img'&&ready&&previous!==candidate&&!state.calmMotion&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof imgEl.animate==='function'){
             // The new image is decoded; animate only its opacity, never its size or shape.
             imgEl.getAnimations?.().forEach(a=>a.cancel());
@@ -818,7 +819,7 @@ const DEFAULT_SHOOTS = [];
       function scheduleConcertDismiss(){
         clearTimeout(concertToastTimer);
         if(!concertToast||concertToast.hidden||concertToast.contains(document.activeElement))return;
-        concertToastTimer=setTimeout(()=>hideConcertToast(),7000);
+        concertToastTimer=setTimeout(()=>hideConcertToast(),matchMedia('(max-width:600px), (max-height:500px) and (any-pointer:coarse)').matches?5000:7000);
       }
       function showConcertToast(){
         if(typeof window.yuiSileoConcert==='function'&&window.yuiSileoConcert())return;
@@ -841,6 +842,19 @@ const DEFAULT_SHOOTS = [];
             for(const entry of entries)entry.target.classList.toggle('faq-concert-visible',entry.isIntersecting);
           },{threshold:.1});
           concertCueObserver.observe(concertFAQ);
+          // A separate central-viewport observer lets the visitor see the
+          // whole row lift rather than firing as its first pixels enter.
+          const concertSummary=concertFAQ.querySelector('summary');
+          if(concertSummary){
+            const concertLiftObserver=new IntersectionObserver(entries=>{
+              for(const entry of entries){
+                if(entry.isIntersecting&&entry.intersectionRatio>=.65)concertFAQ.classList.add('faq-concert-lift-active');
+                else if(!entry.isIntersecting||entry.intersectionRatio<.15)concertFAQ.classList.remove('faq-concert-lift-active');
+              }
+            },{threshold:[0,.15,.65],rootMargin:'-20% 0px -20% 0px'});
+            concertLiftObserver.observe(concertFAQ);
+          }
+
         }else concertFAQ.classList.add('faq-concert-visible');
       }
       const targetOpen=item=>faqMotion.get(item)?.open??item.open;
@@ -1297,12 +1311,8 @@ const DEFAULT_SHOOTS = [];
       cursorFrame=0;
       const el=document.getElementById('custom-cursor');
       if(!el || !state.cursorOn || !el.classList.contains('is-visible') || document.hidden)return;
-      const dx=state.cursor.tx-state.cursor.x,dy=state.cursor.ty-state.cursor.y;
-      const settled=Math.abs(dx)+Math.abs(dy)<.35;
-      const ease=state.calmMotion||settled?1:.23;
-      state.cursor.x+=dx*ease;state.cursor.y+=dy*ease;
-      el.style.transform='translate3d('+ (state.cursor.x+12).toFixed(1)+'px,'+(state.cursor.y+12).toFixed(1)+'px,0)';
-      if(!settled && !state.calmMotion)cursorFrame=requestAnimationFrame(tick);
+      state.cursor.x=state.cursor.tx;state.cursor.y=state.cursor.ty;
+      el.style.transform=window.yuiCursorPosition(state.cursor.x,state.cursor.y,el);
     }
 
     /* =========================================================================
@@ -1319,13 +1329,14 @@ const DEFAULT_SHOOTS = [];
           state.cursor.x=e.clientX;state.cursor.y=e.clientY;curEl.classList.add('is-visible');
         }
         state.cursor.tx=e.clientX;state.cursor.ty=e.clientY;
-        const target=e.target.closest('[data-cursor-label]');
-        const label=target?.dataset.cursorLabel||'SCROLL, SCROLL';
-        const icon=target?(target.dataset.cursorIcon||'↗'):'↓';
-        if(cursorLabel!==label){document.getElementById('cursor-pill').textContent=label;cursorLabel=label;}
-        if(cursorIcon!==icon){document.getElementById('cursor-circle').textContent=icon;cursorIcon=icon;}
+        // Update the position in the same pointer event, not an additional animation frame.
+        state.cursor.x=e.clientX;state.cursor.y=e.clientY;
+        curEl.style.transform=window.yuiCursorPosition(e.clientX,e.clientY,curEl);
+        const {target,label,icon}=window.yuiCursorCue(e.target);
+        if(document.getElementById('cursor-pill').textContent!==label){document.getElementById('cursor-pill').textContent=label;cursorLabel=label;}
+        if(document.getElementById('cursor-circle').textContent!==icon){document.getElementById('cursor-circle').textContent=icon;cursorIcon=icon;}
         if(cursorActive!==!!target){curEl.classList.toggle('is-active-target',!!target);cursorActive=!!target;}
-        if(!cursorFrame)cursorFrame=requestAnimationFrame(tick);
+
       },{passive:true});
 
       document.addEventListener('mouseleave', () => {
@@ -1807,33 +1818,39 @@ const DEFAULT_SHOOTS = [];
     document.getElementById('bc-drag-badge').addEventListener('click', () => animateStageStep(1));
 
     const stageCard=document.getElementById('bc-card'),stageExpandButton=document.getElementById('btn-expand-bc'),stageExitButton=document.getElementById('bc-exit-fullscreen'),stageBackdrop=document.getElementById('stage-fullscreen-backdrop'),stageSpacer=document.getElementById('stage-fullscreen-spacer'),stageHeader=document.getElementById('bc-stage-header');
-    let stageHistoryActive=false,previousScrollRestoration='auto',stageCloseTimer=0,stageClosing=false;
+    let stageHistoryActive=false,previousScrollRestoration='auto',stageCloseTimer=0,stageClosing=false,stageOpenFrame=0;
     function setStageExpanded(expanded,{restoreFocus=true,historyBack=true}={}){
       const was=stageCard.classList.contains('is-expanded');if(was===expanded&&!stageClosing)return;
       if(expanded){
         if(stageClosing){clearTimeout(stageCloseTimer);stageCloseTimer=0;stageClosing=false;stageCard.classList.remove('stage-closing');stageCard.classList.add('stage-presented');stageBackdrop.classList.add('is-visible');return;}
         stageSpacer.style.height=stageCard.getBoundingClientRect().height+'px';stageSpacer.hidden=false;
-        stageCard.classList.add('is-expanded');document.documentElement.classList.add('stage-expanded');stageHeader.hidden=false;stageExitButton.hidden=false;
+        stageCard.classList.add('is-expanded','stage-opening');document.documentElement.classList.add('stage-expanded');stageHeader.hidden=false;stageExitButton.hidden=false;
         stageCard.setAttribute('role','dialog');stageCard.setAttribute('aria-modal','true');stageCard.setAttribute('aria-label','Expanded editorial stage');
         stageCard.scrollTop=0;
         if(!history.state?.frameStageFullscreen){previousScrollRestoration=history.scrollRestoration;history.scrollRestoration='manual';history.pushState({...history.state,frameStageFullscreen:true},'');stageHistoryActive=true;}
-        // Commit the initial style first, allowing the same transition to reverse mid-flight.
-        void stageCard.offsetWidth;stageCard.classList.add('stage-presented');stageBackdrop.classList.add('is-visible');
+        // Establish the mounted, transition-free start state in a rendered frame.
+        // Safari can coalesce a synchronous layout read and class change into one paint.
         stageExpandButton.setAttribute('aria-expanded','true');stageExpandButton.textContent='EXIT FULLSCREEN ↙';
-        stageExitButton.focus({preventScroll:true});
+        const present=()=>{stageOpenFrame=0;if(stageClosing||!stageCard.classList.contains('is-expanded'))return;
+          stageCard.classList.remove('stage-opening');stageCard.classList.add('stage-presented');stageBackdrop.classList.add('is-visible');
+          stageExitButton.focus({preventScroll:true});};
+        if(stageReducedMotion())present();
+        else stageOpenFrame=requestAnimationFrame(()=>{stageOpenFrame=requestAnimationFrame(present);});
       }else{
+        if(stageOpenFrame){cancelAnimationFrame(stageOpenFrame);stageOpenFrame=0;}
+        stageCard.classList.remove('stage-opening');
         const finish=()=>{
           clearTimeout(stageCloseTimer);stageCloseTimer=0;stageClosing=false;
-          stageCard.classList.remove('stage-presented','stage-closing','is-expanded');document.documentElement.classList.remove('stage-expanded');stageBackdrop.classList.remove('is-visible');stageExitButton.hidden=true;stageHeader.hidden=true;stageSpacer.hidden=true;
+          stageCard.classList.remove('stage-presented','stage-closing','stage-opening','is-expanded');document.documentElement.classList.remove('stage-expanded');stageBackdrop.classList.remove('is-visible');stageExitButton.hidden=true;stageHeader.hidden=true;stageSpacer.hidden=true;
           stageCard.removeAttribute('role');stageCard.removeAttribute('aria-modal');stageCard.removeAttribute('aria-label');
-          stageExpandButton.setAttribute('aria-expanded','false');stageExpandButton.textContent='EXPAND FULLSCREEN ↗';
+          stageExpandButton.setAttribute('aria-expanded','false');stageExpandButton.innerHTML='EXPAND FULLSCREEN <span class="yui-accent-arrow" aria-hidden="true">↗</span>';
           if(historyBack&&stageHistoryActive&&history.state?.frameStageFullscreen)history.back();
           if(restoreFocus)stageExpandButton.focus({preventScroll:true});
         };
         if(stageReducedMotion()||!restoreFocus){finish();return;}
         if(stageClosing)return;
         stageClosing=true;stageCard.classList.add('stage-closing');stageCard.classList.remove('stage-presented');stageBackdrop.classList.remove('is-visible');
-        stageCloseTimer=setTimeout(finish,320);
+        stageCloseTimer=setTimeout(finish,500);
       }
     }
     stageExpandButton.addEventListener('click',()=>setStageExpanded(!stageCard.classList.contains('is-expanded')));
@@ -2012,7 +2029,7 @@ const DEFAULT_SHOOTS = [];
       }
     }
     function fitLightboxPhoto(){
-      if(lbModal.inert || lbImage.classList.contains('hidden') || !lbImage.complete)return;
+      if(lbModal.inert || lbImage.classList.contains('hidden') || lbImage.classList.contains('photo-awaiting') || !lbImage.complete)return;
       const size=fitPhotoBounds(lbImage.naturalWidth,lbImage.naturalHeight,lbSlot.clientWidth,lbSlot.clientHeight);
       if(!size)return;
       lbFrame.style.setProperty('--lb-fit-width',size.width+'px');
@@ -2030,6 +2047,7 @@ const DEFAULT_SHOOTS = [];
     function scheduleLightboxFit(){
       if(!lbFitFrame)lbFitFrame=requestAnimationFrame(()=>{lbFitFrame=0;fitLightboxPhoto();});
     }
+    lbImage.addEventListener('load',scheduleLightboxFit);
     if('ResizeObserver' in window){
       const lbResizeObserver=new ResizeObserver(scheduleLightboxFit);
       lbResizeObserver.observe(lbSlot);
@@ -2139,7 +2157,7 @@ const DEFAULT_SHOOTS = [];
  const message=[(state.activePkg==='CONCERT COVERAGE'?'Artist / event: ':'Character: ')+character,'Date: '+date,'Shoot type: '+state.activePkg,'Notes: '+notes].join('\n');
  btn.disabled=true;btn.textContent='SENDING…';
  try{const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message})});const d=await r.json();if(!r.ok)throw Error(d.error||'Unable to send');lastBookingText=message;document.getElementById('book-confirm-text').textContent='Your inquiry has been received. Yamada Yui will contact you about availability.';form.classList.add('hidden');document.getElementById('book-confirm').classList.remove('hidden');showToast('INQUIRY SENT');}
- catch(err){showToast(err.message,'!')}finally{btn.disabled=false;btn.textContent='SEND INQUIRY ↗'}
+ catch(err){showToast(err.message,'!')}finally{btn.disabled=false;btn.innerHTML='SEND INQUIRY <span class="yui-accent-arrow" aria-hidden="true">↗</span>'}
  });
  document.getElementById('btn-book-again').addEventListener('click', () => {
       document.getElementById('book-confirm').classList.add('hidden');
@@ -2748,7 +2766,9 @@ else hydrateAndBoot();
     // Smooth same-site departure from the concert FAQ. Modifier clicks,
     // keyboard focus and reduced-motion keep normal navigation semantics.
     document.querySelectorAll('.faq-concert-link a,#concert-toast-link').forEach(link=>link.addEventListener('click',event=>{
-      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!motionAllowed())return;
+      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      if(event.isTrusted)window.yuiPlayPortfolioSuccess?.();
+      if(!motionAllowed())return;
       event.preventDefault();const url=event.currentTarget.href;
       if(document.body.classList.contains('concert-departure'))return;
       document.body.classList.add('concert-departure');

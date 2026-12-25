@@ -3595,3 +3595,196 @@ body[data-theme="dark"] #preloader{--brand-loader-accent:#ec6977}
 #preloader.done .preloader-brand{opacity:1;transition:none}
 .calm-motion #preloader,.calm-motion #preloader .preloader-track>span{transition:none!important}
 @media(prefers-reduced-motion:reduce){#preloader,#preloader .preloader-track>span{transition:none!important}}
+
+/* V84: selected accent on the northeast arrow only. Other directions retain original colors. */
+html body .yui-accent-arrow,html body :is(.credit-arrow,.faq-concert-arrow){color:var(--accent)!important;transition:color 240ms ease}
+html body .yui-ne-arrow{stroke:var(--accent)!important;transition:stroke 240ms ease}
+.calm-motion .yui-accent-arrow,.calm-motion .yui-ne-arrow,.calm-motion :is(.credit-arrow,.faq-concert-arrow){transition:none!important}
+@media(prefers-reduced-motion:reduce){.yui-accent-arrow,.yui-ne-arrow,:is(.credit-arrow,.faq-concert-arrow){transition:none!important}}
+
+
+/* V87: a gentle perimeter sweep, decorative only. No click delay or layout shift. */
+@property --yui-exit-sweep{syntax:"<angle>";inherits:false;initial-value:0deg}
+@media (hover:hover) and (pointer:fine){
+ :is(#bc-exit-fullscreen,#lb-close,#client-close,#concert-viewer-close,#studio-viewer-close){position:relative}
+ @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  :is(#bc-exit-fullscreen,#lb-close,#client-close,#concert-viewer-close,#studio-viewer-close)::after{
+   content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+   --yui-exit-sweep:0deg;opacity:0;
+   background:conic-gradient(from -90deg,var(--accent) 0deg var(--yui-exit-sweep),transparent var(--yui-exit-sweep) 360deg);
+   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+   -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+   transition:--yui-exit-sweep 650ms cubic-bezier(.24,.72,.25,1),opacity 170ms ease;
+  }
+  :is(#bc-exit-fullscreen,#lb-close,#client-close,#concert-viewer-close,#studio-viewer-close):hover::after{--yui-exit-sweep:360deg;opacity:1}
+  .calm-motion :is(#bc-exit-fullscreen,#lb-close,#client-close,#concert-viewer-close,#studio-viewer-close)::after{transition:none!important}
+  @media(prefers-reduced-motion:reduce){:is(#bc-exit-fullscreen,#lb-close,#client-close,#concert-viewer-close,#studio-viewer-close)::after{transition:none!important}}
+ }
+}
+
+/* V91: one shared accent perimeter sweep, aligned with the control edge.
+   Retain an independent visible keyboard-focus outline when not hovering. */
+html body :is(#lightbox-modal #lb-close,#client-dialog #client-close,#concert-viewer #concert-viewer-close,#studio-photo-viewer #studio-viewer-close){
+ color:#f4f5f1;background:#ffffff12;border-color:#ffffff38;
+}
+html body :is(#bc-card #bc-exit-fullscreen,#lightbox-modal #lb-close,#client-dialog #client-close,#concert-viewer #concert-viewer-close,#studio-photo-viewer #studio-viewer-close):focus-visible{
+ outline:2px solid var(--accent);outline-offset:3px;
+}
+@media (hover:hover) and (pointer:fine){
+ @supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  html body :is(#bc-card #bc-exit-fullscreen,#lightbox-modal #lb-close,#client-dialog #client-close,#concert-viewer #concert-viewer-close,#studio-photo-viewer #studio-viewer-close):hover{
+   outline:none!important;box-shadow:none!important;
+  }
+  html body :is(#lightbox-modal #lb-close,#client-dialog #client-close,#concert-viewer #concert-viewer-close,#studio-photo-viewer #studio-viewer-close):hover{
+   color:#f4f5f1;background:#ffffff12;border-color:#ffffff38;
+  }
+  html body :is(#bc-card #bc-exit-fullscreen,#lightbox-modal #lb-close,#client-dialog #client-close,#concert-viewer #concert-viewer-close,#studio-photo-viewer #studio-viewer-close)::after{inset:-1px;padding:2px}
+ }
+}
+
+/* V92: fullscreen expand glyphs are neutral, independent of accent. Ordinary link arrows retain their accent. */
+.concert-page .photo-expand{color:#fff}
+
+
+/* V96: a high-contrast adaptive morph toast, with a clear call to action.
+   Preserve the Sileo SVG springs, positioning and timing. */
+#sileo-toast-root,#concert-toast{
+ --morph-surface:#202420;
+ --morph-foreground:#f8f6f1;
+ --morph-secondary:#e2e3dc;
+ --morph-edge:#ffffff38;
+ --morph-accent-ink:#f8f6f1;
+ --morph-accent-ink:color-mix(in srgb,var(--accent) 36%,var(--morph-foreground));
+}
+body[data-theme="dark"] #sileo-toast-root,body[data-theme="dark"] #concert-toast{
+ --morph-surface:#f6f2ea;
+ --morph-foreground:#191b18;
+ --morph-secondary:#424842;
+ --morph-edge:#14171440;
+}
+#sileo-toast-root,body[data-theme="dark"] #sileo-toast-root{--yui-sileo-fill:var(--morph-surface)}
+#sileo-toast-root [data-sileo-viewport]{--sileo-state-action:var(--morph-accent-ink)}
+#sileo-toast-root [data-sileo-title]{color:var(--morph-foreground)!important;font-weight:700}
+#sileo-toast-root [data-sileo-description]{color:var(--morph-secondary)!important;font-weight:500}
+#sileo-toast-root [data-sileo-badge]{color:var(--morph-accent-ink)!important;background:color-mix(in srgb,var(--morph-foreground) 14%,var(--morph-surface))!important}
+#sileo-toast-root [data-sileo-button]{background:var(--morph-foreground)!important;color:var(--morph-surface)!important;font-size:.85rem;font-weight:650;border:1px solid transparent}
+#sileo-toast-root [data-sileo-button]:hover{background:color-mix(in srgb,var(--morph-foreground) 90%,var(--morph-surface))!important}
+#sileo-toast-root [data-sileo-button]:focus-visible{outline:2px solid var(--morph-accent-ink);outline-offset:3px}
+#sileo-toast-root [data-sileo-canvas],body[data-theme="dark"] #sileo-toast-root [data-sileo-canvas]{filter:drop-shadow(0 1px 1px var(--morph-edge)) drop-shadow(0 10px 24px #0006)}
+/* Keep the reduced-motion fallback equally legible. */
+#concert-toast,#concert-toast:has(#concert-toast-glass[data-glass-ready]),body[data-theme="dark"] #concert-toast,body[data-theme="dark"] #concert-toast:has(#concert-toast-glass[data-glass-ready]){
+ background:var(--morph-surface);color:var(--morph-foreground);border-color:var(--morph-edge);box-shadow:0 10px 24px #0005;
+}
+#concert-toast #concert-toast-glass{opacity:0}
+#concert-toast .concert-toast-copy>span{color:var(--morph-accent-ink)}
+#concert-toast-close{color:var(--morph-foreground);background:color-mix(in srgb,var(--morph-foreground) 14%,var(--morph-surface))}
+
+
+/* V97: a selected-accent edge around the actual Sileo morph silhouette,
+   plus a small tinted badge. Preserve the approved inverse surface and CTA. */
+#sileo-toast-root [data-sileo-canvas],body[data-theme="dark"] #sileo-toast-root [data-sileo-canvas]{
+ filter:drop-shadow(0 0 1px rgba(var(--accent-rgb),.90)) drop-shadow(0 5px 15px rgba(var(--accent-rgb),.24)) drop-shadow(0 10px 24px #0005)
+}
+#sileo-toast-root [data-sileo-badge]{
+ background:color-mix(in srgb,var(--accent) 26%,var(--morph-surface))!important;
+ box-shadow:inset 0 0 0 1px rgba(var(--accent-rgb),.60);
+}
+#concert-toast,#concert-toast:has(#concert-toast-glass[data-glass-ready]),body[data-theme="dark"] #concert-toast,body[data-theme="dark"] #concert-toast:has(#concert-toast-glass[data-glass-ready]){
+ border-color:rgba(var(--accent-rgb),.55);
+ box-shadow:0 5px 15px rgba(var(--accent-rgb),.24),0 10px 24px #0005;
+}
+
+
+/* Mobile WebKit: SVG morph geometry already animates every frame.
+   Avoid re-rasterizing large filter shadows while it changes shape.
+   Keep the selected accent in the badge and fallback border. */
+@media(max-width:850px),(pointer:coarse){
+ #sileo-toast-root [data-sileo-canvas],body[data-theme="dark"] #sileo-toast-root [data-sileo-canvas]{filter:none!important}
+ #sileo-toast-root [data-sileo-badge]{box-shadow:none;border:1px solid rgba(var(--accent-rgb),.55)}
+ #concert-toast,#concert-toast:has(#concert-toast-glass[data-glass-ready]),body[data-theme="dark"] #concert-toast,body[data-theme="dark"] #concert-toast:has(#concert-toast-glass[data-glass-ready]){box-shadow:0 3px 8px #0004}
+}
+
+
+/* V98: use the native 350px Sileo morph size on normal portrait phones.
+   Smaller screens get a safe scale; no rescaling during the animation. */
+@media(max-width:600px) and (orientation:portrait){
+ #sileo-toast-root [data-sileo-viewport][data-position="top-center"]{transform:translateX(-50%) scale(1);transform-origin:center top}
+ #concert-toast{width:min(350px,calc(100vw - 32px))}
+}
+@media(max-width:374px) and (orientation:portrait){
+ #sileo-toast-root [data-sileo-viewport][data-position="top-center"]{transform:translateX(-50%) scale(.94)}
+}
+@media(max-width:349px) and (orientation:portrait){
+ #sileo-toast-root [data-sileo-viewport][data-position="top-center"]{transform:translateX(-50%) scale(.85)}
+}
+
+
+/* V99: a more rounded upward morph above the phone dock, full native width.
+   Keep landscape in its existing top-center position and desktop unchanged. */
+@media(max-width:600px) and (orientation:portrait){
+ #sileo-toast-root{--yui-sileo-bottom:88px}
+ #sileo-toast-root [data-sileo-viewport][data-position="bottom-center"]{width:362px;max-width:none;left:50%;right:auto;transform:translateX(-50%) scale(1);transform-origin:center bottom}
+ #sileo-toast-root [data-sileo-viewport][data-position="bottom-center"] [data-sileo-toast]{width:350px;flex:none}
+ #concert-toast{top:auto;bottom:calc(94px + env(safe-area-inset-bottom,0px));left:50%;right:auto;translate:-50% 0;width:min(350px,calc(100vw - 32px))}
+}
+@media(max-width:374px) and (orientation:portrait){
+ #sileo-toast-root [data-sileo-viewport][data-position="bottom-center"]{transform:translateX(-50%) scale(.94)}
+}
+@media(max-width:349px) and (orientation:portrait){
+ #sileo-toast-root [data-sileo-viewport][data-position="bottom-center"]{transform:translateX(-50%) scale(.85)}
+}
+
+
+/* V101: portrait phone toast temporarily takes the dock's visual space.
+   DOM-lifetime selector restores the dock on every dismissal path. */
+@media(max-width:600px) and (orientation:portrait){
+ @supports selector(body:has([data-sileo-toast])){
+  #sileo-toast-root{--yui-sileo-bottom:16px}
+  #floating-dock,#floating-dock.is-collapsed{
+   translate:0 0;
+   transition:transform var(--dock-motion),opacity 340ms cubic-bezier(.22,.75,.25,1),translate 340ms cubic-bezier(.22,.75,.25,1),visibility 0s linear;
+  }
+  body:has(#sileo-toast-root [data-sileo-viewport][data-position="bottom-center"] [data-sileo-toast]) #floating-dock{
+   opacity:0!important;visibility:hidden;pointer-events:none!important;translate:0 6px;
+   transition:transform var(--dock-motion),opacity 250ms cubic-bezier(.35,0,.5,1),translate 250ms cubic-bezier(.35,0,.5,1),visibility 0s linear 250ms;
+  }
+  body:has(#sileo-toast-root [data-sileo-viewport][data-position="bottom-center"] [data-sileo-toast]) #floating-dock *{pointer-events:none!important}
+ }
+}
+@media(max-width:600px) and (orientation:portrait) and (prefers-reduced-motion:reduce){
+ #floating-dock,#floating-dock.is-collapsed{transition:none!important}
+}
+
+/* V103: respect the site-level Calm Motion preference for the toast handoff. */
+@media(max-width:600px) and (orientation:portrait){.calm-motion #floating-dock,.calm-motion #floating-dock.is-collapsed{transition:none!important;translate:none!important}}
+
+
+/* V105: restore a restrained accent halo on mobile without the desktop
+   stack of large animated shadows. */
+@media(max-width:850px),(pointer:coarse){
+ #sileo-toast-root [data-sileo-canvas],body[data-theme="dark"] #sileo-toast-root [data-sileo-canvas]{filter:drop-shadow(0 0 2px rgba(var(--accent-rgb),.6))!important}
+}
+
+
+
+/* V108: an interruptible, sustained lift of the full Concerts FAQ item.
+   Keep the existing scroll reveal opacity and never loop the movement. */
+#faq-section .faq-concert-item{
+ position:relative;translate:0 0;
+ transition:opacity 240ms ease,translate 420ms cubic-bezier(.22,.75,.25,1)!important;
+}
+
+#faq-section .faq-concert-item .faq-concert-question{display:inline-block}
+#faq-section .faq-concert-item.faq-concert-lift-active:not([open]) .faq-concert-question{
+ animation:faq-concert-buoyant 2.25s infinite,faq-concert-accent-pulse 2s ease-in-out 250ms infinite;
+}
+@keyframes faq-concert-buoyant{
+ 0%,100%{translate:0 0;animation-timing-function:cubic-bezier(.22,.76,.28,1)}
+ 25%{translate:0 -11px;animation-timing-function:cubic-bezier(.55,0,.78,.40)}
+ 48%{translate:0 0;animation-timing-function:cubic-bezier(.2,.72,.28,1)}
+ 60%{translate:0 -3px;animation-timing-function:cubic-bezier(.5,0,.75,.4)}
+ 74%{translate:0 0}
+}
+
+.calm-motion #faq-section .faq-concert-item{transition:none!important;translate:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){#faq-section .faq-concert-item{transition:none!important;translate:none!important;animation:none!important}}

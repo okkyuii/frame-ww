@@ -7,9 +7,25 @@
   <title>yui.hhh — Photography by Yamada Yui</title>
 
   <!-- SEO Meta Tags & Social Preview Image -->
-  <meta name="description" content="Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸" />
   <meta name="author" content="@okkyuii" />
   <meta name="theme-color" content="#d8dbd4" id="meta-theme-color" />
+
+  <!-- Fontshare: Satoshi -->
+  <!-- Google Fonts: Plus Jakarta Sans, DM Sans, IBM Plex Mono, JetBrains Mono, Oswald -->
+
+  <!-- Tailwind CSS v3 CDN -->
+  <link rel="stylesheet" href="/frame-utilities.css">
+
+  <link rel="stylesheet" href="/frame.css?v=111">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=ivory">
+<link rel="shortcut icon" href="/favicon.ico?v=ivory">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ivory">
+<meta name="application-name" content="yui.hhh">
+<meta name="apple-mobile-web-app-title" content="yui.hhh">
+<link rel="manifest" href="/site.webmanifest?v=ivory">
+<link rel="stylesheet" href="/opening.css?v=111">
+<link rel="stylesheet" href="/footer-links.css?v=111">
+  <meta name="description" content="Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yui-portfolio.yui-hhh.workers.dev/" />
   <link rel="canonical" href="https://yui-portfolio.yui-hhh.workers.dev/" />
@@ -24,22 +40,6 @@
   <meta name="twitter:title" content="yui.hhh — Photography by Yamada Yui" />
   <meta name="twitter:description" content="Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounce on good light. 📸" />
   <meta name="twitter:image" content="https://yui-portfolio.yui-hhh.workers.dev/social-card.png?v=81" />
-
-  <!-- Fontshare: Satoshi -->
-  <!-- Google Fonts: Plus Jakarta Sans, DM Sans, IBM Plex Mono, JetBrains Mono, Oswald -->
-
-  <!-- Tailwind CSS v3 CDN -->
-  <link rel="stylesheet" href="/frame-utilities.css">
-
-  <link rel="stylesheet" href="/frame.css?v=loader-48">
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=ivory">
-<link rel="shortcut icon" href="/favicon.ico?v=ivory">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=ivory">
-<meta name="application-name" content="yui.hhh">
-<meta name="apple-mobile-web-app-title" content="yui.hhh">
-<link rel="manifest" href="/site.webmanifest?v=ivory">
-<link rel="stylesheet" href="/opening.css?v=78">
-<link rel="stylesheet" href="/footer-links.css?v=67">
 </head>
 
 <body data-theme="sage">
@@ -99,7 +99,7 @@
      </span>
     </span>
   </button>
-  <span class="frame-hint"><span class="frame-mouse-hint">Move to explore</span><span class="frame-touch-hint">Swipe to explore</span><span aria-hidden="true">↗</span></span>
+  <span class="frame-hint"><span class="frame-mouse-hint">Move to explore</span><span class="frame-touch-hint">Swipe to explore</span><span aria-hidden="true" class="yui-accent-arrow">↗</span></span>
 </div></div>
       </div>
       <div id="hero-caption" class="opening-selection">
@@ -212,7 +212,7 @@
       <div class="reveal-up flex flex-wrap items-center justify-between gap-3 pt-4">
         <div class="flex flex-wrap items-center gap-2">
 
-          <button id="btn-expand-bc" aria-controls="bc-card" aria-expanded="false" class="choice-btn active px-3.5 py-2 rounded-full cursor-pointer">EXPAND FULLSCREEN ↗</button>
+          <button id="btn-expand-bc" aria-controls="bc-card" aria-expanded="false" class="choice-btn active px-3.5 py-2 rounded-full cursor-pointer">EXPAND FULLSCREEN <span class="yui-accent-arrow" aria-hidden="true">↗</span></button>
           <button id="btn-pin-top" data-magnetic class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">PIN TO TOP</button>
         </div>
         <label class="choice-btn px-3.5 py-2 rounded-full cursor-pointer">
@@ -451,7 +451,7 @@
         <div id="faq-list" class="faq-list">
           <details class="faq-item reveal-up"><summary><span>How do I book a photoshoot?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Select Book a shoot and share your character, preferred date, location and ideas. I’ll discuss the details with you before confirming the session.</p></div></details>
           <details class="faq-item reveal-up"><summary><span>How much does a shoot cost, and when will I receive my photos?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>The quote and delivery timeline depend on the scope of the shoot, location and editing needs. I’ll discuss both with you before confirming the booking.</p></div></details>
-          <details class="faq-item reveal-up"><summary><span class="faq-concert-question">Do you photograph concerts?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Absolutely. Same camera, significantly louder soundtrack. I cover concerts alongside cosplay and editorial shoots. Send me the event date, venue and the kind of coverage you have in mind.</p><p class="faq-concert-link"><a href="/concerts.html"><span class="faq-concert-label"><span>Explore the concert portfolio</span><span class="faq-concert-arrow" aria-hidden="true">↗</span></span></a></p></div></details>
+          <details class="faq-item reveal-up faq-concert-item"><summary><span class="faq-concert-question">Do you photograph concerts?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Absolutely. Same camera, significantly louder soundtrack. I cover concerts alongside cosplay and editorial shoots. Send me the event date, venue and the kind of coverage you have in mind.</p><p class="faq-concert-link"><a href="/concerts.html"><span class="faq-concert-label"><span>Explore the concert portfolio</span><span class="yui-accent-arrow faq-concert-arrow" aria-hidden="true">↗</span></span></a></p></div></details>
           <details class="faq-item reveal-up"><summary><span>How do I access my private gallery?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Once your collection is ready, use the access code I share with you in the Client Vault on this site. Your private gallery is separate from the public portfolio.</p></div></details>
           <details class="faq-item reveal-up"><summary><span>Can I download my photos?</span><svg class="faq-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary><div class="faq-answer"><p>Private client galleries support individual photo downloads and a bulk download option. Public portfolio images are intended for viewing rather than downloading.</p></div></details>
         </div>
@@ -471,7 +471,7 @@
             Have a character in mind? Let’s plan your shoot.
           </p>
           <div class="footer-actions reveal-up">
-          <button id="footer-book" type="button" class="footer-book" aria-controls="book-drawer" aria-expanded="false">Book a shoot <span aria-hidden="true">↗</span></button>
+          <button id="footer-book" type="button" class="footer-book" aria-controls="book-drawer" aria-expanded="false">Book a shoot <span aria-hidden="true" class="yui-accent-arrow">↗</span></button>
 
           </div>
         </div>
@@ -646,7 +646,7 @@
           </span>
           <span>INCLUDE RAW GRADE PREVIEW &amp; STUDIO HAZE</span>
         </label>
-        <button type="submit" class="w-full py-3 rounded-full von-restorff-pill tactile-button mono-ui cursor-pointer hover:opacity-90 whitespace-nowrap">SEND INQUIRY ↗</button>
+        <button type="submit" class="w-full py-3 rounded-full von-restorff-pill tactile-button mono-ui cursor-pointer hover:opacity-90 whitespace-nowrap">SEND INQUIRY <span class="yui-accent-arrow" aria-hidden="true">↗</span></button>
       </form>
 
       <div id="book-confirm" class="hidden rounded-[14px] bg-[var(--bg-surface)] border border-[var(--ink-faint)] p-5 space-y-4 shadow-tint">
@@ -773,12 +773,13 @@
   <script defer src="/edge-resistance.js"></script>
   
   <div id="sileo-toast-root"></div>
-  <script defer src="/sileo-toast.js?v=0.1.6-36"></script>
-  <script defer src="/frame.js?v=78"></script>
+  <script defer src="/sileo-toast.js?v=111"></script>
+  <script defer src="/cursor-cues.js?v=111"></script>
+  <script defer src="/frame.js?v=111"></script>
   <script defer src="/liquid-glass-dock.js?v=dock-toast-glass-20261225-5"></script>
-<script defer src="/toast-sound.js?v=26"></script>
+<script defer src="/toast-sound.js?v=111"></script>
 <script defer src="/theme-swipe.js?v=40"></script>
-<script defer src="/opening.js?v=74"></script>
+<script defer src="/opening.js?v=111"></script>
 </body>
 </html>
 

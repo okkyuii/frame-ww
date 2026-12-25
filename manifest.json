@@ -1,15 +1,15 @@
 {
   "/admin.css": {
-    "hash": "54ec7d49dbde91ea5c867b009540a4d5",
-    "size": 32906
+    "hash": "58bd12ba3e6b9be2609b79f037a820ae",
+    "size": 37169
   },
   "/admin.html": {
-    "hash": "728020f14526703f95bd5c2a1065db3e",
-    "size": 21413
+    "hash": "a45e6983b3a12a77e60f1f137d3eee32",
+    "size": 21697
   },
   "/admin.js": {
-    "hash": "f186957668d5de2251d0756de0fe29bd",
-    "size": 31443
+    "hash": "bb15dbbba44e198aa394257b90e40c76",
+    "size": 32047
   },
   "/app.js": {
     "hash": "5641c3950e040f0fc30564621b2ee1f2",
@@ -24,16 +24,16 @@
     "size": 4269
   },
   "/concerts.css": {
-    "hash": "941aacc1a0d196b04e022eaf4f073ef4",
-    "size": 25461
+    "hash": "03a5209321dacd54eb0382b69e2cd34c",
+    "size": 27469
   },
   "/concerts.html": {
-    "hash": "2e63cd82420f5afc0e6af24090ef284c",
-    "size": 42132
+    "hash": "85f7ded50e8d580fa4adb298b555b299",
+    "size": 42857
   },
   "/concerts.js": {
-    "hash": "9956625796eef9137f4b192d18132dda",
-    "size": 31927
+    "hash": "471d722f76a8aa0958010544ceb22c96",
+    "size": 32172
   },
   "/edge-resistance.js": {
     "hash": "516325ae51fbaafc57cb7d70e6625d8a",
@@ -48,20 +48,20 @@
     "size": 2214
   },
   "/footer-links.css": {
-    "hash": "6d1b9e4ef48cf699acff43e3a00abe26",
-    "size": 1460
+    "hash": "080c3adf7aded6b14db55f46d852eaae",
+    "size": 1635
   },
   "/frame-utilities.css": {
     "hash": "91b665e382c1f9181200e7aa0425a0cf",
     "size": 26427
   },
   "/frame.css": {
-    "hash": "f899b087e7774a04e8714e88162d6f59",
-    "size": 192244
+    "hash": "893b3124e3c8bb370fd1f5e97958f49d",
+    "size": 204579
   },
   "/frame.js": {
-    "hash": "eb70acdf6206bbc4361dc5c224a8ab88",
-    "size": 155902
+    "hash": "97b9c45c283c2a8936c8ff6d98e0e22d",
+    "size": 157642
   },
   "/icon-192.png": {
     "hash": "a07d9363978b771fee16b25c70fcbf1b",
@@ -72,20 +72,20 @@
     "size": 11244
   },
   "/index.html": {
-    "hash": "82049d1bf0a9dd15f3c0219579c8dadd",
-    "size": 62006
+    "hash": "b8557be91130dedf7816c0e1be638b7a",
+    "size": 62252
   },
   "/liquid-glass-dock.js": {
     "hash": "29d6cc4f95331322e3a44deb1185cb31",
     "size": 343403
   },
   "/opening.css": {
-    "hash": "b84a29e80a664df80dd4171ceb07a1d9",
-    "size": 35470
+    "hash": "9b7c4770877b374cf22de63e6d415c36",
+    "size": 37613
   },
   "/opening.js": {
-    "hash": "f40dec66f91c29ebd52e17262ea48770",
-    "size": 4295
+    "hash": "227a2acbb6e8a2347747aef432706039",
+    "size": 4351
   },
   "/photos/YUI_3166-revised.webp": {
     "hash": "9d9d4452c7e63a3861ea49eaa903f66d",
@@ -316,8 +316,8 @@
     "size": 8563
   },
   "/sileo-toast.js": {
-    "hash": "9cad620fbd243dae7fd7c1f27db0fa17",
-    "size": 344801
+    "hash": "4623b461269b52cb73dbd245a8a3c957",
+    "size": 344922
   },
   "/site.webmanifest": {
     "hash": "d63616188f1644adecc40b4bfb85a6ad",
@@ -348,7 +348,11 @@
     "size": 4182
   },
   "/toast-sound.js": {
-    "hash": "11feb257bc803aa7975e5ebc4b6a08e5",
-    "size": 1482
+    "hash": "eb0f7cdfac3ada6475cf3471718b3d2e",
+    "size": 2722
+  },
+  "/cursor-cues.js": {
+    "hash": "d3a89abc7aabeeec576bda0da4da1b0a",
+    "size": 7751
   }
 }

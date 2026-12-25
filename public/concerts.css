@@ -246,17 +246,19 @@ body.concert-viewer-open #custom-cursor{visibility:hidden!important}
 @media(max-width:740px){.concert-credits{grid-template-columns:1fr;gap:10px}.concert-credits .concert-credits-label{text-align:center}.concert-credits-list{gap:5px 20px}.concert-credits-list li{font-size:clamp(16px,4.1vw,20px)}}
 
 /* V75: keep the native dialog in the top layer during a reversible exit. */
-.concert-viewer[open]{animation:none!important;opacity:0;transition:opacity 300ms cubic-bezier(.22,.75,.25,1)}
-.concert-viewer[open]::backdrop{animation:none!important;background:transparent;transition:background-color 300ms cubic-bezier(.22,.75,.25,1)}
+.concert-viewer[open]{animation:none!important;opacity:0;transition:opacity 480ms cubic-bezier(.25,.75,.25,1)}
+.concert-viewer[open]::backdrop{animation:none!important;background:transparent;transition:background-color 480ms cubic-bezier(.25,.75,.25,1)}
 .concert-viewer[open].viewer-presented{opacity:1}
 .concert-viewer[open].viewer-presented::backdrop{background:#101210}
-.concert-viewer[open] .concert-viewer-media{animation:none!important;transform:scale(.966);opacity:.84;transition:transform 320ms cubic-bezier(.22,.75,.25,1),opacity 300ms ease}
+.concert-viewer[open] .concert-viewer-media{animation:none!important;transform:scale(.966);opacity:.84;transition:transform 480ms cubic-bezier(.25,.75,.25,1),opacity 480ms cubic-bezier(.25,.75,.25,1)}
 .concert-viewer[open].viewer-presented .concert-viewer-media{transform:scale(1);opacity:1}
-.concert-viewer[open] :is(.concert-viewer-top,.concert-viewer-bottom){animation:none!important;opacity:0;transition:opacity 240ms ease}
+.concert-viewer[open] :is(.concert-viewer-top,.concert-viewer-bottom){animation:none!important;opacity:0;transition:opacity 480ms cubic-bezier(.25,.75,.25,1)}
 .concert-viewer[open].viewer-presented :is(.concert-viewer-top,.concert-viewer-bottom){opacity:1}
 .concert-viewer[open].viewer-closing{pointer-events:none}
 .calm-motion .concert-viewer[open],.calm-motion .concert-viewer[open]::backdrop,.calm-motion .concert-viewer[open] :is(.concert-viewer-media,.concert-viewer-top,.concert-viewer-bottom){transition:none!important}
 @media(prefers-reduced-motion:reduce){.concert-viewer[open],.concert-viewer[open]::backdrop,.concert-viewer[open] :is(.concert-viewer-media,.concert-viewer-top,.concert-viewer-bottom){transition:none!important;transform:none!important}}
+
+ .concert-viewer[open].viewer-opening,.concert-viewer[open].viewer-opening::backdrop,.concert-viewer[open].viewer-opening :is(.concert-viewer-media,.concert-viewer-top,.concert-viewer-bottom){transition:none!important}
 
 /* Small touch screens: reveal each decoded photograph in place, with a short
    stagger instead of combining a long parent reveal and the image fade. */
@@ -271,4 +273,31 @@ body.concert-viewer-open #custom-cursor{visibility:hidden!important}
     small, decoded photograph fades in, preserving its existing geometry. */
  .concert-page #concert-main{animation:none}
  .concert-page .concert-photo img[data-concert-image="ready"]{animation-duration:420ms}
+}
+
+/* V88: keep editorial publication names unfilled; only diagonal arrows adopt the accent. */
+.concert-credits-list a .credit-arrow{color:var(--accent)!important}
+
+
+/* V102: eight credits in a balanced editorial grid, no pill backgrounds. */
+.concert-credits{gap:clamp(12px,2vw,24px);padding-block:clamp(20px,2.7vw,31px)}
+.concert-credits-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));justify-items:center;align-items:center;column-gap:12px;row-gap:0}
+.concert-credits-list li{min-width:0;max-width:100%;font-size:clamp(16px,1.65vw,22px);line-height:1.25;text-align:center}
+.concert-credits-list a{min-height:44px;max-width:100%;gap:5px;overflow-wrap:normal;padding:0 2px}
+.concert-credits-list .credit-arrow{flex:none}
+@media(max-width:740px){
+ .concert-credits{gap:8px}
+ .concert-credits-list{grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;column-gap:10px}
+ .concert-credits-list li{font-size:clamp(15px,4.2vw,19px)}
+}
+
+
+/* V104: naturally wrapped, editorial artist credits; no pill styling. */
+.concert-credits-list{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(18px,2.6vw,30px);width:100%;max-width:690px;justify-self:center}
+.concert-credits-list li{flex:0 0 auto;white-space:nowrap;font-size:clamp(17px,1.8vw,23px);text-align:center}
+.concert-credits-list a{display:inline-flex;align-items:center;min-height:44px;gap:5px;padding:0 2px;background:none;border:0;border-radius:0;box-shadow:none}
+@media(hover:hover) and (pointer:fine){.concert-credits-list a:hover{background:none;border:0;box-shadow:none;color:var(--accent)}}
+@media(max-width:740px){
+ .concert-credits-list{gap:0 16px;max-width:none}
+ .concert-credits-list li{font-size:clamp(15px,4.2vw,19px)}
 }

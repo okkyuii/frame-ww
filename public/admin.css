@@ -179,10 +179,56 @@
 #studio-photo-viewer .yui-viewer-control{color:#f5f5f2;background:#ffffff12;border:1px solid #ffffff38;display:grid;place-items:center;padding:0}
 #studio-photo-viewer .yui-viewer-control:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 #studio-photo-viewer .studio-viewer-bottom{gap:clamp(8px,2vw,20px)}
-#studio-photo-viewer[open]{animation:none!important;opacity:0;transition:opacity 300ms cubic-bezier(.22,.75,.25,1)}
+#studio-photo-viewer[open]{animation:none!important;opacity:0;transition:opacity 480ms cubic-bezier(.25,.75,.25,1)}
 #studio-photo-viewer[open].viewer-presented{opacity:1}
-#studio-photo-viewer[open]::backdrop{background:transparent;transition:background-color 300ms cubic-bezier(.22,.75,.25,1)}
+#studio-photo-viewer[open]::backdrop{background:transparent;transition:background-color 480ms cubic-bezier(.25,.75,.25,1)}
 #studio-photo-viewer[open].viewer-presented::backdrop{background:#101210}
 #studio-photo-viewer[open] #studio-viewer-media{animation:none!important}
 .calm-motion #studio-photo-viewer,.calm-motion #studio-photo-viewer::backdrop{transition:none!important}
 @media(prefers-reduced-motion:reduce){#studio-photo-viewer,#studio-photo-viewer::backdrop{transition:none!important}}
+
+/* V84: matching photo preview motion; image fitting and caption placement unchanged. */
+#studio-photo-viewer[open] #studio-viewer-media{transform:scale(.966);opacity:.84;transition:transform 480ms cubic-bezier(.25,.75,.25,1),opacity 480ms cubic-bezier(.25,.75,.25,1)}
+#studio-photo-viewer[open].viewer-presented #studio-viewer-media{transform:scale(1);opacity:1}
+#studio-photo-viewer[open].viewer-opening,#studio-photo-viewer[open].viewer-opening::backdrop,#studio-photo-viewer[open].viewer-opening #studio-viewer-media{transition:none!important}
+#studio-photo-viewer[open].viewer-closing{pointer-events:none}
+.calm-motion #studio-photo-viewer[open] #studio-viewer-media{transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){#studio-photo-viewer[open] #studio-viewer-media{transition:none!important;transform:none!important}}
+
+/* V86: route buttons match the existing Create Gallery fill. The arrow alone tracks accent. */
+.studio-hero-links .studio-accent .yui-accent-arrow{color:var(--accent)!important}
+
+/* V88: override the generic Studio link inheritance on the filled hero links. */
+.studio-shell .studio-hero-links a.studio-accent,.studio-shell .studio-hero-links a.studio-accent:visited,.studio-shell .studio-hero-links a.studio-accent:hover,.studio-shell .studio-hero-links a.studio-accent:focus-visible{color:var(--bg-canvas)!important;background:var(--ink);border-color:var(--ink)}
+.studio-shell .studio-hero-links a.studio-accent .yui-accent-arrow{color:var(--accent)!important}
+
+
+/* V89: native system typography in Studio only. Preserve the shared brand wordmark. */
+body.studio-shell{
+ --font-display:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;
+ --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ font-family:var(--font-display);
+ font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.studio-shell #btn-wordmark{font-family:"Satoshi","Plus Jakarta Sans","DM Sans",system-ui,sans-serif}
+.studio-shell .studio-hero h1{font-weight:650;letter-spacing:-.045em;line-height:1.06}
+.studio-shell :is(.studio-section-head h2,.studio-demo h3,.studio-editor h2){font-weight:600;letter-spacing:-.035em;line-height:1.15}
+.studio-shell :is(.studio-section-head>span,.studio-overview p,.studio-hero .studio-eyebrow,.studio-editor-head>.mono-ui){font-family:var(--font-display);font-size:12px;font-weight:550;letter-spacing:0;text-transform:none}
+.studio-shell :is(.studio-hero p,.studio-section-head p,.studio-auth p,.studio-form-note){font-family:var(--font-display);letter-spacing:0;line-height:1.5}
+.studio-shell :is(.studio-overview strong,#studio-viewer-count,#studio-cover-counter){font-variant-numeric:tabular-nums}
+.studio-shell :is(.studio-nav a span,.studio-pill,.admin-item button,.studio-shell .key){font-family:var(--font-display);letter-spacing:0}
+@media(max-width:650px){.studio-shell .studio-hero h1{letter-spacing:-.04em;line-height:1.1}}
+
+/* V90: keep archive headings clear of the floating tab bar when navigating. */
+.studio-panel{scroll-margin-top:calc(148px + env(safe-area-inset-top,0px))}
+@media(max-width:650px){.studio-panel{scroll-margin-top:calc(135px + env(safe-area-inset-top,0px))}}
+
+/* V90: theme-aware secondary navigation and client-preview card. */
+.studio-shell .studio-hero-links a.studio-secondary{background:var(--bg-surface);background:color-mix(in srgb,var(--bg-canvas) 91%,var(--ink) 9%);color:var(--ink)!important;border-color:var(--ink-faint)}
+.studio-shell .studio-hero-links a.studio-secondary:hover{background:color-mix(in srgb,var(--bg-canvas) 86%,var(--ink) 14%);border-color:var(--ink-faint)}
+.studio-shell .studio-demo{background:var(--bg-canvas);color:var(--ink);border:1px solid var(--ink-faint);transition:background-color .28s,color .28s,border-color .28s}
+.studio-shell .studio-demo p{color:var(--ink-soft)}
+.studio-shell .studio-demo .mono-ui:not(.studio-demo-link){color:var(--ink-soft)}
+.studio-shell .studio-demo a.studio-demo-link{background:var(--ink);color:var(--bg-canvas)!important;border-color:var(--ink)}
+.studio-shell .studio-demo a.studio-demo-link .yui-accent-arrow{color:var(--accent)!important}
+@media(prefers-reduced-motion:reduce){.studio-shell .studio-demo{transition:none!important}}
