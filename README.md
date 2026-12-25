@@ -16,12 +16,12 @@
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
 <p align="center">
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-rounded.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a>
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-bilingual.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a>
 </p>
 
 <p align="center">
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-rounded.gif" width="376" alt="Sound, captured — explore concert photography"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-rounded.gif" width="376" alt="Your studio — private owner workspace"></a>
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-bilingual.gif" width="376" alt="Sound, captured — explore concert photography"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-bilingual.gif" width="376" alt="Your studio — private owner workspace"></a>
 </p>
 
 [Explore Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [Explore Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
@@ -53,7 +53,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 | [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, staged reveals on mobile and immersive fullscreen viewing. |
 | [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | A private owner workspace for organizing the archive, client collections, uploads and inquiries. |
 
-<div align="center"><img src="branding/little-lion-energy-rounded.gif" width="780" alt="Little lion energy — playful crimson and gold pawprints chase a light in the viewfinder"></div>
+<div align="center"><img src="branding/little-lion-energy-bilingual.gif" width="780" alt="Little lion energy — playful crimson and gold pawprints chase a light in the viewfinder"></div>
 
 ### A photographer's tiny field guide
 
@@ -97,7 +97,7 @@ The public repository contains the published frontend and public photography ass
 
 ### Performance field notes
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="branding/yui-v141-memory-field-notes.png"><img src="branding/yui-v141-memory-field-notes.gif" width="780" alt="V141 estimated decoded photo memory: iPhone 171 MiB; iPad and Mac 392 MiB. Cosplay 81 MiB, Concerts 69 or 290 MiB, Studio cover 21 MiB."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="branding/yui-v141-memory-field-notes.png"><img src="branding/memory-field-notes-bilingual.gif" width="780" alt="V141 estimated decoded photo memory: iPhone 171 MiB; iPad and Mac 392 MiB. Cosplay 81 MiB, Concerts 69 or 290 MiB, Studio cover 21 MiB."></picture></p>
 
 <p align="center"><sub><a href="branding/yui-v141-memory-field-notes.png">View the still chart</a> · Estimated decoded photographs only, not measured total browser RAM. All three pages open; browser caches may reuse or unload images.</sub></p>
 

@@ -16,12 +16,12 @@
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
 <p align="center">
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-rounded.gif" width="780" alt="光を追いかけて — コスプレ作品を見る"></a>
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-bilingual.gif" width="780" alt="光を追いかけて — コスプレ作品を見る"></a>
 </p>
 
 <p align="center">
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-rounded.gif" width="376" alt="音を、写真に。 — ライブ写真を見る"></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-rounded.gif" width="376" alt="あなたのスタジオ — オーナー専用の作業スペース"></a>
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-bilingual.gif" width="376" alt="音を、写真に。 — ライブ写真を見る"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-bilingual.gif" width="376" alt="あなたのスタジオ — オーナー専用の作業スペース"></a>
 </p>
 
 [コスプレ作品](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [ライブ写真](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
@@ -53,7 +53,7 @@
 | [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24枚のライブ写真、モバイル向けの段階的な表示演出、没入感のある全画面鑑賞。 |
 | [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | アーカイブ、クライアントの作品集、アップロード、お問い合わせを管理するオーナー専用スペース。 |
 
-<div align="center"><img src="branding/little-lion-energy-rounded.gif" width="780" alt="小さな獅子の元気 — 深紅と金色の足跡が光を追いかける"></div>
+<div align="center"><img src="branding/little-lion-energy-bilingual.gif" width="780" alt="小さな獅子の元気 — 深紅と金色の足跡が光を追いかける"></div>
 
 ### フォトグラファーの小さなフィールドガイド
 
@@ -97,7 +97,7 @@
 
 ### パフォーマンスの記録
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="branding/yui-v141-memory-field-notes.png"><img src="branding/yui-v141-memory-field-notes.gif" width="780" alt="V141 の画像展開時の推定メモリー使用量：iPhone 171 MiB、iPad/Mac 392 MiB。コスプレ 81 MiB、ライブ 69 または 290 MiB、Studio カバー 21 MiB。"></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="branding/yui-v141-memory-field-notes.png"><img src="branding/memory-field-notes-bilingual.gif" width="780" alt="V141 の画像展開時の推定メモリー使用量：iPhone 171 MiB、iPad/Mac 392 MiB。コスプレ 81 MiB、ライブ 69 または 290 MiB、Studio カバー 21 MiB。"></picture></p>
 
 <p align="center"><sub><a href="branding/yui-v141-memory-field-notes.png">静止画版を見る</a> · 画像を展開した場合の推定値であり、ブラウザ全体の実測 RAM 使用量ではありません。3つのページを同時に開いた場合を想定しています。ブラウザは画像を再利用したり解放したりする場合があります。</sub></p>
 
