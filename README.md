@@ -13,7 +13,7 @@
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat-square)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat-square)
 
-<p align="center"><a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a><br><a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion.gif" width="390" alt="Sound, captured — explore concert photography"></a><a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion.gif" width="390" alt="Your studio — private owner workspace"></a></p>
+<p align="center"><a href="https://yui-portfolio.yui-hhh.workers.dev/"><img src="branding/chasing-the-light-rounded.gif" width="780" alt="Chasing the light — gently floating viewfinder, explore the cosplay portfolio"></a><br><a href="https://yui-portfolio.yui-hhh.workers.dev/concerts"><img src="branding/concerts-motion-rounded.gif" width="390" alt="Sound, captured — explore concert photography"></a><a href="https://yui-portfolio.yui-hhh.workers.dev/admin"><img src="branding/studio-motion-rounded.gif" width="390" alt="Your studio — private owner workspace"></a></p>
 
 [Explore Cosplay](https://yui-portfolio.yui-hhh.workers.dev/) &nbsp; · &nbsp; [Explore Concerts](https://yui-portfolio.yui-hhh.workers.dev/concerts) &nbsp; · &nbsp; [Studio](https://yui-portfolio.yui-hhh.workers.dev/admin)
 
@@ -44,7 +44,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 | [**Concerts** ↗](https://yui-portfolio.yui-hhh.workers.dev/concerts) | 24 live music photographs, staged reveals on mobile and immersive fullscreen viewing. |
 | [**Studio** ↗](https://yui-portfolio.yui-hhh.workers.dev/admin) | A private owner workspace for organizing the archive, client collections, uploads and inquiries. |
 
-<div align="center"><img src="branding/little-lion-energy.gif" width="780" alt="Little lion energy — playful crimson and gold pawprints chase a light in the viewfinder"></div>
+<div align="center"><img src="branding/little-lion-energy-rounded.gif" width="780" alt="Little lion energy — playful crimson and gold pawprints chase a light in the viewfinder"></div>
 
 ### A photographer's tiny field guide
 
