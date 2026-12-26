@@ -11,7 +11,7 @@
 <em>Good light spotted. Camera ready. Let's go.</em>
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://light.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V149-c9ab74?style=flat)
+![Release](https://img.shields.io/badge/release-v1.0.0-c9ab74?style=flat)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
@@ -126,11 +126,11 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 ## Release notes
 
-**V149 · Latest live release.** The browser favicon is generated from the exact rounded ivory GitHub wordmark with transparent corners. Installed icons, layout and booking are unchanged.
+**v1.0.0 · First stable release (internal revision V149).** The browser favicon is generated from the exact rounded ivory GitHub wordmark with transparent corners. Installed icons, layout and booking are unchanged.
 
 | Version | Recent milestone |
 | :--- | :--- |
-| **V149** | Use the exact rounded GitHub wordmark artwork for the favicon. |
+| **v1.0.0 (V149)** | Use the exact rounded GitHub wordmark artwork for the favicon. |
 | **V148** | Match browser favicon to Home Screen and Dock wordmark. |
 | **V147** | Center the collapsed desktop dock in the left content gutter; bottom and mobile spacing unchanged. |
 | **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
