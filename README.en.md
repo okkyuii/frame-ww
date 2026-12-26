@@ -128,31 +128,33 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 **v1.0.0 · First stable release (revision 149).** The browser favicon is generated from the exact rounded ivory GitHub wordmark with transparent corners. Installed icons, layout and booking are unchanged.
 
+Earlier alpha and beta labels are retrospective development milestones, not previously published GitHub releases.
+
 | Version | Recent milestone |
 | :--- | :--- |
 | **v1.0.0 (revision 149)** | Use the exact rounded GitHub wordmark artwork for the favicon. |
-| **V148** | Match browser favicon to Home Screen and Dock wordmark. |
-| **V147** | Center the collapsed desktop dock in the left content gutter; bottom and mobile spacing unchanged. |
-| **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
-| **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
-| **V140** | Mobile Studio: the Private workspace label stays sharp near the fixed header, retaining its entrance reveal. Desktop unchanged. |
-| **V139** | Streamlined collection caption; adjacent-page dock swipes; smoother booking drawer and dock fade; adaptive Studio bottom-dock contrast; consistent, crisp light/dark controls and inset-only glass highlights. |
+| **v0.9.0-beta.8** (rev. 148) | Match browser favicon to Home Screen and Dock wordmark. |
+| **v0.9.0-beta.7** (rev. 147) | Center the collapsed desktop dock in the left content gutter; bottom and mobile spacing unchanged. |
+| **v0.9.0-beta.6** (rev. 146) | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
+| **v0.9.0-beta.5** (rev. 141) | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
+| **v0.9.0-beta.4** (rev. 140) | Mobile Studio: the Private workspace label stays sharp near the fixed header, retaining its entrance reveal. Desktop unchanged. |
+| **v0.9.0-beta.3** (rev. 139) | Streamlined collection caption; adjacent-page dock swipes; smoother booking drawer and dock fade; adaptive Studio bottom-dock contrast; consistent, crisp light/dark controls and inset-only glass highlights. |
 
 <details>
-<summary><b>Earlier milestones &amp; the road to V141</b></summary>
+<summary><b>Earlier alpha and beta milestones</b></summary>
 
 | Version | Milestone |
 | :--- | :--- |
-| **V130** | Smoother desktop dock opening and closing, with all mobile behavior preserved. |
-| **V129** | Three-page Liquid Glass dock with touch navigation, one-time intro, smooth tab transitions, adaptive Studio glass and text contrast, matching footers and native mobile spring-back. |
-| **V111** | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
-| **V81** | Unified light-mode social previews and a matching app icon. |
-| **V80** | Original branded link-preview artwork. |
-| **V79** | Final portfolio interface, mobile gallery refinements, smooth fullscreen controls and Studio polish. |
+| **v0.9.0-beta.2** (rev. 130) | Smoother desktop dock opening and closing, with all mobile behavior preserved. |
+| **v0.9.0-beta.1** (rev. 129) | Three-page Liquid Glass dock with touch navigation, one-time intro, smooth tab transitions, adaptive Studio glass and text contrast, matching footers and native mobile spring-back. |
+| **v0.8.0-alpha.4** (rev. 111) | Refined fullscreen motion, contextual cursor hints, theme-aware Studio, mobile morph toast, artist credits and a success chime. |
+| **v0.8.0-alpha.3** (rev. 81) | Unified light-mode social previews and a matching app icon. |
+| **v0.8.0-alpha.2** (rev. 80) | Original branded link-preview artwork. |
+| **v0.8.0-alpha.1** (rev. 79) | Final portfolio interface, mobile gallery refinements, smooth fullscreen controls and Studio polish. |
 
 </details>
 
-One hundred and forty-one revisions later, the light finally hit just right.
+One hundred and forty-nine revisions later, the light finally hit just right.
 
 The live portfolio is available at the stable Workers address above. The animated README artwork is a GitHub-only presentation enhancement.
 
