@@ -432,7 +432,7 @@ const normalizeCuratedAccent=value=>({"#ff5a2d": "#d94832", "#b39bd5": "#a89bd3"
  window.addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;updateDock(scrollY,false);refreshConcertText();})},{passive:true});
  window.addEventListener('resize',()=>{updateDock(scrollY,true);refreshConcertText();},{passive:true});
  
- document.getElementById('dock-book').addEventListener('click',()=>location.assign(document.getElementById('concert-request').href));
+ // Book and Request concert coverage are wired by the shared in-place booking drawer.
  ['wheel','touchstart'].forEach(name=>window.addEventListener(name,e=>{if(dockEl.contains(e.target)||drawer.contains(e.target))return;dockManualOpen=false;dockNavigationUntil=0;},{passive:true}));
  setDockTabIndex(false);updateDock(scrollY,true);
  const elements=[...document.querySelectorAll('.reveal')];

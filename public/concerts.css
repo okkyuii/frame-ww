@@ -1,6 +1,6 @@
 /* Companion to yui.hhh: same Satoshi/system type, photo-first hierarchy,
    44px controls, one subdued accent and the same approved glass renderer. */
-:root{--body:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;--display:'Satoshi',var(--body)}
+:root{--body:var(--font-ui);--display:var(--font-display)}
 .concert-page{--surface:var(--bg-canvas);--panel:var(--bg-surface);--muted:var(--ink-soft);--line:var(--ink-faint)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
 body.concert-page{margin:0;background:var(--surface);color:var(--ink);font:400 16px/1.5 var(--body);overflow-x:hidden}

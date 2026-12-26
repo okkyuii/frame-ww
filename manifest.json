@@ -1,11 +1,11 @@
 {
   "/admin.css": {
-    "hash": "f3659300816675ceed122deef4648a37",
-    "size": 48507
+    "hash": "5388c16b48fb42db3e259f99ed74d216",
+    "size": 48668
   },
   "/admin.html": {
-    "hash": "56824425120755388ae64ba0a95c8436",
-    "size": 26730
+    "hash": "7d1ad74b2c10dea7611040ab3dd8d6e1",
+    "size": 32310
   },
   "/admin.js": {
     "hash": "27a2921e64d1dcdadd13f3ddd5d511bc",
@@ -24,16 +24,16 @@
     "size": 4269
   },
   "/concerts.css": {
-    "hash": "39243f318c7a7505c2a67fb7472a2315",
-    "size": 27905
+    "hash": "e115cad9dcc6c9935125a1dabb9e5032",
+    "size": 27864
   },
   "/concerts.html": {
-    "hash": "6b3bf40b6af76052c3d2e6ae6c623517",
-    "size": 42222
+    "hash": "d3e6b4d6b7c1d6a808e87c7307c17910",
+    "size": 47886
   },
   "/concerts.js": {
-    "hash": "040574ddb45e7447d4c28053deeb7674",
-    "size": 32572
+    "hash": "39381ae10d4203406204a95c8a3eaa29",
+    "size": 32525
   },
   "/edge-resistance.js": {
     "hash": "516325ae51fbaafc57cb7d70e6625d8a",
@@ -56,8 +56,8 @@
     "size": 26427
   },
   "/frame.css": {
-    "hash": "e0d278a57a9dd9c78e74b82fe0526f12",
-    "size": 220092
+    "hash": "43fdd59a79d9e220385095711dacaaa4",
+    "size": 224973
   },
   "/frame.js": {
     "hash": "59452f14d45d4a3914978baea7ec9509",
@@ -72,8 +72,8 @@
     "size": 11244
   },
   "/index.html": {
-    "hash": "8752f405a5a9963a78675ddb7419cae8",
-    "size": 61034
+    "hash": "8eefd1ef2e7a171cfed3ad878fc121b2",
+    "size": 61455
   },
   "/liquid-glass-dock.js": {
     "hash": "22b331e078ed92a5af901da22f0d8f0e",
@@ -378,5 +378,9 @@
   "/page-transition.js": {
     "hash": "10d72cb19a674bda0ccd1f2fe4784a8e",
     "size": 3084
+  },
+  "/booking-drawer.js": {
+    "hash": "91a3aca739084a81d70ec944c72bde24",
+    "size": 5748
   }
 }

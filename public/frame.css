@@ -22,8 +22,10 @@
       --shadow-tint-strong: 0 34px 72px -20px rgba(var(--shadow-rgb), 0.44), 0 12px 28px -12px rgba(var(--shadow-rgb), 0.22);
       --shadow-accent: 0 16px 36px -12px rgba(var(--accent-rgb), 0.46), 0 4px 12px -4px rgba(var(--accent-rgb), 0.26);
 
-      --font-display: 'Satoshi', 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
-      --font-mono: 'IBM Plex Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-ui: -apple-system, BlinkMacSystemFont, system-ui, 'Helvetica Neue', Arial, sans-serif;
+      --font-display: var(--font-ui);
+      --font-brand: 'Satoshi', 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       --font-ww: 'Oswald', 'Impact', sans-serif;
 
       --ease-slow-in-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -107,7 +109,7 @@
     }
 
     .display-wordmark {
-      font-family: var(--font-display);
+      font-family: var(--font-brand);
       font-feature-settings: "ss01" 1;
       font-weight: 700;
       letter-spacing: -0.04em;
@@ -3994,5 +3996,94 @@ html.book-open #floating-dock,html.book-open #floating-dock *{pointer-events:non
  }
  html.yui-ipad #floating-dock[data-current-page].is-collapsed{
   left:0;transform:translate3d(var(--ipad-dock-inset),0,0)
+ }
+}
+
+
+/* V143: Book lives INSIDE the shared optical capsule; only the three links
+   participate in the selection indicator and page swipes. Same geometry per tab,
+   same CSS or WebGL lens, no second tinted material or external halo. */
+#floating-dock[data-current-page]{
+ --dock-open-width:calc(4 * var(--dock-tab-width) + 2 * var(--dock-padding) + 2px);
+ --dock-total-width:var(--dock-open-width);
+ --dock-gap:0px;
+ --dock-book-width:var(--dock-tab-width);
+}
+#floating-dock[data-current-page] .dock-items{
+ width:calc(4 * var(--dock-tab-width));
+ max-width:none;
+}
+#floating-dock[data-current-page] .dock-goo-bridge{display:none}
+#floating-dock[data-current-page] #dock-book,
+#floating-dock[data-current-page].is-collapsed #dock-book{
+ position:relative;inset:auto;flex:0 0 var(--dock-tab-width);
+ width:var(--dock-tab-width);height:46px;min-width:0;
+ padding:0;margin:0;gap:3px;
+ display:inline-flex;align-items:center;justify-content:center;flex-direction:column;
+ border:0!important;border-radius:9999px;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ animation:none;transform:none!important;scale:1!important;
+ opacity:1;filter:none!important;text-shadow:none!important;
+ transition:color .18s ease;touch-action:manipulation;
+}
+#floating-dock[data-current-page] #dock-book:active{scale:1!important;transform:none!important}
+#floating-dock[data-current-page].is-collapsed #dock-book{pointer-events:none}
+#floating-dock[data-current-page] #dock-book .dock-icon-swap{flex:0 0 20px;width:20px;height:20px}
+#floating-dock[data-current-page] .dock-page-label{
+ font:600 10px/1.05 -apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;
+ letter-spacing:-.025em;
+}
+#floating-dock[data-current-page] #dock-book .book-calendar-accent{fill:var(--accent);stroke:none}
+#floating-dock[data-current-page] #dock-book:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+@media(max-width:600px){
+ #floating-dock[data-current-page] #dock-book,
+ #floating-dock[data-current-page].is-collapsed #dock-book{height:44px}
+ #floating-dock[data-current-page]{--dock-tab-width:clamp(54px,calc((100vw - 36px)/4),64px)}
+}
+
+/* V144: native system typography for shared UI; keep the wordmark and the
+   deliberate client-terminal / data-readout style. */
+.mono-ui,.mono-body,.choice-btn{font-family:var(--font-ui);font-feature-settings:normal;letter-spacing:0}
+#client-terminal :is(.mono-ui,.mono-body),.send-key-shell :is(.mono-ui,.mono-body){font-family:var(--font-mono);letter-spacing:.02em}
+#book-drawer :is(.mono-ui,.choice-btn,#book-confirm-text){font-family:var(--font-ui);letter-spacing:0;text-transform:none;font-feature-settings:normal}
+#book-drawer .book-field>span{font:600 13px/1.4 var(--font-ui)}
+#book-drawer .book-field small{font:400 12px/1.4 var(--font-ui)}
+#book-drawer #book-form [type=submit]{font:600 15px/1.3 var(--font-ui);letter-spacing:0;text-transform:none}
+#book-drawer .choice-btn{font:600 13px/1.35 var(--font-ui)}
+#book-drawer .book-field :is(input,textarea){font-family:var(--font-ui)}
+/* iOS date input's native intrinsic width can exceed its grid track. Keep
+   the native date type/picker, but remove the UA text-field sizing and
+   constrain both the input and WebKit's internal date value. */
+@media(max-width:600px){
+ #book-drawer .book-date-field{
+  display:flex;flex-direction:column;align-items:stretch;
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+  contain:inline-size;
+ }
+ #book-drawer #bk-date{
+  -webkit-appearance:none;appearance:none;display:block;
+  box-sizing:border-box;width:100%!important;max-width:100%!important;min-width:0!important;
+  inline-size:100%!important;max-inline-size:100%!important;min-inline-size:0!important;
+  min-height:48px;max-height:none;padding:12px 13px;overflow:hidden;
+  font:500 16px/1.4 var(--font-ui);
+ }
+ #book-drawer #bk-date::-webkit-date-and-time-value{
+  min-width:0;max-width:100%;width:100%;text-align:left;margin:0;overflow:hidden;
+ }
+ #book-drawer #bk-date::-webkit-datetime-edit{
+  min-width:0;max-width:100%;padding:0;overflow:hidden;white-space:nowrap;
+ }
+ #book-drawer #bk-date::-webkit-calendar-picker-indicator{flex:none;max-width:24px;margin:0;padding:0}
+}
+
+#book-request-status{font:500 13px/1.4 var(--font-ui);color:var(--ink);margin:8px 0;overflow-wrap:anywhere}
+#book-request-status.hidden{display:none}
+
+/* V146: desktop-only collapsed circle. Keep the accepted bottom inset,
+   centered expanded dock and iPad/phone layout unchanged. */
+@media(min-width:851px) and (hover:hover) and (pointer:fine){
+ html:not(.yui-ipad) #floating-dock[data-current-page].is-collapsed{
+  left:0;transform:translate3d(max(24px,env(safe-area-inset-left,0px)),0,0)
  }
 }

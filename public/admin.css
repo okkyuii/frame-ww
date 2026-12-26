@@ -63,7 +63,7 @@
 .studio-gallery-editor{width:min(480px,calc(100vw - 28px))}
 
 /* Studio companion: shared public shell, a quieter private workspace. */
-.studio-shell{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.studio-shell{font-family:var(--font-ui)}
 .studio-shell #site-header{background:var(--bg-canvas);border-bottom:1px solid var(--ink-faint)}
 .studio-shell #site-header .studio-header-actions{margin-left:0}
 .studio-shell #site-header .display-wordmark{font-family:var(--font-display)}
@@ -205,12 +205,12 @@
 
 /* V89: native system typography in Studio only. Preserve the shared brand wordmark. */
 body.studio-shell{
- --font-display:-apple-system,BlinkMacSystemFont,system-ui,"Helvetica Neue",Arial,sans-serif;
+ --font-display:var(--font-ui);
  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
  font-family:var(--font-display);
  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
 }
-.studio-shell #btn-wordmark{font-family:"Satoshi","Plus Jakarta Sans","DM Sans",system-ui,sans-serif}
+.studio-shell #btn-wordmark{font-family:var(--font-brand)}
 .studio-shell .studio-hero h1{font-weight:650;letter-spacing:-.045em;line-height:1.06}
 .studio-shell :is(.studio-section-head h2,.studio-demo h3,.studio-editor h2){font-weight:600;letter-spacing:-.035em;line-height:1.15}
 .studio-shell :is(.studio-section-head>span,.studio-overview p,.studio-hero .studio-eyebrow,.studio-editor-head>.mono-ui){font-family:var(--font-display);font-size:12px;font-weight:550;letter-spacing:0;text-transform:none}
@@ -346,3 +346,7 @@ body.studio-shell{
   filter:none!important;
  }
 }
+
+/* V144: shared system type for Studio form labels and actions. */
+.studio-shell label,.studio-shell .study-label{font-family:var(--font-ui);letter-spacing:0;}
+.studio-shell :is(.studio-pill,.studio-quiet,.studio-nav a,.admin-item button,.studio-shell .key){font-family:var(--font-ui);letter-spacing:0;}
