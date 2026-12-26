@@ -11,7 +11,7 @@
 <em>Good light spotted. Camera ready. Let's go.</em>
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://light.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V146-c9ab74?style=flat)
+![Release](https://img.shields.io/badge/release-V147-c9ab74?style=flat)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
@@ -40,7 +40,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 
 | Cosplay | Concerts | Iterations |
 | :---: | :---: | :---: |
-| **8** character collections | **24** concert frames | **146** design revisions |
+| **8** character collections | **24** concert frames | **147** design revisions |
 | Chasing the light | Feeling the rhythm | Finally made it! |
 
 </div>
@@ -126,10 +126,11 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 ## Release notes
 
-**V146 · Latest live release.** Book is integrated into the shared Liquid Glass dock and opens on the current page. System typography is consistent, the iPhone date field fits, and the desktop collapsed circle has a slightly roomier left inset.
+**V147 · Latest live release.** Centers the collapsed desktop dock horizontally in the editorial gutter while preserving the bottom inset, iPad/iPhone layout, unified booking and system typography from V146.
 
 | Version | Recent milestone |
 | :--- | :--- |
+| **V147** | Center the collapsed desktop dock in the left content gutter; bottom and mobile spacing unchanged. |
 | **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
 | **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
 | **V140** | Mobile Studio: the Private workspace label stays sharp near the fixed header, retaining its entrance reveal. Desktop unchanged. |

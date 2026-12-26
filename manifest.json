@@ -4,7 +4,7 @@
     "size": 48668
   },
   "/admin.html": {
-    "hash": "7d1ad74b2c10dea7611040ab3dd8d6e1",
+    "hash": "e605ff32118802f5e863cccead922ed7",
     "size": 32310
   },
   "/admin.js": {
@@ -28,7 +28,7 @@
     "size": 27864
   },
   "/concerts.html": {
-    "hash": "d3e6b4d6b7c1d6a808e87c7307c17910",
+    "hash": "77abdd7673ff632d21a5d01c50ca825e",
     "size": 47886
   },
   "/concerts.js": {
@@ -56,8 +56,8 @@
     "size": 26427
   },
   "/frame.css": {
-    "hash": "43fdd59a79d9e220385095711dacaaa4",
-    "size": 224973
+    "hash": "b325ecfd1c7868d467121f8f498e48e6",
+    "size": 225249
   },
   "/frame.js": {
     "hash": "59452f14d45d4a3914978baea7ec9509",
@@ -72,7 +72,7 @@
     "size": 11244
   },
   "/index.html": {
-    "hash": "8eefd1ef2e7a171cfed3ad878fc121b2",
+    "hash": "072f8aaf6c96980352b13512b53141fb",
     "size": 61455
   },
   "/liquid-glass-dock.js": {

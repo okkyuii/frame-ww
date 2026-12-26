@@ -4080,10 +4080,13 @@ html.book-open #floating-dock,html.book-open #floating-dock *{pointer-events:non
 #book-request-status{font:500 13px/1.4 var(--font-ui);color:var(--ink);margin:8px 0;overflow-wrap:anywhere}
 #book-request-status.hidden{display:none}
 
-/* V146: desktop-only collapsed circle. Keep the accepted bottom inset,
-   centered expanded dock and iPad/phone layout unchanged. */
+/* V147: center the collapsed desktop orb in the horizontal editorial
+   gutter shared by the 1200px content columns. Preserve the original bottom
+   offset and exactly the same iPad, iPhone, expanded and booking states. */
 @media(min-width:851px) and (hover:hover) and (pointer:fine){
  html:not(.yui-ipad) #floating-dock[data-current-page].is-collapsed{
-  left:0;transform:translate3d(max(24px,env(safe-area-inset-left,0px)),0,0)
+  --desktop-content-gutter:max(clamp(18px,4vw,48px),calc((100vw - 1200px)/2));
+  --desktop-orb-left:max(24px,calc((var(--desktop-content-gutter) - var(--dock-height))/2),env(safe-area-inset-left,0px));
+  left:0;transform:translate3d(var(--desktop-orb-left),0,0)
  }
 }
