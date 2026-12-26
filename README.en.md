@@ -11,7 +11,7 @@
 <em>Good light spotted. Camera ready. Let's go.</em>
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://light.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V147-c9ab74?style=flat)
+![Release](https://img.shields.io/badge/release-V148-c9ab74?style=flat)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
@@ -40,7 +40,7 @@ Cosplay, concerts, and a Lingyang cosplayer with a camera. Always ready to pounc
 
 | Cosplay | Concerts | Iterations |
 | :---: | :---: | :---: |
-| **8** character collections | **24** concert frames | **147** design revisions |
+| **8** character collections | **24** concert frames | **148** design revisions |
 | Chasing the light | Feeling the rhythm | Finally made it! |
 
 </div>
@@ -126,10 +126,11 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 ## Release notes
 
-**V147 · Latest live release.** Centers the collapsed desktop dock horizontally in the editorial gutter while preserving the bottom inset, iPad/iPhone layout, unified booking and system typography from V146.
+**V148 · Latest live release.** Browser tab icons now match the yui.hhh Home Screen and Dock wordmark; all V147 layout and booking behavior is unchanged.
 
 | Version | Recent milestone |
 | :--- | :--- |
+| **V148** | Match browser favicon to Home Screen and Dock wordmark. |
 | **V147** | Center the collapsed desktop dock in the left content gutter; bottom and mobile spacing unchanged. |
 | **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
 | **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |

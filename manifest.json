@@ -4,8 +4,8 @@
     "size": 48668
   },
   "/admin.html": {
-    "hash": "e605ff32118802f5e863cccead922ed7",
-    "size": 32310
+    "hash": "d731e89a96c7270ae79f686f690db030",
+    "size": 32312
   },
   "/admin.js": {
     "hash": "27a2921e64d1dcdadd13f3ddd5d511bc",
@@ -28,8 +28,8 @@
     "size": 27864
   },
   "/concerts.html": {
-    "hash": "77abdd7673ff632d21a5d01c50ca825e",
-    "size": 47886
+    "hash": "dc8da15a8b48ae53ac5b78a10dab37b2",
+    "size": 47888
   },
   "/concerts.js": {
     "hash": "39381ae10d4203406204a95c8a3eaa29",
@@ -40,12 +40,12 @@
     "size": 2247
   },
   "/favicon.ico": {
-    "hash": "fd6b1cfede0cf5ed05a905ebf804c70b",
-    "size": 6495
+    "hash": "3b71547c5af823c2dee9cf0076728dd3",
+    "size": 10348
   },
   "/favicon.png": {
-    "hash": "13b47fecb65dc9fd6c238e509f61d12c",
-    "size": 2214
+    "hash": "1e526f218e219db09a25d9f2709a3573",
+    "size": 2291
   },
   "/footer-links.css": {
     "hash": "a4a59c45612e2f13ba4d94413d97351a",
@@ -72,8 +72,8 @@
     "size": 11244
   },
   "/index.html": {
-    "hash": "072f8aaf6c96980352b13512b53141fb",
-    "size": 61455
+    "hash": "195830e2fca18d7d4abff413f3211d44",
+    "size": 61457
   },
   "/liquid-glass-dock.js": {
     "hash": "22b331e078ed92a5af901da22f0d8f0e",
@@ -382,5 +382,13 @@
   "/booking-drawer.js": {
     "hash": "91a3aca739084a81d70ec944c72bde24",
     "size": 5748
+  },
+  "/favicon-wordmark.png": {
+    "hash": "1e526f218e219db09a25d9f2709a3573",
+    "size": 2291
+  },
+  "/favicon-wordmark.ico": {
+    "hash": "3b71547c5af823c2dee9cf0076728dd3",
+    "size": 10348
   }
 }
