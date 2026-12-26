@@ -11,7 +11,7 @@
 <em>いい光を見つけた。カメラは準備万端。さあ、撮りに行こう。</em>
 
 [![ポートフォリオ](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://light.yui-hhh.workers.dev/)
-![Release](https://img.shields.io/badge/release-V148-c9ab74?style=flat)
+![Release](https://img.shields.io/badge/release-V149-c9ab74?style=flat)
 ![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
@@ -40,7 +40,7 @@
 
 | コスプレ | ライブ | デザインの改良 |
 | :---: | :---: | :---: |
-| **8** キャラクターコレクション | **24** ライブ写真 | **148** 回の改良 |
+| **8** キャラクターコレクション | **24** ライブ写真 | **149** 回の改良 |
 | 光を追いかけて | リズムを感じて | ついに完成！ |
 
 </div>
@@ -126,10 +126,11 @@ npm run dev
 
 ## リリースノート
 
-**V148 · 最新の公開バージョン。** ブラウザーのタブアイコンをホーム画面・Dock と同じ yui.hhh ワードマークに統一。V147 のレイアウト、予約、Studio の動作は変更していません。
+**V149 · 最新の公開バージョン。** ブラウザーのタブアイコンに GitHub の角丸アイボリー版 yui.hhh ワードマークを採用。ホーム画面・Dock・サイトのレイアウトや予約機能は変更していません。
 
 | バージョン | 最近の改良点 |
 | :--- | :--- |
+| **V149** | GitHub の角丸ワードマークを favicon に使用。 |
 | **V148** | ブラウザーの favicon をホーム画面・Dock と同じワードマークに統一。 |
 | **V147** | デスクトップの折りたたみドックを左側の余白の中央に調整。下端、iPad、iPhone は変更なし。 |
 | **V146** | Book を共通ドックに統合、ページ移動なしの予約、統一されたシステムフォント、iPhone 日付入力とデスクトップの余白を改善。 |
