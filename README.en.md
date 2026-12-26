@@ -12,7 +12,7 @@
 
 [![Live portfolio](https://img.shields.io/badge/live-portfolio-b92b39?style=flat)](https://light.yui-hhh.workers.dev/)
 ![Release](https://img.shields.io/badge/release-v1.0.0-c9ab74?style=flat)
-![Branding](https://img.shields.io/badge/branding-V81-b92b39?style=flat)
+![Branding](https://img.shields.io/badge/branding-revision%2081-b92b39?style=flat)
 ![Hosting](https://img.shields.io/badge/cloudflare-workers-e8dfd0?style=flat)
 
 <p align="center">
