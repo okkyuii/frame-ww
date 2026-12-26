@@ -126,11 +126,11 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 ## Release notes
 
-**v1.0.0 · First stable release (internal revision V149).** The browser favicon is generated from the exact rounded ivory GitHub wordmark with transparent corners. Installed icons, layout and booking are unchanged.
+**v1.0.0 · First stable release (revision 149).** The browser favicon is generated from the exact rounded ivory GitHub wordmark with transparent corners. Installed icons, layout and booking are unchanged.
 
 | Version | Recent milestone |
 | :--- | :--- |
-| **v1.0.0 (V149)** | Use the exact rounded GitHub wordmark artwork for the favicon. |
+| **v1.0.0 (revision 149)** | Use the exact rounded GitHub wordmark artwork for the favicon. |
 | **V148** | Match browser favicon to Home Screen and Dock wordmark. |
 | **V147** | Center the collapsed desktop dock in the left content gutter; bottom and mobile spacing unchanged. |
 | **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
