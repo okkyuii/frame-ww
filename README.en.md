@@ -77,7 +77,7 @@ A little patience, a little courage, and a lot of *pounce-on-the-light* energy.
 
 - **Browse:** choose Cosplay, Concerts or Studio from the bottom dock. On touch devices, swipe left or right across the dock to move one page at a time. Tap the collapsed circle to expand it again.
 - **View photographs:** scroll through the Cosplay collection or Concerts gallery and open a frame for fullscreen viewing. Use the viewer controls to move between images or close it.
-- **Book:** select Book to open the inquiry drawer, choose a shoot type and enter your details. Close the drawer to return to the portfolio.
+- **Book:** select Book in the shared dock to open the inquiry drawer on the current page. Concerts defaults to concert coverage; closing returns to the same page.
 - **Appearance:** use the appearance controls to choose light, dark or automatic appearance and adjust the accent and motion preferences.
 - **Private delivery:** use your supplied client-gallery link and access code; Studio is reserved for the signed-in owner.
 
@@ -130,7 +130,8 @@ The local visual preview runs at `http://localhost:3000`. If that port is alread
 
 | Version | Recent milestone |
 | :--- | :--- |
-| **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |\n| **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
+| **V146** | Integrated Book control, in-place booking, consistent system type, mobile date field containment and desktop collapsed dock alignment. |
+| **V141** | iPad-only dock safe-area spacing and collapsed-circle alignment across all three pages; iPhone and desktop unchanged. |
 | **V140** | Mobile Studio: the Private workspace label stays sharp near the fixed header, retaining its entrance reveal. Desktop unchanged. |
 | **V139** | Streamlined collection caption; adjacent-page dock swipes; smoother booking drawer and dock fade; adaptive Studio bottom-dock contrast; consistent, crisp light/dark controls and inset-only glass highlights. |
 
